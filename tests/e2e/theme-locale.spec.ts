@@ -24,3 +24,22 @@ test("cambiar de idioma conserva el tema elegido", async ({ page }) => {
   await expect(page).toHaveURL(/\/en$/);
   await expect(html).toHaveClass(/dark/);
 });
+
+test.describe("navegador en inglés", () => {
+  test.use({ locale: "en-US" });
+
+  test("la primera visita va a /en y elegir ES queda fijo", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/en$/);
+
+    await page.getByRole("link", { name: "Ver en español" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+
+    // La elección manual manda sobre Accept-Language al volver a entrar.
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/$/);
+  });
+});

@@ -53,5 +53,6 @@ Thumbs.db
 
 # ── Archivos de trabajo locales (no se publican) ──
 plan.md
+DESIGN.md
 /.claude/settings.local.json
 /.scratch/

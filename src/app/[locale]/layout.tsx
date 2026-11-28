@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Suspense } from "react";
 import { Instrument_Sans, JetBrains_Mono, Literata } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
@@ -73,10 +72,11 @@ export default async function LocaleLayout({
       className={`${literata.variable} ${instrument.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Script en línea del <head>: corre antes del primer pintado (guía de Next: preventing-flash-before-hydration). */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-dvh bg-bg font-sans text-body text-fg">
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeScript}
-        </Script>
         <JsonLd
           data={personJsonLd({
             jobTitle: hero("label"),
