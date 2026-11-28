@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -12,6 +13,7 @@ import { Label } from "@/components/ui/Label";
 import { Tag } from "@/components/ui/Tag";
 import { CaseToc } from "@/components/case/CaseToc";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CasePageFallback } from "@/components/case/CasePageFallback";
 import { MdxContent } from "@/components/case/MdxContent";
 
 export function generateStaticParams() {
@@ -39,9 +41,19 @@ export async function generateMetadata({
   };
 }
 
-export default async function CasePage({
+export default function CasePage({
   params,
 }: PageProps<"/[locale]/casos/[slug]">) {
+  return (
+    <Suspense fallback={<CasePageFallback />}>
+      <CasePageContent params={params} />
+    </Suspense>
+  );
+}
+
+type CaseRouteParams = PageProps<"/[locale]/casos/[slug]">["params"];
+
+async function CasePageContent({ params }: { params: CaseRouteParams }) {
   const { locale, item } = await load(params);
   if (!item) notFound();
   const t = await getTranslations("case");
@@ -121,7 +133,7 @@ export default async function CasePage({
         </div>
       </Container>
 
-      <Container className="mt-16 flex flex-col justify-center gap-6 border-t border-line py-10 sm:flex-row sm:items-center sm:justify-between">
+      <Container className="mt-16 flex flex-col justify-center gap-6 border-y border-line py-10 sm:flex-row sm:items-center sm:justify-between">
         <p className="flex min-h-11.5 items-center font-serif text-h3 text-fg">
           {t("contact")}{" "}
           <Link
