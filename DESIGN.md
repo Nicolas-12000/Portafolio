@@ -377,9 +377,20 @@ Estilo de skeleton: fondo `--surface-2`, radio igual al elemento final, brillo c
 
 ---
 
-## 9. Temas: comportamiento
+## 9. Temas e idioma
 
-- Primera visita: sigue `prefers-color-scheme`. Elección guardada en `localStorage` (clave `theme`).
+**Tema**
+
+- Estándar del sitio: **oscuro**. Primera visita sin elección guardada: claro solo si el sistema reporta `prefers-color-scheme: light`; si no, oscuro.
+- Tras usar el interruptor: elección en `localStorage` (clave `theme`) y manda sobre sistema y estándar.
+
+**Idioma**
+
+- Estándar: **español** en `/` (`localePrefix: as-needed`). El middleware de next-intl puede negociar inglés según `Accept-Language` del navegador y llevar a `/en/…` en la primera visita.
+- Tras usar EN/ES: la ruta conserva la elección (cookie/URL); no se fuerza renegociación en cada navegación.
+
+**Implementación del tema**
+
 - Script propio con `next/script` y `beforeInteractive` (`src/lib/theme.ts`) para que no parpadee; sin dependencia (next-themes).
 - Transición de tema: sin animar colores (evita parpadeos raros); el cambio es instantáneo.
 - `color-scheme` correcto en cada tema (barras de scroll y controles nativos).
