@@ -1,23 +1,16 @@
 import { Link } from "@/i18n/navigation";
 import type { Case } from "@/lib/content";
-import { ButtonArrow } from "@/components/ui/Button";
 import { CaseArt } from "@/components/art/CaseArt";
 import { tones } from "@/components/art/tones";
 import { cn } from "@/lib/cn";
 
 /** Tarjeta del carrusel · DESIGN.md §5.5. Toda la tarjeta es un enlace. */
-export function CaseCard({
-  item,
-  readLabel,
-}: {
-  item: Case;
-  readLabel: string;
-}) {
+export function CaseCard({ item }: { item: Case }) {
   const tone = tones[item.tone];
   return (
     <Link
       href={`/casos/${item.slug}`}
-      className="group flex flex-col gap-4 rounded-lg"
+      className="group flex flex-col gap-3 rounded-lg"
     >
       <div
         className={cn(
@@ -50,9 +43,6 @@ export function CaseCard({
         </h3>
       </div>
       <p className="text-ui text-fg-2">{item.oneLiner}</p>
-      <span className="inline-flex items-center gap-2 text-small text-fg/80 group-hover:text-fg">
-        {readLabel} <ButtonArrow />
-      </span>
     </Link>
   );
 }

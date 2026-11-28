@@ -87,3 +87,15 @@ for (const path of ["/es", "/en", "/es/casos/pilo", "/es/proyectos"]) {
     ).toEqual([]);
   });
 }
+
+test("las flechas desplazan el carrusel también en pantallas anchas", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/es");
+  const track = page.locator("#cases-track");
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await expect
+    .poll(() => track.evaluate((e) => e.scrollLeft))
+    .toBeGreaterThan(0);
+});

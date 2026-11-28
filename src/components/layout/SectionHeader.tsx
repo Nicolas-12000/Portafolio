@@ -20,7 +20,7 @@ export function SectionHeader({
   as: H = "h2",
 }: Props) {
   return (
-    <header className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+    <header className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
       <div>
         <Label>{label}</Label>
         <H id={id} className="mt-6 font-serif text-section font-normal text-fg">

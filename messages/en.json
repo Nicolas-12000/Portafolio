@@ -48,7 +48,6 @@
     "lead": "Each case covers the problem, the decisions, and what went wrong.",
     "prev": "Previous case",
     "next": "Next case",
-    "read": "Read the case",
     "all": "See all projects",
     "list": "Case studies"
   },
@@ -98,7 +97,6 @@
     ]
   },
   "footer": {
-    "label": "Contact",
     "question": "Do your systems also need to survive their worst day?",
     "cta": "Let’s talk",
     "email": "Email",

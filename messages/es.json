@@ -48,7 +48,6 @@
     "lead": "Cada caso cuenta el problema, las decisiones y lo que salió mal.",
     "prev": "Caso anterior",
     "next": "Caso siguiente",
-    "read": "Lee el caso",
     "all": "Ver todos los proyectos",
     "list": "Casos de estudio"
   },
@@ -98,7 +97,6 @@
     ]
   },
   "footer": {
-    "label": "Contacto",
     "question": "¿Tus sistemas también tienen que aguantar su peor día?",
     "cta": "Hablemos",
     "email": "Correo",

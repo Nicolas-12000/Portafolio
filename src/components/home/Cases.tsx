@@ -16,7 +16,7 @@ export async function Cases() {
 
   return (
     <section id="cases" aria-labelledby="cases-title" className="scroll-mt-20">
-      <Container className="flex flex-col gap-14">
+      <Container className="flex flex-col gap-10">
         <Reveal>
           <SectionHeader
             id="cases-title"
@@ -35,11 +35,11 @@ export async function Cases() {
         <ul
           id={TRACK}
           aria-label={t("list")}
-          className="grid snap-x snap-mandatory [scrollbar-width:thin] auto-cols-[calc((100%_+_24px)/var(--n)_-_24px)] grid-flow-col gap-6 overflow-x-auto pb-4 [--n:1.15] md:[--n:2.2] lg:[--n:3.2] xl:[--n:4]"
+          className="grid snap-x snap-mandatory [scrollbar-width:none] auto-cols-[calc((100%_+_24px)/var(--n)_-_24px)] grid-flow-col gap-6 overflow-x-auto [--n:1.15] md:[--n:2.2] lg:[--n:3.2] xl:[--n:3.5] [&::-webkit-scrollbar]:hidden"
         >
           {items.map((item) => (
             <li key={item.slug} className="snap-start">
-              <CaseCard item={item} readLabel={t("read")} />
+              <CaseCard item={item} />
             </li>
           ))}
         </ul>

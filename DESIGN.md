@@ -213,7 +213,7 @@ Subconjuntos `latin` y `latin-ext` (tildes y ñ). `display: 'swap'`.
 | `sm`           | < 640     | Una columna. Encabezados se apilan (texto derecho pasa debajo). Nav se reduce a nombre + ⌘K + menú. Carrusel muestra 1,15 tarjetas. Bento en una columna. Ocultar FIG_01 o mostrarla debajo del texto a 80 %. |
 | `md`           | 640–1023  | Carrusel 2,2 tarjetas. Hero apilado. Bento en una columna.                                                                                                                                                    |
 | `lg`           | 1024–1439 | Diseño completo; carrusel 3,2 tarjetas.                                                                                                                                                                       |
-| `xl`           | ≥ 1440    | Carrusel 4 tarjetas visibles.                                                                                                                                                                                 |
+| `xl`           | ≥ 1440    | Carrusel 3,5 tarjetas (con 4 casos todo cabría y las flechas no harían nada).                                                                                                                                 |
 
 Probar siempre en 390, 768, 1024, 1440 y 1920 px.
 
@@ -238,7 +238,7 @@ Probar siempre en 390, 768, 1024, 1440 y 1920 px.
 
 - Etiqueta: guion de 18×2 px `--accent` + texto `label` `--text-3`.
 - Título: `section`, termina en punto `--accent`.
-- Derecha: `lead` en `--text-2`, alineado a la base del título. Si hay controles, van debajo del texto.
+- Derecha: `lead` en `--text-2`, centrado verticalmente respecto al título. Si hay controles, van debajo del texto.
 - **Nunca** dejar la columna derecha vacía.
 
 ### 5.3 Botones
