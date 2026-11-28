@@ -239,7 +239,7 @@ Probar siempre en 390, 768, 1024, 1440 y 1920 px.
 
 - Etiqueta: guion de 18×2 px `--accent` + texto `label` `--text-3`.
 - Título: `section`, termina en punto `--accent`.
-- Derecha: `lead` en `--text-2`, centrado verticalmente contra el título (no contra etiqueta + título). Si hay controles, van debajo del texto; la columna va pegada al borde derecho para no chocar con títulos largos. En "Casos" las flechas van en una fila sobre el carrusel, a la derecha, y "Ver todos los proyectos" debajo de las tarjetas, alineado al borde izquierdo.
+- Derecha: `lead` en `--text-2`, centrado verticalmente contra el título (no contra etiqueta + título). Si hay controles, van debajo del texto; la columna va pegada al borde derecho para no chocar con títulos largos. En "Casos" las flechas van en una fila sobre el carrusel, a la derecha, y "Ver todos los proyectos" debajo de las tarjetas, centrado.
 - **Nunca** dejar la columna derecha vacía.
 
 ### 5.3 Botones
@@ -341,18 +341,18 @@ Regla: en el carrusel, no repetir el mismo tono en tarjetas vecinas; máximo una
 
 ### 7.2 Catálogo (no agregar otras)
 
-| Efecto                   | Dónde                                         | Detalle                                                                           |
-| ------------------------ | --------------------------------------------- | --------------------------------------------------------------------------------- |
-| Entrada escalonada       | Hero (etiqueta, titular, bajada, botones)     | `translateY(16px)` → 0 y opacidad, 900 ms, desfase 150 ms. Solo al cargar.        |
-| Revelado al hacer scroll | Encabezados de sección y tarjetas             | Una vez, al entrar al 20 % del viewport; `translateY(12px)` → 0, 600 ms.          |
-| Flotación                | FIG_01                                        | `translateY(0 → -8px)` en 7 s, `ease-in-out`, infinito. Pausar fuera de pantalla. |
-| Parallax leve            | FIG_01 al hacer scroll (estilo Maxime, sutil) | Máximo 24 px de desplazamiento. Desactivado en móvil.                             |
-| Hover de tarjeta         | Arte del caso                                 | `scale(1.04)`, 600 ms.                                                            |
-| Hover de flecha          | Botón primario y enlaces                      | Flecha `translateX(3px)`, 160 ms.                                                 |
-| Cambio de tema (ícono)   | Botón claro/oscuro del header                 | Sol y luna se cruzan con `opacity` + `rotate(±90°)` + `scale(.85→1)`, 160 ms. Hover: ícono `scale(1.08)`; al pulsar, botón `scale(.96)`. |
+| Efecto                   | Dónde                                         | Detalle                                                                                                                                              |
+| ------------------------ | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entrada escalonada       | Hero (etiqueta, titular, bajada, botones)     | `translateY(16px)` → 0 y opacidad, 900 ms, desfase 150 ms. Solo al cargar.                                                                           |
+| Revelado al hacer scroll | Encabezados de sección y tarjetas             | Una vez, al entrar al 20 % del viewport; `translateY(12px)` → 0, 600 ms.                                                                             |
+| Flotación                | FIG_01                                        | `translateY(0 → -8px)` en 7 s, `ease-in-out`, infinito. Pausar fuera de pantalla.                                                                    |
+| Parallax leve            | FIG_01 al hacer scroll (estilo Maxime, sutil) | Máximo 24 px de desplazamiento. Desactivado en móvil.                                                                                                |
+| Hover de tarjeta         | Arte del caso                                 | `scale(1.04)`, 600 ms.                                                                                                                               |
+| Hover de flecha          | Botón primario y enlaces                      | Flecha `translateX(3px)`, 160 ms.                                                                                                                    |
+| Cambio de tema (ícono)   | Botón claro/oscuro del header                 | Sol y luna se cruzan con `opacity` + `rotate(±90°)` + `scale(.85→1)`, 160 ms. Hover: ícono `scale(1.08)`; al pulsar, botón `scale(.96)`.             |
 | Cambio de idioma         | Botón EN/ES del header                        | Misma cáscara que ícono (borde, 44 px). Hover: el código se desplaza `translateY(-50%)` y aparece `↔` en `--accent` debajo; al pulsar, `scale(.96)`. |
-| Progreso de lectura      | Header                                        | Ancho ligado al scroll con `requestAnimationFrame`.                               |
-| Text Pressure            | Nombre del pie                                | Ver §7.3.                                                                         |
+| Progreso de lectura      | Header                                        | Ancho ligado al scroll con `requestAnimationFrame`.                                                                                                  |
+| Text Pressure            | Nombre del pie                                | Ver §7.3.                                                                                                                                            |
 
 ### 7.3 React Bits · Text Pressure (adaptado)
 
