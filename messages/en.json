@@ -25,5 +25,87 @@
   "locale": {
     "switch": "Ver en español",
     "label": "ES"
+  },
+  "hero": {
+    "label": "Backend · Cloud · Security",
+    "title": "Software that stays standing,",
+    "titleEm": "even on its worst day.",
+    "lead": "I design backends, cloud infrastructure and security workflows for systems where a mistake is expensive. AI can suggest; rules decide.",
+    "primary": "See the work",
+    "secondary": "About me",
+    "fig": {
+      "caption": "FIG_01 · how a system decides",
+      "ui": "INTERFACE",
+      "ai": "AI · SUGGESTS",
+      "rules": "RULES · DECIDE",
+      "data": "DATA · AUDITED",
+      "alt": "Diagram of four stacked layers. On top, the interface. Below it, a dashed layer where AI suggests. Then the highlighted rules layer, which makes the decision. At the base, the data, audited."
+    }
+  },
+  "cases": {
+    "label": "Work",
+    "title": "Problems where a mistake is expensive",
+    "lead": "Each case covers the problem, the decisions, and what went wrong.",
+    "prev": "Previous case",
+    "next": "Next case",
+    "read": "Read the case",
+    "all": "See all projects",
+    "list": "Case studies"
+  },
+  "method": {
+    "label": "Method",
+    "title": "How I work",
+    "lead": "Two rules I apply on every project, big or small.",
+    "ai": {
+      "title": "AI suggests, code decides",
+      "body": "A model can propose. The final call belongs to explicit, tested rules that leave a trail.",
+      "rows": {
+        "suggest": "ai.suggest(\"approve\")",
+        "r1": "rule: document is current",
+        "r2": "rule: signature is valid",
+        "decide": "decide → approve"
+      }
+    },
+    "sec": {
+      "title": "Security starts with the first commit",
+      "body": "Secrets, dependencies and code are checked on every change, not at the end.",
+      "rows": {
+        "secrets": "secrets",
+        "deps": "dependencies",
+        "code": "code",
+        "live": "live app",
+        "prod": "production"
+      }
+    }
+  },
+  "about": {
+    "label": "Beyond code",
+    "title": "Nice to meet you, I’m Nicolás",
+    "lead": "[ ] One first-person paragraph: where I’m from, what drives me and what I do when I’m not coding.",
+    "facts": [
+      {
+        "k": "Hobby",
+        "v": "[ ]"
+      },
+      {
+        "k": "Hobby",
+        "v": "[ ]"
+      },
+      {
+        "k": "Favorite color",
+        "v": "Red"
+      }
+    ]
+  },
+  "footer": {
+    "label": "Contact",
+    "question": "Do your systems also need to survive their worst day?",
+    "cta": "Let’s talk",
+    "email": "Email",
+    "copy": "Copy email",
+    "copied": "Copied",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "links": "Contact links"
   }
 }

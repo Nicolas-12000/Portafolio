@@ -168,3 +168,40 @@ html {
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Movimiento · DESIGN.md §7.2 ────────────────────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Entrada escalonada del hero, solo al cargar. */
+.rise {
+  animation: rise 900ms var(--ease-brand) both;
+  animation-delay: calc(var(--i, 0) * 150ms);
+}
+
+/* Revelado al hacer scroll; sin JS no se oculta nada. */
+@media (scripting: enabled) {
+  .reveal:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.reveal {
+  transition:
+    opacity 600ms var(--ease-brand),
+    transform 600ms var(--ease-brand);
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+.float {
+  animation: float 7s ease-in-out infinite alternate;
+}

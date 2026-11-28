@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { themeScript } from "@/lib/theme";
 import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import "../globals.css";
 
 const literata = Literata({
@@ -62,6 +63,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <Header />
           <main id="contenido">{children}</main>
+          <Footer />
         </NextIntlClientProvider>
       </body>
     </html>

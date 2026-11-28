@@ -6,6 +6,7 @@ export default defineConfig({
     alias: {
       "@content": fileURLToPath(new URL("./.velite", import.meta.url)),
       "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@site": fileURLToPath(new URL(".", import.meta.url)),
     },
   },
   test: { include: ["tests/unit/**/*.test.ts"] },

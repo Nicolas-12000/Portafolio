@@ -1,12 +1,15 @@
-import { getTranslations } from "next-intl/server";
-import { Container } from "@/components/layout/Container";
+import { Hero } from "@/components/home/Hero";
+import { Cases } from "@/components/home/Cases";
+import { Method } from "@/components/home/Method";
+import { AboutMe } from "@/components/home/AboutMe";
 
-// Portada provisional: las secciones llegan en la Fase 3.
-export default async function Home() {
-  const t = await getTranslations("meta");
+export default function Home() {
   return (
-    <Container className="py-28">
-      <h1 className="font-serif text-display text-fg">{t("title")}</h1>
-    </Container>
+    <div className="flex flex-col gap-[72px] lg:gap-[120px]">
+      <Hero />
+      <Cases />
+      <Method />
+      <AboutMe />
+    </div>
   );
 }
