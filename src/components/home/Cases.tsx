@@ -23,32 +23,31 @@ export async function Cases() {
             label={t("label")}
             title={t("title")}
             lead={t("lead")}
-            controls={
-              <CarouselControls
-                target={TRACK}
-                prev={t("prev")}
-                next={t("next")}
-              />
-            }
           />
         </Reveal>
-        <ul
-          id={TRACK}
-          aria-label={t("list")}
-          className="grid snap-x snap-mandatory [scrollbar-width:none] auto-cols-[calc((100%_+_24px)/var(--n)_-_24px)] grid-flow-col gap-6 overflow-x-auto [--n:1.15] md:[--n:2.2] lg:[--n:3.2] xl:[--n:3.5] [&::-webkit-scrollbar]:hidden"
-        >
-          {items.map((item) => (
-            <li key={item.slug} className="snap-start">
-              <CaseCard item={item} />
-            </li>
-          ))}
-        </ul>
-        <Link
-          href="/proyectos"
-          className={buttonClasses("link", "md", "self-start")}
-        >
-          {t("all")} <ButtonArrow />
-        </Link>
+        <div className="flex flex-col gap-6">
+          <div className="flex items-center justify-between gap-4">
+            <Link href="/proyectos" className={buttonClasses("link", "md")}>
+              {t("all")} <ButtonArrow />
+            </Link>
+            <CarouselControls
+              target={TRACK}
+              prev={t("prev")}
+              next={t("next")}
+            />
+          </div>
+          <ul
+            id={TRACK}
+            aria-label={t("list")}
+            className="grid snap-x snap-mandatory [scrollbar-width:none] auto-cols-[calc((100%_+_24px)/var(--n)_-_24px)] grid-flow-col gap-6 overflow-x-auto [--n:1.15] md:[--n:2.2] lg:[--n:3.2] xl:[--n:3.5] [&::-webkit-scrollbar]:hidden"
+          >
+            {items.map((item) => (
+              <li key={item.slug} className="snap-start">
+                <CaseCard item={item} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
     </section>
   );

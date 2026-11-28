@@ -45,7 +45,7 @@ function Cell({
 }) {
   return (
     <div className="flex flex-col gap-8 p-6 sm:p-10">
-      <ul className="flex h-[216px] flex-col justify-center gap-2">{ui}</ul>
+      <ul className="flex h-[216px] flex-col justify-start gap-2">{ui}</ul>
       <div className="flex flex-col gap-2">
         <h3 className="text-[17px] leading-[1.4] font-semibold text-fg">
           {title}
@@ -67,7 +67,7 @@ export async function Method() {
       aria-labelledby="method-title"
       className="scroll-mt-20"
     >
-      <Container className="flex flex-col gap-14">
+      <Container className="flex flex-col gap-10">
         <Reveal>
           <SectionHeader
             id="method-title"

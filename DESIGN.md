@@ -239,7 +239,7 @@ Probar siempre en 390, 768, 1024, 1440 y 1920 px.
 
 - Etiqueta: guion de 18×2 px `--accent` + texto `label` `--text-3`.
 - Título: `section`, termina en punto `--accent`.
-- Derecha: `lead` en `--text-2`, centrado verticalmente respecto al título. Si hay controles, van debajo del texto.
+- Derecha: `lead` en `--text-2`, centrado verticalmente contra el título (no contra etiqueta + título). Si hay controles, van debajo del texto; en "Casos" las flechas van en una fila sobre el carrusel, a la derecha, con "Ver todos los proyectos" a la izquierda.
 - **Nunca** dejar la columna derecha vacía.
 
 ### 5.3 Botones
