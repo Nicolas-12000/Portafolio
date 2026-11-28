@@ -8,35 +8,13 @@ type Labels = {
 };
 
 // FIG_01 · cuatro planos isométricos (DESIGN.md §6). Solo trazos de 1 px, colores por token.
-// Se dibuja de abajo hacia arriba para que cada plano tape al de abajo.
-const planes = [
-  {
-    key: "data",
-    path: "M260 330L470 400L260 455L50 400Z",
-    stroke: "var(--line-2)",
-    dash: "4 4",
-  },
-  {
-    key: "rules",
-    path: "M260 255L470 325L260 380L50 325Z",
-    stroke: "var(--accent)",
-    fill: "var(--accent-soft)",
-  },
-  {
-    key: "ai",
-    path: "M260 180L470 250L260 305L50 250Z",
-    stroke: "var(--line-2)",
-    fill: "var(--surface)",
-  },
-  {
-    key: "ui",
-    path: "M260 105L470 175L260 230L50 175Z",
-    stroke: "var(--text-3)",
-    fill: "var(--surface)",
-  },
-] as const;
+// Orden de pintado = orden de capas: cada plano (con su detalle) tapa a los de abajo.
+const T3 = "var(--text-3)";
+const L2 = "var(--line-2)";
+const ACC = "var(--accent)";
+const SURF = "var(--surface)";
 
-// Etiquetas con línea guía: [clave, línea, x, y, color, ancla]
+// Etiquetas con línea guía.
 const tags = [
   { key: "ui", line: "M470 175L500 160", x: 430, y: 152 },
   { key: "ai", line: "M50 250L20 232", x: 4, y: 224 },
@@ -58,35 +36,35 @@ export function Fig01({ labels }: { labels: Labels }) {
         fill="none"
         strokeWidth="1"
       >
-        {planes.map((p) => (
-          <path
-            key={p.key}
-            d={p.path}
-            stroke={p.stroke}
-            fill={"fill" in p ? p.fill : "none"}
-            strokeDasharray={"dash" in p ? p.dash : undefined}
-          />
-        ))}
-        {/* Detalle de reglas (carmín) y de IA (punteado) */}
+        {/* Datos · auditados (base, punteado) */}
+        <path
+          d="M260 330L470 400L260 455L50 400Z"
+          stroke={L2}
+          strokeDasharray="4 4"
+        />
+        {/* Reglas · deciden */}
+        <path
+          d="M260 255L470 325L260 380L50 325Z"
+          stroke={ACC}
+          fill="var(--accent-soft)"
+        />
         <path
           d="M90 318L230 270M120 334L260 286M150 350L290 302"
-          stroke="var(--accent)"
+          stroke={ACC}
           strokeOpacity=".6"
         />
+        {/* IA · sugiere */}
+        <path d="M260 180L470 250L260 305L50 250Z" stroke={L2} fill={SURF} />
         <path
           d="M120 252L200 225M140 262L250 225M170 272L230 252"
-          stroke="var(--text-3)"
+          stroke={T3}
           strokeDasharray="3 5"
         />
-        <g
-          fontSize="10.5"
-          letterSpacing=".06em"
-          className="font-mono"
-          fill="var(--text-3)"
-        >
+        {/* Interfaz (arriba) */}
+        <path d="M260 105L470 175L260 230L50 175Z" stroke={T3} fill={SURF} />
+        <g fontSize="10.5" letterSpacing=".06em" className="font-mono">
           {tags.map((t) => {
-            const on = t.key === "rules";
-            const color = on ? "var(--accent)" : "var(--text-3)";
+            const color = t.key === "rules" ? ACC : T3;
             return (
               <g key={t.key}>
                 <path d={t.line} stroke={color} />
