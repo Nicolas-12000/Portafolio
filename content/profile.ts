@@ -3,11 +3,10 @@
 export const profile = {
   name: "Nicolás García",
   shortName: "Nicolás",
-  // TODO: completar antes del lanzamiento.
-  email: "",
+  email: "nikolasg12000@gmail.com",
   links: {
     github: "https://github.com/Nicolas-12000",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/nicolas-garcia-pasmino",
   },
   cv: {
     es: "/cv/nicolas-garcia-es.pdf",

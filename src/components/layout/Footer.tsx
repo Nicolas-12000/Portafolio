@@ -3,7 +3,6 @@ import { profile } from "@site/content/profile";
 import { Container } from "./Container";
 import { CopyEmail } from "./CopyEmail";
 import { GiantName } from "./GiantName";
-import { Label } from "@/components/ui/Label";
 
 export async function Footer() {
   const t = await getTranslations("footer");
@@ -17,30 +16,24 @@ export async function Footer() {
   return (
     <footer
       id="contact"
-      className="mt-28 overflow-hidden border-t border-line pt-20 lg:mt-32"
+      className="mt-28 overflow-hidden border-t border-line pt-18 lg:mt-32"
     >
-      <Container className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex max-w-[28ch] flex-col gap-6">
-          <Label>{t("label")}</Label>
-          <p className="font-serif text-h3 text-fg">
-            {t("question")}{" "}
-            <span className="whitespace-nowrap">
-              {t("cta")}
-              <span className="text-accent">.</span>
-            </span>
-          </p>
-        </div>
+      <Container className="flex flex-col gap-8 lg:flex-row lg:justify-between">
+        <p className="max-w-[540px] font-serif text-h3 text-fg">
+          {t("question")}{" "}
+          <span className="whitespace-nowrap">
+            {t("cta")}
+            <span className="text-accent">.</span>
+          </span>
+        </p>
         <ul
           aria-label={t("links")}
-          className="flex flex-wrap items-center gap-x-6 gap-y-3"
+          className="flex flex-col gap-2.5 text-small"
         >
           {email && (
             <li className="flex items-center gap-3">
-              <a
-                href={`mailto:${email}`}
-                className="text-ui text-fg/80 hover:text-fg"
-              >
-                {email}
+              <a href={`mailto:${email}`} className="text-fg/80 hover:text-fg">
+                {email} <span aria-hidden="true">↗</span>
               </a>
               <CopyEmail email={email} label={t("copy")} done={t("copied")} />
             </li>
@@ -51,7 +44,7 @@ export async function Footer() {
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1 text-ui text-fg/80 hover:text-fg"
+                className="inline-flex min-h-11 items-center gap-1 text-fg/80 hover:text-fg"
               >
                 {l.label} <span aria-hidden="true">↗</span>
               </a>
@@ -59,7 +52,7 @@ export async function Footer() {
           ))}
         </ul>
       </Container>
-      <Container className="mt-16">
+      <Container className="mt-12">
         <GiantName text={profile.shortName} />
       </Container>
     </footer>

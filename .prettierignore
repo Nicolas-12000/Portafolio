@@ -3,3 +3,6 @@ pnpm-lock.yaml
 .velite
 public
 plan.md
+test-results
+playwright-report
+.scratch
