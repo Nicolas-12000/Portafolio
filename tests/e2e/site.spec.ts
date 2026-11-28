@@ -1,6 +1,19 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+test("vuelve de un caso sin dejar la página anterior en el DOM", async ({
+  page,
+}) => {
+  await page.goto("/#about");
+  await expect(page.locator("#about-title")).toBeVisible();
+  await page.getByRole("link", { name: /^2025 PILO/ }).click();
+  await expect(page).toHaveURL(/\/casos\/pilo$/);
+  await page.getByRole("link", { name: "Nicolás García" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".case-page")).toHaveCount(0);
+  await expect(page.locator("h1")).toHaveCount(1);
+});
+
 test("la raíz redirige al idioma y la portada se entiende", async ({
   page,
 }) => {
