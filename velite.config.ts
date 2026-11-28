@@ -1,3 +1,4 @@
+import rehypeSlug from "rehype-slug";
 import { defineConfig, s } from "velite";
 
 const LOCALES = ["es", "en"] as const;
@@ -59,5 +60,7 @@ export default defineConfig({
     base: "/static/",
     clean: true,
   },
+  // ids en los títulos para el índice (mismo algoritmo que s.toc()).
+  mdx: { rehypePlugins: [rehypeSlug] },
   collections: { cases },
 });

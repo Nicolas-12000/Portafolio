@@ -35,7 +35,7 @@ src/app/                  → rutas: solo leen de lib/ y componen componentes
 ## Reglas
 
 - **Tokens siempre:** ningún color, tamaño, radio o sombra suelto. Solo clases que mapean a tokens de `DESIGN.md` (`bg-bg`, `text-fg-2`, `border-line`, `rounded-lg`…). Nada de `#hex` ni `[valor]` arbitrario salvo que el valor esté definido en `DESIGN.md`.
-- **Server Components por defecto.** `'use client'` solo en: interruptor de tema, selector de idioma, paleta ⌘K, carrusel, Text Pressure, barra de progreso, revelado al hacer scroll, copiar correo. Cada uno en su propio archivo y lo más pequeño posible.
+- **Server Components por defecto.** `'use client'` solo en: interruptor de tema, selector de idioma, paleta ⌘K, carrusel, Text Pressure, barra de progreso, revelado al hacer scroll, copiar correo, índice del caso. Cada uno en su propio archivo y lo más pequeño posible.
 - **Todo estático (SSG).** Sin fetch en el cliente ni APIs que solo existan en un servidor; el sitio debe poder exportarse con `output: 'export'`.
 - **Textos:** nada de texto visible duro en componentes; sale de `messages/*.json` o `content/`.
 - **Movimiento:** solo `transform` y `opacity`, solo los efectos del catálogo de `DESIGN.md` §7, siempre respetando `prefers-reduced-motion`.

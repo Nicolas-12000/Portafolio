@@ -14,7 +14,10 @@ export async function Footer() {
   ].filter((l) => l.href);
 
   return (
-    <footer className="mt-28 overflow-hidden border-t border-line pt-20 lg:mt-32">
+    <footer
+      id="contact"
+      className="mt-28 overflow-hidden border-t border-line pt-20 lg:mt-32"
+    >
       <Container className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex max-w-[28ch] flex-col gap-6">
           <Label>{t("label")}</Label>

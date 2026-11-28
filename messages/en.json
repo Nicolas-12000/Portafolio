@@ -107,5 +107,36 @@
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "links": "Contact links"
+  },
+  "case": {
+    "breadcrumb": "Breadcrumb",
+    "cases": "Work",
+    "readingTime": "{minutes} min read",
+    "repo": "Repository",
+    "demo": "Demo",
+    "toc": "On this page",
+    "next": "Next case",
+    "contact": "Facing a similar problem?",
+    "contactCta": "Let’s talk",
+    "decision": "Decision",
+    "limit": "Limit",
+    "before": "Before",
+    "after": "After"
+  },
+  "projects": {
+    "label": "Projects",
+    "title": "All projects",
+    "lead": "Featured case studies first, then smaller projects in one line each.",
+    "cases": "Case studies",
+    "others": "Other projects",
+    "repo": "Repository",
+    "demo": "Demo"
+  },
+  "notFound": {
+    "label": "404",
+    "title": "This page had its worst day",
+    "lead": "It doesn’t exist or it moved. Everything else is still standing.",
+    "home": "Go home",
+    "cases": "See the work"
   }
 }

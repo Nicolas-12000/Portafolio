@@ -107,5 +107,36 @@
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "links": "Enlaces de contacto"
+  },
+  "case": {
+    "breadcrumb": "Migas de pan",
+    "cases": "Casos",
+    "readingTime": "{minutes} min de lectura",
+    "repo": "Repositorio",
+    "demo": "Demo",
+    "toc": "En esta página",
+    "next": "Siguiente caso",
+    "contact": "¿Tienes un problema parecido?",
+    "contactCta": "Hablemos",
+    "decision": "Decisión",
+    "limit": "Límite",
+    "before": "Antes",
+    "after": "Después"
+  },
+  "projects": {
+    "label": "Proyectos",
+    "title": "Todos los proyectos",
+    "lead": "Los casos destacados primero; después, proyectos más pequeños en una línea.",
+    "cases": "Casos de estudio",
+    "others": "Otros proyectos",
+    "repo": "Repositorio",
+    "demo": "Demo"
+  },
+  "notFound": {
+    "label": "404",
+    "title": "Esta página tuvo su peor día",
+    "lead": "No existe o cambió de lugar. Lo demás sigue en pie.",
+    "home": "Ir al inicio",
+    "cases": "Ver los casos"
   }
 }
