@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "title": "Nicolás García · Backend, cloud and security",
+    "description": "Software that stays standing, even on its worst day. Case studies in backend, cloud and security."
+  },
+  "header": {
+    "name": "Nicolás García",
+    "home": "Home",
+    "nav": {
+      "cases": "Work",
+      "method": "How I work",
+      "about": "Beyond code"
+    },
+    "goTo": "Go to…",
+    "cv": "CV",
+    "menu": "Menu",
+    "mainNav": "Main navigation",
+    "skip": "Skip to content"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
+  "locale": {
+    "switch": "ES · Ver en español",
+    "label": "ES"
+  },
+  "hero": {
+    "label": "Backend · Cloud · Security",
+    "title": "Software that stays standing,",
+    "titleEm": "even on its worst day.",
+    "lead": "I’m Nicolás, a software engineer focused on backend, cloud and security. I build products from how the people who’ll use them actually work.",
+    "primary": "See the work",
+    "secondary": "About me",
+    "fig": {
+      "caption": "FIG_01 · how I build a system",
+      "people": "PEOPLE · WHO USES IT",
+      "business": "BUSINESS · WHAT THEY NEED",
+      "code": "CODE · WHAT DELIVERS IT",
+      "security": "SECURITY · WHAT PROTECTS IT",
+      "alt": "Diagram of four stacked layers. On top, the code that delivers the logic. On the left, the people who use the system. The crimson layer: what the business needs. At the base, dashed, the security that protects it."
+    }
+  },
+  "cases": {
+    "label": "Work",
+    "title": "Problems where a mistake is expensive",
+    "lead": "Projects where failure wasn’t an option. Each case covers what happened, what I decided, and what came out of it.",
+    "prev": "Previous case",
+    "next": "Next case",
+    "all": "See all projects",
+    "list": "Case studies"
+  },
+  "method": {
+    "label": "Method",
+    "title": "How I work",
+    "lead": "Two rules I repeat on every project: understand who it’s for and protect it all the way to production.",
+    "people": {
+      "title": "Business first, then code",
+      "body": "I learn who will use the software and how they work. Those decisions are made by someone who listens, not by a tool.",
+      "rows": {
+        "user": {
+          "k": "user → who uses it, when and why"
+        },
+        "business": {
+          "k": "business: how the process works",
+          "v": "understood"
+        },
+        "rules": {
+          "k": "rules: edge cases and exceptions",
+          "v": "agreed"
+        },
+        "design": {
+          "k": "software design",
+          "v": "fitted to the person"
+        }
+      }
+    },
+    "sec": {
+      "title": "Security starts with the first commit",
+      "body": "Every change goes through automated checks before it reaches production, not at the end.",
+      "rows": {
+        "secrets": "secrets",
+        "deps": "dependencies",
+        "code": "code",
+        "live": "live app",
+        "prod": "production"
+      }
+    }
+  },
+  "about": {
+    "label": "Beyond code",
+    "title": "Nice to meet you, I’m Nicolás",
+    "lead": "[ ] One first-person paragraph: where I’m from, what drives me and what I do when I’m not coding.",
+    "facts": [
+      {
+        "k": "Hobby",
+        "v": "[ ]"
+      },
+      {
+        "k": "Hobby",
+        "v": "[ ]"
+      },
+      {
+        "k": "Favorite color",
+        "v": "Red"
+      }
+    ]
+  },
+  "footer": {
+    "question": "Do your systems also need to survive their worst day?",
+    "cta": "Let’s talk",
+    "copy": {
+      "email": "Copy email",
+      "linkedin": "Copy LinkedIn link",
+      "github": "Copy GitHub link"
+    },
+    "copied": "Copied",
+    "links": "Contact links"
+  },
+  "case": {
+    "breadcrumb": "Breadcrumb",
+    "cases": "Work",
+    "readingTime": "{minutes} min read",
+    "repo": "Repository",
+    "demo": "Demo",
+    "toc": "On this page",
+    "next": "Next case",
+    "contact": "Facing a similar problem?",
+    "contactCta": "Let’s talk",
+    "decision": "Decision",
+    "limit": "Limit",
+    "before": "Before",
+    "after": "After"
+  },
+  "projects": {
+    "label": "Projects",
+    "title": "All projects",
+    "lead": "Featured case studies first, then smaller projects in one line each.",
+    "cases": "Case studies",
+    "others": "Other projects",
+    "repo": "Repository",
+    "demo": "Demo"
+  },
+  "notFound": {
+    "label": "404",
+    "title": "This page had its worst day",
+    "lead": "It doesn’t exist or it moved. Everything else is still standing.",
+    "home": "Go home",
+    "cases": "See the work"
+  },
+  "palette": {
+    "label": "Command palette",
+    "placeholder": "Search a case or an action…",
+    "empty": "No results.",
+    "cases": "Work",
+    "sections": "Sections",
+    "actions": "Actions",
+    "preferences": "Preferences",
+    "home": "Home",
+    "projects": "All projects",
+    "copyEmail": "Copy email",
+    "downloadCv": "Download CV",
+    "github": "Open GitHub",
+    "linkedin": "Open LinkedIn",
+    "theme": "Toggle theme",
+    "language": "Ver en español",
+    "loading": "Loading"
+  }
+}
