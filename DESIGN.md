@@ -301,7 +301,8 @@ Regla: en el carrusel, no repetir el mismo tono en tarjetas vecinas; máximo una
 ### 5.8 Pie
 
 - Frase en `h3-serif` + "Hablemos" con punto `--accent`.
-- Enlaces: correo (con botón copiar), LinkedIn, GitHub, con "↗".
+- Enlaces en columna, mostrando la dirección sin protocolo (correo, LinkedIn, GitHub) con "↗". Hover: texto al 100 % y la flecha pasa a `--accent` y se mueve 3 px en diagonal (160 ms).
+- Cada enlace lleva un botón copiar de ícono (44×44, `aria-label`); al copiar, el ícono pasa a "✓" en `--ok` 2 s y se anuncia "Copiado".
 - Nombre gigante "Nicolás." en `giant`, color `--ghost`, punto `--accent`, recortado por el borde inferior (overflow hidden). Aquí vive Text Pressure (§7.3).
 
 ### 5.9 Paleta ⌘K

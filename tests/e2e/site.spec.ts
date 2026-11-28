@@ -99,3 +99,34 @@ test("las flechas desplazan el carrusel también en pantallas anchas", async ({
     .poll(() => track.evaluate((e) => e.scrollLeft))
     .toBeGreaterThan(0);
 });
+
+test("cada enlace del pie se puede copiar", async ({
+  page,
+  context,
+  isMobile,
+}) => {
+  test.skip(isMobile, "permisos de portapapeles solo en escritorio");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/es");
+  await page.getByRole("button", { name: "Copiar enlace de GitHub" }).click();
+  await expect(
+    page.locator("footer [aria-live]").filter({ hasText: "Copiado" }),
+  ).toHaveCount(1);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "https://github.com/Nicolas-12000",
+  );
+});
+
+for (const width of [1440, 1024]) {
+  test(`nada tapa los enlaces del pie a ${width} px`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "anchos de escritorio");
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/es");
+    // trial: verifica que el clic llegaría al elemento sin hacerlo.
+    for (const el of await page.locator("footer ul a, footer ul button").all())
+      await el.click({ trial: true, timeout: 2000 });
+  });
+}

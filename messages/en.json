@@ -99,11 +99,12 @@
   "footer": {
     "question": "Do your systems also need to survive their worst day?",
     "cta": "Let’s talk",
-    "email": "Email",
-    "copy": "Copy email",
+    "copy": {
+      "email": "Copy email",
+      "linkedin": "Copy LinkedIn link",
+      "github": "Copy GitHub link"
+    },
     "copied": "Copied",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
     "links": "Contact links"
   },
   "case": {

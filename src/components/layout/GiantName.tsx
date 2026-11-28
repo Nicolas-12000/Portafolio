@@ -34,7 +34,7 @@ export function GiantName({ text }: { text: string }) {
     <p
       ref={ref}
       aria-hidden="true"
-      className="text-center font-serif text-giant font-medium whitespace-nowrap text-ghost select-none"
+      className="pointer-events-none text-center font-serif text-giant font-medium whitespace-nowrap text-ghost select-none"
     >
       {active ? <TextPressure text={text} /> : text}
       <span className="text-accent">.</span>

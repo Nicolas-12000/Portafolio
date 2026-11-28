@@ -1,14 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { CheckIcon, CopyIcon } from "@/components/ui/icons";
 
-/** Copia el correo y anuncia "Copiado" 2 s en una región aria-live. */
-export function CopyEmail({
-  email,
+/** Copia `value`; muestra ✓ y anuncia "Copiado" 2 s. Si el portapapeles falla, abre `fallback`. */
+export function CopyButton({
+  value,
+  fallback,
   label,
   done,
 }: {
-  email: string;
+  value: string;
+  fallback: string;
   label: string;
   done: string;
 }) {
@@ -16,11 +19,11 @@ export function CopyEmail({
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(email);
+      await navigator.clipboard.writeText(value);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      location.href = `mailto:${email}`;
+      location.href = fallback;
     }
   };
 
@@ -28,9 +31,13 @@ export function CopyEmail({
     <button
       type="button"
       onClick={copy}
-      className="inline-flex h-11 items-center rounded-sm border border-line-2 px-3 font-mono text-[12px] text-fg-2 transition-colors hover:bg-surface"
+      aria-label={label}
+      className="inline-flex size-11 items-center justify-center rounded-sm text-fg-3 transition-colors duration-160 hover:bg-surface hover:text-fg"
     >
-      <span aria-live="polite">{copied ? done : label}</span>
+      {copied ? <CheckIcon className="text-ok" /> : <CopyIcon />}
+      <span aria-live="polite" className="sr-only">
+        {copied ? done : ""}
+      </span>
     </button>
   );
 }
