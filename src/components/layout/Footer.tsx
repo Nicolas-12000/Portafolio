@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { profile } from "@site/content/profile";
 import { Container } from "./Container";
 import { CopyEmail } from "./CopyEmail";
+import { GiantName } from "./GiantName";
 import { Label } from "@/components/ui/Label";
 
 export async function Footer() {
@@ -58,11 +59,8 @@ export async function Footer() {
           ))}
         </ul>
       </Container>
-      <Container aria-hidden="true" className="mt-16 select-none">
-        <p className="-mb-[0.18em] font-serif text-giant font-medium text-ghost">
-          {profile.shortName}
-          <span className="text-accent">.</span>
-        </p>
+      <Container className="mt-16">
+        <GiantName text={profile.shortName} />
       </Container>
     </footer>
   );

@@ -1,0 +1,43 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+
+const TextPressure = dynamic(() => import("@/components/fx/TextPressure"), {
+  ssr: false,
+});
+
+/**
+ * Nombre gigante del pie. Estático por defecto; Text Pressure se carga al entrar en pantalla
+ * solo con puntero fino y sin movimiento reducido (DESIGN.md §7.3).
+ */
+export function GiantName({ text }: { text: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    const ok = matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    ).matches;
+    if (!ok || !ref.current) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setActive(true);
+        io.disconnect();
+      }
+    });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <p
+      ref={ref}
+      aria-hidden="true"
+      className="-mb-[0.12em] font-serif text-giant font-medium whitespace-nowrap text-ghost select-none"
+    >
+      {active ? <TextPressure text={text} /> : text}
+      <span className="text-accent">.</span>
+    </p>
+  );
+}
