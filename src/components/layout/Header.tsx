@@ -6,6 +6,7 @@ import { CommandTrigger } from "./CommandTrigger";
 import { Container } from "./Container";
 import { HeaderBrand } from "./HeaderBrand";
 import { HeaderMainNav } from "./HeaderMainNav";
+import { HeaderRoot, HeaderScrollSpyProvider } from "./HeaderScrollSpy";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -21,41 +22,43 @@ export async function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-[10px]">
-      <a
-        href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:bg-surface focus:px-4 focus:py-2"
-      >
-        {t("skip")}
-      </a>
-      <Container className="flex h-[68px] items-center justify-between gap-6">
-        <HeaderBrand name={t("name")} />
+    <HeaderScrollSpyProvider>
+      <HeaderRoot>
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:bg-surface focus:px-4 focus:py-2"
+        >
+          {t("skip")}
+        </a>
+        <Container className="flex h-17 items-center justify-between gap-6">
+          <HeaderBrand name={t("name")} />
 
-        <div className="flex items-center gap-1 sm:gap-2">
-          <HeaderMainNav
-            ariaLabel={t("mainNav")}
-            labels={{
-              cases: t("nav.cases"),
-              method: t("nav.method"),
-              about: t("nav.about"),
-            }}
-          />
-          <CommandTrigger data={palette} />
-          <ThemeToggle />
-          <LocaleSwitch />
-          <a
-            href={profile.cv[locale]}
-            download
-            className={buttonClasses(
-              "secondary",
-              "sm",
-              "hidden sm:inline-flex",
-            )}
-          >
-            {t("cv")}
-          </a>
-        </div>
-      </Container>
-    </header>
+          <div className="flex items-center gap-1 sm:gap-2">
+            <HeaderMainNav
+              ariaLabel={t("mainNav")}
+              labels={{
+                cases: t("nav.cases"),
+                method: t("nav.method"),
+                about: t("nav.about"),
+              }}
+            />
+            <CommandTrigger data={palette} />
+            <ThemeToggle />
+            <LocaleSwitch />
+            <a
+              href={profile.cv[locale]}
+              download
+              className={buttonClasses(
+                "secondary",
+                "sm",
+                "hidden sm:inline-flex",
+              )}
+            >
+              {t("cv")}
+            </a>
+          </div>
+        </Container>
+      </HeaderRoot>
+    </HeaderScrollSpyProvider>
   );
 }
