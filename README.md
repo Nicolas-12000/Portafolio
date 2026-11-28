@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ng. — Portafolio de Nicolás García Pasmiño
 
-## Getting Started
+Desarrollador de software con foco en backend, nube y seguridad. Este es el código de mi sitio personal.
 
-First, run the development server:
+### 👉 [Ver el sitio en vivo](https://nicolas-garcia-pasmino.vercel.app)
+
+---
+
+## Qué encuentras ahí
+
+- **Casos de estudio** de mis proyectos (PILO, Nítida, ECOS, PITAYA), contados desde el problema, las decisiones y el resultado.
+- **Cómo trabajo**, mi método: primero entender el negocio y a la persona que usa el software, después el código, y la seguridad desde el primer commit hasta producción.
+- **Contacto y CV**, listos para descargar.
+
+## Decisiones que vale la pena mencionar
+
+- **Contenido separado del código.** Los casos y textos viven en archivos MDX validados con esquemas, así que agregar un proyecto no toca los componentes.
+- **Modo oscuro y claro** con paletas propias, no una inversión automática de colores.
+- **Tipografía con intención.** Literata para titulares y lectura, Instrument Sans para la interfaz y JetBrains Mono para las etiquetas.
+- **Accesible y rápido por defecto.** Contraste medido, navegación por teclado, respeto a `prefers-reduced-motion` y fuentes autoalojadas.
+- **Bilingüe** (español e inglés) con rutas y metadatos por idioma.
+
+## Stack
+
+| Área               | Tecnología                                 |
+| ------------------ | ------------------------------------------ |
+| Framework          | Next.js (App Router) + TypeScript estricto |
+| Estilos            | Tailwind CSS v4 con tokens de diseño       |
+| Contenido          | MDX con Velite + Zod                       |
+| i18n               | next-intl                                  |
+| Temas              | next-themes                                |
+| Animación          | Motion                                     |
+| Paleta de comandos | cmdk                                       |
+| Gestor de paquetes | pnpm                                       |
+| Despliegue         | Vercel                                     |
+| CI                 | GitHub Actions                             |
+
+## Correrlo en local
+
+Requisitos: Node 20 o superior y pnpm (`corepack enable`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/Nicolas-12000/Portafolio.git
+cd Portafolio
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Comando          | Qué hace                        |
+| ---------------- | ------------------------------- |
+| `pnpm dev`       | Servidor de desarrollo          |
+| `pnpm build`     | Build de producción             |
+| `pnpm start`     | Sirve el build                  |
+| `pnpm lint`      | Revisa el código con ESLint     |
+| `pnpm typecheck` | Revisa los tipos con TypeScript |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Calidad
 
-## Learn More
+Cada push y pull request pasa por GitHub Actions (lint, tipos y build). El despliegue lo hace Vercel desde `main`, con una vista previa por cada rama.
 
-To learn more about Next.js, take a look at the following resources:
+## Licencia
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Código:** MIT, puedes tomarlo como referencia o inspiración.
+- **Textos, imágenes, logo y marca "ng.":** © Nicolás García Pasmiño. Todos los derechos reservados.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contacto
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- LinkedIn: [nicolas-garcia-pasmino](https://www.linkedin.com/in/nicolas-garcia-pasmino/)
