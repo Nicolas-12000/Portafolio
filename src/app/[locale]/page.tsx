@@ -5,7 +5,7 @@ import { AboutMe } from "@/components/home/AboutMe";
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-[72px] lg:gap-[104px]">
+    <div className="flex flex-col gap-[72px] lg:gap-[112px]">
       <Hero />
       <Cases />
       <Method />

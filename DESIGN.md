@@ -206,7 +206,7 @@ Subconjuntos `latin` y `latin-ext` (tildes y ñ). `display: 'swap'`.
 
 - **Base 4 px.** Escala: 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 88, 104, 120, 128.
 - **Contenedor:** `max-width: 1440px; margin-inline: auto; padding-inline: clamp(20px, 3.5vw, 48px)`. No usar contenedores de 1200 px con márgenes grandes: llenar la pantalla sin pegarse al borde.
-- **Ritmo vertical:** 104 px entre secciones en escritorio (el hero no suma padding inferior); 72 px en móvil; 64–96 px antes del pie. Nunca más de 112 px.
+- **Ritmo vertical:** 112 px entre secciones en escritorio (el hero no suma padding inferior); 72 px en móvil; 64–112 px antes del pie. Nunca más de 128 px.
 - **Rejilla de encabezados:** `grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 64px; align-items: end`.
 
 | Punto de corte | Ancho     | Cambios                                                                                                                                                                                                       |

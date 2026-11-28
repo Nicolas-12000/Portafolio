@@ -30,7 +30,7 @@ export async function Footer() {
   return (
     <footer
       id="contact"
-      className="mt-16 overflow-hidden border-t border-line pt-18 lg:mt-24"
+      className="mt-16 overflow-hidden border-t border-line pt-18 lg:mt-28"
     >
       <Container className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <p className="max-w-[620px] font-serif text-closing text-fg">
