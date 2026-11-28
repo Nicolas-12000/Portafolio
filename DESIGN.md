@@ -349,6 +349,8 @@ Regla: en el carrusel, no repetir el mismo tono en tarjetas vecinas; máximo una
 | Parallax leve            | FIG_01 al hacer scroll (estilo Maxime, sutil) | Máximo 24 px de desplazamiento. Desactivado en móvil.                             |
 | Hover de tarjeta         | Arte del caso                                 | `scale(1.04)`, 600 ms.                                                            |
 | Hover de flecha          | Botón primario y enlaces                      | Flecha `translateX(3px)`, 160 ms.                                                 |
+| Cambio de tema (ícono)   | Botón claro/oscuro del header                 | Sol y luna se cruzan con `opacity` + `rotate(±90°)` + `scale(.85→1)`, 160 ms. Hover: ícono `scale(1.08)`; al pulsar, botón `scale(.96)`. |
+| Cambio de idioma         | Botón EN/ES del header                        | Misma cáscara que ícono (borde, 44 px). Hover: el código se desplaza `translateY(-50%)` y aparece `↔` en `--accent` debajo; al pulsar, `scale(.96)`. |
 | Progreso de lectura      | Header                                        | Ancho ligado al scroll con `requestAnimationFrame`.                               |
 | Text Pressure            | Nombre del pie                                | Ver §7.3.                                                                         |
 

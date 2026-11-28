@@ -44,7 +44,10 @@ export async function Cases() {
               </li>
             ))}
           </ul>
-          <Link href="/proyectos" className={buttonClasses("link", "md")}>
+          <Link
+            href="/proyectos"
+            className={buttonClasses("link", "md", "self-start")}
+          >
             {t("all")} <ButtonArrow />
           </Link>
         </div>
