@@ -52,7 +52,7 @@ export default async function CasePage({
   ].filter((l) => l.href);
 
   return (
-    <article className="pt-12 pb-8 lg:pt-20">
+    <article className="case-page pt-12 pb-10 lg:pt-20 lg:pb-12">
       <JsonLd data={caseJsonLd(locale, item)} />
       <Container className="flex flex-col gap-8">
         <nav aria-label={t("breadcrumb")}>
@@ -121,8 +121,8 @@ export default async function CasePage({
         </div>
       </Container>
 
-      <Container className="mt-24 flex flex-col gap-6 border-t border-line pt-12 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-serif text-h3 text-fg">
+      <Container className="mt-16 flex flex-col justify-center gap-6 border-t border-line py-10 sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex min-h-11.5 items-center font-serif text-h3 text-fg">
           {t("contact")}{" "}
           <Link
             href="/#contact"
@@ -134,7 +134,11 @@ export default async function CasePage({
         {next && (
           <Link
             href={`/casos/${next.slug}`}
-            className={buttonClasses("primary")}
+            className={buttonClasses(
+              "primary",
+              "md",
+              "w-full shrink-0 sm:w-auto",
+            )}
           >
             {t("next")}: {next.title} <ButtonArrow />
           </Link>

@@ -9,7 +9,7 @@ export function IconButton({ className, type = "button", ...props }: Props) {
     <button
       type={type}
       className={cn(
-        "inline-flex size-11 items-center justify-center rounded-md border border-line text-fg transition-colors duration-300 ease-brand hover:bg-surface disabled:opacity-40",
+        "inline-flex size-11 items-center justify-center rounded-md border border-line p-0 leading-none text-fg transition-colors duration-300 ease-brand hover:bg-surface disabled:opacity-40",
         className,
       )}
       {...props}

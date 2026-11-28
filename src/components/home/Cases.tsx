@@ -36,7 +36,7 @@ export async function Cases() {
           <ul
             id={TRACK}
             aria-label={t("list")}
-            className="grid snap-x snap-mandatory [scrollbar-width:none] auto-cols-[calc((100%_+_24px)/var(--n)_-_24px)] grid-flow-col gap-6 overflow-x-auto [--n:1.15] md:[--n:2.2] lg:[--n:3.2] xl:[--n:3.5] [&::-webkit-scrollbar]:hidden"
+            className="grid cursor-grab snap-x snap-mandatory scrollbar-none auto-cols-[calc((100%+24px)/var(--n)-24px)] grid-flow-col gap-6 overflow-x-auto select-none [--n:1.15] md:[--n:2.2] lg:[--n:3.2] xl:[--n:3.5] [&::-webkit-scrollbar]:hidden"
           >
             {items.map((item) => (
               <li key={item.slug} className="snap-start">
@@ -46,7 +46,7 @@ export async function Cases() {
           </ul>
           <Link
             href="/proyectos"
-            className={buttonClasses("link", "md", "self-center")}
+            className={buttonClasses("link", "md", "self-start")}
           >
             {t("all")} <ButtonArrow />
           </Link>

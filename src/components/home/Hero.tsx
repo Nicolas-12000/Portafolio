@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/layout/Container";
 import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
+import { HomeSectionLink } from "@/components/home/HomeSectionLink";
 import { Label } from "@/components/ui/Label";
 import { Fig01 } from "@/components/art/Fig01";
 
@@ -10,10 +10,10 @@ export async function Hero() {
   const f = await getTranslations("hero.fig");
   const fig = {
     caption: f("caption"),
-    ui: f("ui"),
-    ai: f("ai"),
-    rules: f("rules"),
-    data: f("data"),
+    people: f("people"),
+    business: f("business"),
+    code: f("code"),
+    security: f("security"),
     alt: f("alt"),
   };
 
@@ -40,15 +40,21 @@ export async function Hero() {
             className="rise flex flex-wrap gap-3"
             style={{ "--i": 3 } as React.CSSProperties}
           >
-            <Link href="/#cases" className={buttonClasses("primary")}>
+            <HomeSectionLink
+              section="cases"
+              className={buttonClasses("primary")}
+            >
               {t("primary")} <ButtonArrow />
-            </Link>
-            <Link href="/#about" className={buttonClasses("secondary")}>
+            </HomeSectionLink>
+            <HomeSectionLink
+              section="about"
+              className={buttonClasses("secondary")}
+            >
               {t("secondary")}
-            </Link>
+            </HomeSectionLink>
           </div>
         </div>
-        <div className="float mx-auto hidden w-full max-w-[520px] sm:block">
+        <div className="float mx-auto hidden w-full max-w-145 sm:block">
           <Fig01 labels={fig} />
         </div>
       </Container>

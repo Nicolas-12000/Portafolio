@@ -30,22 +30,22 @@
     "label": "Backend · Nube · Seguridad",
     "title": "Software que se mantiene en pie,",
     "titleEm": "incluso en su peor día.",
-    "lead": "Diseño backends, nube y flujos de seguridad para sistemas donde un error cuesta caro. La IA puede sugerir; las reglas deciden.",
+    "lead": "Soy Nicolás, ingeniero de software con foco en backend, nube y seguridad. Construyo productos a partir de cómo trabaja la gente que lo va a usar.",
     "primary": "Ver los casos",
     "secondary": "Conóceme",
     "fig": {
-      "caption": "FIG_01 · cómo decide un sistema",
-      "ui": "INTERFAZ",
-      "ai": "IA · SUGIERE",
-      "rules": "REGLAS · DECIDEN",
-      "data": "DATOS · AUDITADOS",
-      "alt": "Diagrama de cuatro capas apiladas. Arriba, la interfaz. Debajo, una capa punteada donde la IA sugiere. Luego, la capa de reglas, resaltada, que toma la decisión. En la base, los datos, auditados."
+      "caption": "FIG_01 · cómo construyo un sistema",
+      "people": "PERSONAS · QUIÉN LO USA",
+      "business": "NEGOCIO · QUÉ NECESITAN",
+      "code": "CÓDIGO · LO QUE LO CUMPLE",
+      "security": "SEGURIDAD · LO QUE LO PROTEGE",
+      "alt": "Diagrama de cuatro capas apiladas. Arriba, el código que cumple la lógica. A la izquierda, las personas que usan el sistema. La capa resaltada en carmín: el negocio y lo que necesitan. En la base, punteada, la seguridad que lo protege."
     }
   },
   "cases": {
     "label": "Casos",
     "title": "Problemas donde un error cuesta caro",
-    "lead": "Cada caso cuenta el problema, las decisiones y lo que salió mal.",
+    "lead": "Proyectos donde fallar no era una opción. Cada caso cuenta qué pasaba, qué decidí y qué resultó.",
     "prev": "Caso anterior",
     "next": "Caso siguiente",
     "all": "Ver todos los proyectos",
@@ -54,20 +54,31 @@
   "method": {
     "label": "Método",
     "title": "Cómo trabajo",
-    "lead": "Dos reglas que aplico en cada proyecto, grande o pequeño.",
-    "ai": {
-      "title": "La IA sugiere, el código decide",
-      "body": "Un modelo puede proponer. La decisión final la toman reglas explícitas, probadas y con rastro.",
+    "lead": "Dos reglas que repito en cada proyecto: entender a quién le sirve y protegerlo hasta producción.",
+    "people": {
+      "title": "Primero el negocio, después el código",
+      "body": "Entiendo quién va a usar el software y cómo trabaja. Esas decisiones las toma alguien que escucha, no una herramienta.",
       "rows": {
-        "suggest": "ia.sugiere(\"aprobar\")",
-        "r1": "regla: documento vigente",
-        "r2": "regla: firma válida",
-        "decide": "decide → aprobar"
+        "user": {
+          "k": "usuario → quién lo usa, cuándo y para qué"
+        },
+        "business": {
+          "k": "negocio: cómo funciona el proceso",
+          "v": "entendido"
+        },
+        "rules": {
+          "k": "reglas: casos límite y excepciones",
+          "v": "acordadas"
+        },
+        "design": {
+          "k": "diseño del software",
+          "v": "a la medida de la persona"
+        }
       }
     },
     "sec": {
       "title": "La seguridad entra con el primer commit",
-      "body": "Secretos, dependencias y código se revisan en cada cambio, no al final.",
+      "body": "Cada cambio pasa por revisiones automáticas antes de llegar a producción, no al final.",
       "rows": {
         "secrets": "secretos",
         "deps": "dependencias",

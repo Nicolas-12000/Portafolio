@@ -163,7 +163,7 @@ html {
 
 ### 2.5 Uso del rojo (dónde sí y dónde no)
 
-**Sí:** punto final del nombre y de los títulos de sección · flecha del botón primario · línea corta de las etiquetas · capa "Reglas · deciden" de FIG_01 · barra de progreso · anillo de foco · sello "DECIDE" · elemento destacado de un diagrama · selección de texto.
+**Sí:** punto final del nombre y de los títulos de sección · flecha del botón primario · línea corta de las etiquetas · capa "Negocio · qué necesitan" de FIG_01 · barra de progreso · anillo de foco · sello "DECIDE" · elemento destacado de un diagrama · selección de texto.
 **No:** fondos de botones sobre fondo oscuro · párrafos · errores (los errores usan `--text` con ícono) · más de 3 apariciones visibles en una misma pantalla.
 
 ---
@@ -225,9 +225,10 @@ Probar siempre en 390, 768, 1024, 1440 y 1920 px.
 ### 5.1 Header
 
 - Alto 68 px, borde inferior `--line`, fondo `--bg` (al hacer scroll: `--bg` al 85 % + `backdrop-filter: blur(10px)`; sticky).
-- Izquierda: "Nicolás García" en Literata 19 px / 500 + punto `--accent`.
+- Izquierda: solo "Nicolás García" en Literata 19 px / 500 + punto `--accent` (sin wordmark ni ícono).
 - Derecha: enlaces (`small`, opacidad 0.8 → 1 en hover) · botón "Ir a… `⌘K`" · interruptor de tema (ícono sol/luna 16 px, botón 40×40, borde `--line`) · ES/EN (mono 12 px) · "CV" (botón secundario chico).
-- **Barra de progreso:** línea de 2 px `--accent` pegada al borde inferior, ancho = porcentaje de scroll.
+- **Sección activa (solo home):** línea de 2 px `--accent` en el borde inferior; se desplaza bajo el nombre en el hero o bajo el enlace de navegación vigente (300 ms, `transform` + ancho). El nombre sigue siempre `--text` con punto `--accent`.
+- **Scroll:** barra nativa oculta (`scrollbar-width: none`); el scroll sigue funcionando con rueda, trackpad y teclado.
 
 ### 5.2 SectionHeader (patrón obligatorio)
 
@@ -239,7 +240,7 @@ Probar siempre en 390, 768, 1024, 1440 y 1920 px.
 
 - Etiqueta: guion de 18×2 px `--accent` + texto `label` `--text-3`.
 - Título: `section`, termina en punto `--accent`.
-- Derecha: `lead` en `--text-2`, centrado verticalmente contra el título (no contra etiqueta + título). Si hay controles, van debajo del texto; la columna va pegada al borde derecho para no chocar con títulos largos. En "Casos" las flechas van en una fila sobre el carrusel, a la derecha, y "Ver todos los proyectos" debajo de las tarjetas, centrado.
+- Derecha: `lead` en `--text-2`, centrado verticalmente contra el título (no contra etiqueta + título). Si hay controles, van debajo del texto; la columna va pegada al borde derecho para no chocar con títulos largos. En "Casos" las flechas van en una fila sobre el carrusel, a la derecha, y "Ver todos los proyectos" debajo de las tarjetas, alineado al borde izquierdo.
 - **Nunca** dejar la columna derecha vacía.
 
 ### 5.3 Botones
@@ -302,7 +303,7 @@ Regla: en el carrusel, no repetir el mismo tono en tarjetas vecinas; máximo una
 ### 5.8 Pie
 
 - Frase en `closing`, centrada verticalmente con la columna de enlaces, + "Hablemos" con punto `--accent`.
-- Enlaces en columna, mostrando la dirección sin protocolo (correo, LinkedIn, GitHub) con "↗". Hover: texto al 100 % y la flecha pasa a `--accent` y se mueve 3 px en diagonal (160 ms).
+- Columna de enlaces: wordmark `Logo` (iniciales + punto, ~28 px alto) encima de la lista; direcciones sin protocolo con "↗". Hover: texto al 100 % y la flecha pasa a `--accent` y se mueve 3 px en diagonal (160 ms).
 - Cada enlace lleva un botón copiar de ícono (44×44, `aria-label`); al copiar, el ícono pasa a "✓" en `--ok` 2 s y se anuncia "Copiado".
 - Nombre gigante "Nicolás." en `giant`, color `--ghost`, punto `--accent`, recortado por el borde inferior (overflow hidden). Aquí vive Text Pressure (§7.3).
 
@@ -318,6 +319,7 @@ Regla: en el carrusel, no repetir el mismo tono en tarjetas vecinas; máximo una
 - Columna de lectura de máx. 68 caracteres (`prose`), índice sticky a la izquierda (`small`, ítem activo con guion `--accent`).
 - `<Figure>`: marco con borde `--line`, radio 12, etiqueta "FIG_0n · descripción" en mono arriba a la izquierda, texto alternativo largo debajo.
 - `<Callout tone="decision">` borde izquierdo no; usar fondo `--surface` + etiqueta "DECISIÓN" en mono con guion `--accent`. `tone="limit"`: etiqueta "LÍMITE" con guion `--text-3`.
+- Cierre: contacto a la izquierda y siguiente caso a la derecha (`justify-between`), alineados en Y (`items-center`, `py` simétrico ~40 px). Respiro antes del pie (`pb` en artículo ~40–48 px; pie sin `border-top` duplicado, `padding-top` ~48 px).
 
 ---
 
@@ -325,7 +327,7 @@ Regla: en el carrusel, no repetir el mismo tono en tarjetas vecinas; máximo una
 
 - **Íconos:** SVG en línea, trazo 1.6, `stroke="currentColor"`, sin relleno, 16–20 px. Nada de emoji ni librerías de íconos genéricas.
 - **Figuras técnicas (estilo Raycast):** isométricas, solo trazos de 1 px, sin degradados. Etiquetas en JetBrains Mono 10–11 px con tracking 0.06em y líneas guía finas. Colores: estructura `--text-3`/`--line-2`, superficies `--surface`, capa protagonista `--accent` + `--accent-soft`, punteadas `stroke-dasharray: 4 4` para lo opcional o externo.
-- **FIG_01 (hero):** cuatro planos isométricos apilados: `INTERFAZ` (arriba), `IA · SUGIERE` (punteado), `REGLAS · DECIDEN` (carmín), `DATOS · AUDITADOS` (borde punteado, base). Etiqueta superior: "FIG_01 · cómo decide un sistema". `role="img"` + `aria-label` descriptivo.
+- **FIG_01 (hero):** cuatro planos isométricos apilados (geometría fija): arriba `CÓDIGO · LO QUE LO CUMPLE`; plano intermedio izquierda `PERSONAS · QUIÉN LO USA`; capa carmín `NEGOCIO · QUÉ NECESITAN`; base punteada `SEGURIDAD · LO QUE LO PROTEGE`. Etiqueta superior: "FIG_01 · cómo construyo un sistema". `role="img"` + `aria-label` descriptivo.
 - Cada caso puede tener su FIG en la página del caso con el mismo lenguaje.
 
 ---
@@ -351,7 +353,7 @@ Regla: en el carrusel, no repetir el mismo tono en tarjetas vecinas; máximo una
 | Hover de flecha          | Botón primario y enlaces                      | Flecha `translateX(3px)`, 160 ms.                                                                                                                    |
 | Cambio de tema (ícono)   | Botón claro/oscuro del header                 | Sol y luna se cruzan con `opacity` + `rotate(±90°)` + `scale(.85→1)`, 160 ms. Hover: ícono `scale(1.08)`; al pulsar, botón `scale(.96)`.             |
 | Cambio de idioma         | Botón EN/ES del header                        | Misma cáscara que ícono (borde, 44 px). Hover: el código se desplaza `translateY(-50%)` y aparece `↔` en `--accent` debajo; al pulsar, `scale(.96)`. |
-| Progreso de lectura      | Header                                        | Ancho ligado al scroll con `requestAnimationFrame`.                                                                                                  |
+| Sección activa (header)  | Header en home                                | Línea `--accent` 2 px bajo el ítem activo (nombre o nav); `transform` + ancho, 300 ms; detección con `requestAnimationFrame`.                        |
 | Text Pressure            | Nombre del pie                                | Ver §7.3.                                                                                                                                            |
 
 ### 7.3 React Bits · Text Pressure (adaptado)

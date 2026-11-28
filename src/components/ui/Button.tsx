@@ -5,24 +5,24 @@ type Variant = "primary" | "secondary" | "link";
 type Size = "md" | "sm";
 
 const base =
-  "group inline-flex items-center justify-center gap-2 font-sans whitespace-nowrap transition-colors duration-300 ease-brand";
+  "group box-border inline-flex items-center justify-center gap-2 font-sans font-medium leading-none whitespace-nowrap no-underline transition-colors duration-300 ease-brand";
 
 const variants: Record<Variant, string> = {
   primary: "bg-fg text-bg font-semibold",
   secondary: "border border-line-2 text-fg hover:bg-surface",
-  link: "text-fg/80 hover:text-fg",
+  link: "font-normal text-fg/80 hover:text-fg",
 };
 
 const sizes: Record<Variant, Record<Size, string>> = {
   primary: {
-    md: "h-[46px] px-[22px] rounded-md text-ui",
-    sm: "h-10 px-4 rounded-sm text-small",
+    md: "h-[46px] px-[22px] py-0 rounded-md text-ui",
+    sm: "h-10 px-4 py-0 rounded-sm text-small",
   },
   secondary: {
-    md: "h-[46px] px-[22px] rounded-md text-ui",
-    sm: "h-10 px-4 rounded-sm text-small",
+    md: "h-[46px] px-[22px] py-0 rounded-md text-ui",
+    sm: "h-10 px-4 py-0 rounded-sm text-small",
   },
-  link: { md: "min-h-11 text-ui", sm: "min-h-11 text-small" },
+  link: { md: "min-h-11 py-0 text-ui", sm: "min-h-11 py-0 text-small" },
 };
 
 /** Clases de botón reutilizables por <button>, <a> o <Link> (DESIGN.md §5.3). */
