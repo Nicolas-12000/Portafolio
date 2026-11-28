@@ -1,4 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { profile } from "@site/content/profile";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/Button";
 import { Kbd } from "@/components/ui/Kbd";
@@ -11,6 +12,7 @@ const sections = ["cases", "method", "about"] as const;
 
 export async function Header() {
   const t = await getTranslations("header");
+  const locale = await getLocale();
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-[10px]">
@@ -51,7 +53,8 @@ export async function Header() {
           <ThemeToggle />
           <LocaleSwitch />
           <a
-            href="#cv"
+            href={profile.cv[locale]}
+            download
             className={buttonClasses(
               "secondary",
               "sm",

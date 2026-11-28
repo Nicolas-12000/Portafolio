@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { projects } from "@site/content/projects";
 import { Link } from "@/i18n/navigation";
 import { casesFor } from "@/lib/content";
+import { alternates } from "@/lib/seo";
 import { Container } from "@/components/layout/Container";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { Label } from "@/components/ui/Label";
@@ -11,7 +12,11 @@ import { Tag } from "@/components/ui/Tag";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("projects");
   const h = await getTranslations("header");
-  return { title: `${h("name")} · ${t("title")}`, description: t("lead") };
+  return {
+    title: `${h("name")} · ${t("title")}`,
+    description: t("lead"),
+    alternates: alternates(await getLocale(), "/proyectos"),
+  };
 }
 
 type Row = {

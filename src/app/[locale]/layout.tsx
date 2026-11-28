@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { themeScript } from "@/lib/theme";
+import { SITE_URL, alternates } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "../globals.css";
@@ -34,8 +35,13 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("meta");
-  return { title: t("title"), description: t("description") };
+  const [t, locale] = await Promise.all([getTranslations("meta"), getLocale()]);
+  return {
+    metadataBase: SITE_URL,
+    title: t("title"),
+    description: t("description"),
+    alternates: alternates(locale),
+  };
 }
 
 export const viewport: Viewport = {

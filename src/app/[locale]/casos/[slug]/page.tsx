@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { casesFor, findCase, nextCase } from "@/lib/content";
+import { alternates } from "@/lib/seo";
 import { Container } from "@/components/layout/Container";
 import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
 import { Label } from "@/components/ui/Label";
@@ -26,10 +27,14 @@ async function load(params: PageProps<"/[locale]/casos/[slug]">["params"]) {
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/casos/[slug]">): Promise<Metadata> {
-  const { item } = await load(params);
+  const { locale, item } = await load(params);
   if (!item) return {};
   const t = await getTranslations("header");
-  return { title: `${t("name")} · ${item.title}`, description: item.summary };
+  return {
+    title: `${t("name")} · ${item.title}`,
+    description: item.summary,
+    alternates: alternates(locale, `/casos/${item.slug}`),
+  };
 }
 
 export default async function CasePage({

@@ -71,3 +71,14 @@ describe("contenido real", () => {
     }
   });
 });
+
+describe("traducciones de casos", () => {
+  it("cada caso existe en es y en", () => {
+    const slugs = (l: string) =>
+      cases
+        .filter((c) => c.locale === l)
+        .map((c) => c.slug)
+        .sort();
+    expect(slugs("en")).toEqual(slugs("es"));
+  });
+});
