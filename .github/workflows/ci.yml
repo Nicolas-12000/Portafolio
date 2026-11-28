@@ -12,6 +12,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  NEXT_PUBLIC_SITE_URL: https://nicolas-garcia-pasmino.vercel.app
+
 jobs:
   check:
     runs-on: ubuntu-latest
