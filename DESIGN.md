@@ -188,6 +188,7 @@ Subconjuntos `latin` y `latin-ext` (tildes y ñ). `display: 'swap'`.
 | `display`   | Literata        | `clamp(46px, 6vw, 82px)`    | 400     | 1.03       | -0.03em            | Titular del hero                                                 |
 | `section`   | Literata        | `clamp(56px, 6.4vw, 96px)`  | 400     | 0.98       | -0.035em           | Títulos de sección                                               |
 | `h3-serif`  | Literata        | 32px                        | 400     | 1.2        | -0.02em            | Pie, subtítulos de caso                                          |
+| `closing`   | Literata        | `clamp(32px, 2.8vw, 40px)`  | 400     | 1.15       | -0.02em            | Frase de cierre del pie                                          |
 | `lead`      | Literata        | 24px                        | 400     | 1.45       | 0                  | Texto a la derecha de los títulos                                |
 | `prose`     | Literata        | 20–22px                     | 400     | 1.6        | 0                  | Párrafos largos, casos de estudio (máx. 68 caracteres por línea) |
 | `body`      | Instrument Sans | 16–18px                     | 400     | 1.55–1.6   | 0                  | Interfaz, bajadas                                                |
@@ -300,7 +301,7 @@ Regla: en el carrusel, no repetir el mismo tono en tarjetas vecinas; máximo una
 
 ### 5.8 Pie
 
-- Frase en `h3-serif` + "Hablemos" con punto `--accent`.
+- Frase en `closing`, centrada verticalmente con la columna de enlaces, + "Hablemos" con punto `--accent`.
 - Enlaces en columna, mostrando la dirección sin protocolo (correo, LinkedIn, GitHub) con "↗". Hover: texto al 100 % y la flecha pasa a `--accent` y se mueve 3 px en diagonal (160 ms).
 - Cada enlace lleva un botón copiar de ícono (44×44, `aria-label`); al copiar, el ícono pasa a "✓" en `--ok` 2 s y se anuncia "Copiado".
 - Nombre gigante "Nicolás." en `giant`, color `--ghost`, punto `--accent`, recortado por el borde inferior (overflow hidden). Aquí vive Text Pressure (§7.3).

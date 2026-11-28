@@ -32,8 +32,8 @@ export async function Footer() {
       id="contact"
       className="mt-28 overflow-hidden border-t border-line pt-18 lg:mt-32"
     >
-      <Container className="flex flex-col gap-8 lg:flex-row lg:justify-between">
-        <p className="max-w-[540px] font-serif text-h3 text-fg">
+      <Container className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <p className="max-w-[620px] font-serif text-closing text-fg">
           {t("question")}{" "}
           <span className="whitespace-nowrap">
             {t("cta")}
