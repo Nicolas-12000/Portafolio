@@ -35,11 +35,11 @@
     "secondary": "About me",
     "fig": {
       "caption": "FIG_01 · how I build a system",
-      "people": "PEOPLE · WHO USES IT",
-      "business": "BUSINESS · WHAT THEY NEED",
-      "code": "CODE · WHAT DELIVERS IT",
-      "security": "SECURITY · WHAT PROTECTS IT",
-      "alt": "Diagram of four stacked layers. On top, the code that delivers the logic. On the left, the people who use the system. The crimson layer: what the business needs. At the base, dashed, the security that protects it."
+      "people": "PEOPLE · USE IT",
+      "business": "BUSINESS · DEFINES IT",
+      "code": "CODE · BUILDS IT",
+      "security": "SECURITY · PROTECTS IT",
+      "alt": "Diagram of four stacked layers, from the bottom up: the security that protects the system, at the base and dashed; the business that defines it, highlighted in crimson; the people who use it; and on top, the code that builds it."
     }
   },
   "cases": {

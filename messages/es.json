@@ -35,11 +35,11 @@
     "secondary": "Conóceme",
     "fig": {
       "caption": "FIG_01 · cómo construyo un sistema",
-      "people": "PERSONAS · QUIÉN LO USA",
-      "business": "NEGOCIO · QUÉ NECESITAN",
-      "code": "CÓDIGO · LO QUE LO CUMPLE",
-      "security": "SEGURIDAD · LO QUE LO PROTEGE",
-      "alt": "Diagrama de cuatro capas apiladas. Arriba, el código que cumple la lógica. A la izquierda, las personas que usan el sistema. La capa resaltada en carmín: el negocio y lo que necesitan. En la base, punteada, la seguridad que lo protege."
+      "people": "PERSONAS · LO USAN",
+      "business": "NEGOCIO · LO DEFINE",
+      "code": "CÓDIGO · LO CONSTRUYE",
+      "security": "SEGURIDAD · LO PROTEGE",
+      "alt": "Diagrama de cuatro capas apiladas, de abajo hacia arriba: la seguridad que protege el sistema, en la base y punteada; el negocio que lo define, resaltado en carmín; las personas que lo usan; y arriba, el código que lo construye."
     }
   },
   "cases": {
