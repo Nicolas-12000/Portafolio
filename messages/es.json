@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "title": "Nicolás García · Backend, nube y seguridad",
+    "description": "Software que se mantiene en pie, incluso en su peor día. Casos de estudio de backend, nube y seguridad."
+  },
+  "header": {
+    "name": "Nicolás García",
+    "home": "Inicio",
+    "nav": {
+      "cases": "Casos",
+      "method": "Cómo trabajo",
+      "about": "Fuera del código"
+    },
+    "goTo": "Ir a…",
+    "cv": "CV",
+    "menu": "Menú",
+    "mainNav": "Navegación principal",
+    "skip": "Saltar al contenido"
+  },
+  "theme": {
+    "toggle": "Cambiar tema",
+    "light": "Tema claro",
+    "dark": "Tema oscuro"
+  },
+  "locale": {
+    "switch": "EN · View in English",
+    "label": "EN"
+  },
+  "hero": {
+    "label": "Backend · Nube · Seguridad",
+    "title": "Software que se mantiene en pie,",
+    "titleEm": "incluso en su peor día.",
+    "lead": "Soy Nicolás, ingeniero de software con foco en backend, nube y seguridad. Construyo productos a partir de cómo trabaja la gente que lo va a usar.",
+    "primary": "Ver los casos",
+    "secondary": "Conóceme",
+    "fig": {
+      "caption": "FIG_01 · cómo construyo un sistema",
+      "people": "PERSONAS · QUIÉN LO USA",
+      "business": "NEGOCIO · QUÉ NECESITAN",
+      "code": "CÓDIGO · LO QUE LO CUMPLE",
+      "security": "SEGURIDAD · LO QUE LO PROTEGE",
+      "alt": "Diagrama de cuatro capas apiladas. Arriba, el código que cumple la lógica. A la izquierda, las personas que usan el sistema. La capa resaltada en carmín: el negocio y lo que necesitan. En la base, punteada, la seguridad que lo protege."
+    }
+  },
+  "cases": {
+    "label": "Casos",
+    "title": "Problemas donde un error cuesta caro",
+    "lead": "Proyectos donde fallar no era una opción. Cada caso cuenta qué pasaba, qué decidí y qué resultó.",
+    "prev": "Caso anterior",
+    "next": "Caso siguiente",
+    "all": "Ver todos los proyectos",
+    "list": "Casos de estudio"
+  },
+  "method": {
+    "label": "Método",
+    "title": "Cómo trabajo",
+    "lead": "Dos reglas que repito en cada proyecto: entender a quién le sirve y protegerlo hasta producción.",
+    "people": {
+      "title": "Primero el negocio, después el código",
+      "body": "Entiendo quién va a usar el software y cómo trabaja. Esas decisiones las toma alguien que escucha, no una herramienta.",
+      "rows": {
+        "user": {
+          "k": "usuario → quién lo usa, cuándo y para qué"
+        },
+        "business": {
+          "k": "negocio: cómo funciona el proceso",
+          "v": "entendido"
+        },
+        "rules": {
+          "k": "reglas: casos límite y excepciones",
+          "v": "acordadas"
+        },
+        "design": {
+          "k": "diseño del software",
+          "v": "a la medida de la persona"
+        }
+      }
+    },
+    "sec": {
+      "title": "La seguridad entra con el primer commit",
+      "body": "Cada cambio pasa por revisiones automáticas antes de llegar a producción, no al final.",
+      "rows": {
+        "secrets": "secretos",
+        "deps": "dependencias",
+        "code": "código",
+        "live": "app en vivo",
+        "prod": "producción"
+      }
+    }
+  },
+  "about": {
+    "label": "Fuera del código",
+    "title": "Mucho gusto, soy Nicolás",
+    "lead": "[ ] Un párrafo en primera persona: de dónde soy, qué me mueve y qué hago cuando no estoy programando.",
+    "facts": [
+      {
+        "k": "Pasatiempo",
+        "v": "[ ]"
+      },
+      {
+        "k": "Pasatiempo",
+        "v": "[ ]"
+      },
+      {
+        "k": "Color favorito",
+        "v": "Rojo"
+      }
+    ]
+  },
+  "footer": {
+    "question": "¿Tus sistemas también tienen que aguantar su peor día?",
+    "cta": "Hablemos",
+    "copy": {
+      "email": "Copiar correo",
+      "linkedin": "Copiar enlace de LinkedIn",
+      "github": "Copiar enlace de GitHub"
+    },
+    "copied": "Copiado",
+    "links": "Enlaces de contacto"
+  },
+  "case": {
+    "breadcrumb": "Ruta de navegación",
+    "cases": "Casos",
+    "readingTime": "{minutes} min de lectura",
+    "repo": "Repositorio",
+    "demo": "Demo",
+    "toc": "En esta página",
+    "next": "Siguiente caso",
+    "contact": "¿Tienes un problema parecido?",
+    "contactCta": "Hablemos",
+    "decision": "Decisión",
+    "limit": "Límite",
+    "before": "Antes",
+    "after": "Después"
+  },
+  "projects": {
+    "label": "Proyectos",
+    "title": "Todos los proyectos",
+    "lead": "Los casos destacados primero; después, proyectos más pequeños en una línea.",
+    "cases": "Casos de estudio",
+    "others": "Otros proyectos",
+    "repo": "Repositorio",
+    "demo": "Demo"
+  },
+  "notFound": {
+    "label": "404",
+    "title": "Esta página tuvo su peor día",
+    "lead": "No existe o cambió de lugar. Lo demás sigue en pie.",
+    "home": "Ir al inicio",
+    "cases": "Ver los casos"
+  },
+  "palette": {
+    "label": "Paleta de comandos",
+    "placeholder": "Buscar un caso o una acción…",
+    "empty": "Sin resultados.",
+    "cases": "Casos",
+    "sections": "Secciones",
+    "actions": "Acciones",
+    "preferences": "Preferencias",
+    "home": "Inicio",
+    "projects": "Todos los proyectos",
+    "copyEmail": "Copiar correo",
+    "downloadCv": "Descargar CV",
+    "github": "Abrir GitHub",
+    "linkedin": "Abrir LinkedIn",
+    "theme": "Cambiar tema",
+    "language": "View in English",
+    "loading": "Cargando"
+  }
+}
