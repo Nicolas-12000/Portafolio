@@ -26,10 +26,7 @@ export async function Cases() {
           />
         </Reveal>
         <div className="flex flex-col gap-6">
-          <div className="flex items-center justify-between gap-4">
-            <Link href="/proyectos" className={buttonClasses("link", "md")}>
-              {t("all")} <ButtonArrow />
-            </Link>
+          <div className="flex justify-end">
             <CarouselControls
               target={TRACK}
               prev={t("prev")}
@@ -47,6 +44,9 @@ export async function Cases() {
               </li>
             ))}
           </ul>
+          <Link href="/proyectos" className={buttonClasses("link", "md")}>
+            {t("all")} <ButtonArrow />
+          </Link>
         </div>
       </Container>
     </section>
