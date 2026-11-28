@@ -22,10 +22,10 @@ export function ThemeToggle() {
         className="relative inline-flex size-4 transition-transform duration-160 ease-brand group-hover:scale-[1.08]"
       >
         <SunIcon
-          className={`${iconSwap} opacity-0 scale-[0.85] rotate-90 dark:opacity-100 dark:scale-100 dark:rotate-0`}
+          className={`${iconSwap} scale-[0.85] rotate-90 opacity-0 dark:scale-100 dark:rotate-0 dark:opacity-100`}
         />
         <MoonIcon
-          className={`${iconSwap} opacity-100 scale-100 rotate-0 dark:opacity-0 dark:scale-[0.85] dark:-rotate-90`}
+          className={`${iconSwap} scale-100 rotate-0 opacity-100 dark:scale-[0.85] dark:-rotate-90 dark:opacity-0`}
         />
       </span>
     </IconButton>
