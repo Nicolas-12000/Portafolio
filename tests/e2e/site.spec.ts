@@ -5,14 +5,15 @@ test("la raíz redirige al idioma y la portada se entiende", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page).toHaveURL(/\/es$/);
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page).not.toHaveURL(/\/es(\/|$)/);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("#cases-track li").first()).toBeVisible();
 });
 
 test("cambia de tema y lo recuerda", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/es");
+  await page.goto("/");
   const html = page.locator("html");
   await expect(html).not.toHaveClass(/dark/);
   await page.getByRole("button", { name: "Cambiar tema" }).click();
@@ -22,7 +23,7 @@ test("cambia de tema y lo recuerda", async ({ page }) => {
 });
 
 test("cambia de idioma conservando la ruta", async ({ page }) => {
-  await page.goto("/es/proyectos");
+  await page.goto("/proyectos");
   await page.getByRole("link", { name: "Ver en inglés" }).click();
   await expect(page).toHaveURL(/\/en\/proyectos$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -33,20 +34,20 @@ test("⌘K abre la paleta y navega solo con teclado", async ({
   isMobile,
 }) => {
   test.skip(isMobile, "atajo de teclado de escritorio");
-  await page.goto("/es");
+  await page.goto("/");
   await page.waitForLoadState("networkidle");
   await page.keyboard.press("ControlOrMeta+k");
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await page.keyboard.type("cfarma");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/es\/casos\/cfarma$/);
+  await expect(page).toHaveURL(/\/casos\/cfarma$/);
   await expect(dialog).toBeHidden();
 });
 
 test("en móvil el menú abre la paleta", async ({ page, isMobile }) => {
   test.skip(!isMobile, "solo móvil");
-  await page.goto("/es");
+  await page.goto("/");
   await page.getByRole("button", { name: "Menú" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 });
@@ -56,7 +57,7 @@ test("Text Pressure cambia el peso cerca del puntero", async ({
   isMobile,
 }) => {
   test.skip(isMobile, "solo con puntero fino");
-  await page.goto("/es");
+  await page.goto("/");
   const name = page.locator("footer p[aria-hidden]");
   await name.scrollIntoViewIfNeeded();
   const first = name.locator("[data-char]").first();
@@ -66,7 +67,7 @@ test("Text Pressure cambia el peso cerca del puntero", async ({
   await expect(first).toHaveAttribute("style", /"wght" 7\d\d/);
 });
 
-for (const path of ["/es", "/en", "/es/casos/pilo", "/es/proyectos"]) {
+for (const path of ["/", "/en", "/casos/pilo", "/proyectos"]) {
   test(`axe sin violaciones serias en ${path}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
@@ -92,7 +93,7 @@ test("las flechas desplazan el carrusel también en pantallas anchas", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
-  await page.goto("/es");
+  await page.goto("/");
   const track = page.locator("#cases-track");
   await page.getByRole("button", { name: "Siguiente" }).click();
   await expect
@@ -107,7 +108,7 @@ test("cada enlace del pie se puede copiar", async ({
 }) => {
   test.skip(isMobile, "permisos de portapapeles solo en escritorio");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/es");
+  await page.goto("/");
   await page.getByRole("button", { name: "Copiar enlace de GitHub" }).click();
   await expect(
     page.locator("footer [aria-live]").filter({ hasText: "Copiado" }),
@@ -124,7 +125,7 @@ for (const width of [1440, 1024]) {
   }) => {
     test.skip(isMobile, "anchos de escritorio");
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/es");
+    await page.goto("/");
     // trial: verifica que el clic llegaría al elemento sin hacerlo.
     for (const el of await page.locator("footer ul a, footer ul button").all())
       await el.click({ trial: true, timeout: 2000 });

@@ -1,6 +1,7 @@
 import { profile } from "@site/content/profile";
 import type { Locale } from "@/i18n/routing";
 import type { Case } from "@/lib/content";
+import { localePath } from "@/lib/locale-path";
 import { SITE_URL } from "@/lib/seo";
 
 const abs = (path: string) => new URL(path, SITE_URL).toString();
@@ -38,7 +39,7 @@ export function caseJsonLd(locale: Locale, item: Case) {
     description: item.summary,
     inLanguage: locale,
     dateCreated: String(item.year),
-    url: abs(`/${locale}/casos/${item.slug}`),
+    url: abs(localePath(locale, `/casos/${item.slug}`)),
     author: { "@type": "Person", name: profile.name, url: abs("/") },
     keywords: item.stack.join(", "),
     ...(item.links.repo && { codeRepository: item.links.repo }),
@@ -56,7 +57,7 @@ export function resumeJson(
       name: profile.name,
       label,
       ...(profile.email ? { email: profile.email } : {}),
-      url: abs(`/${locale}`),
+      url: abs(localePath(locale)),
       profiles: [
         { network: "GitHub", url: profile.links.github },
         ...(profile.links.linkedin
@@ -69,7 +70,7 @@ export function resumeJson(
       description: c.summary,
       keywords: c.stack,
       startDate: String(c.year),
-      url: abs(`/${locale}/casos/${c.slug}`),
+      url: abs(localePath(locale, `/casos/${c.slug}`)),
       roles: [c.role],
     })),
   };

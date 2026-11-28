@@ -27,13 +27,13 @@ describe("SEO", () => {
   it("el sitemap tiene cada ruta en cada idioma con hreflang", () => {
     const urls = sitemapEntries(cases).map((e) => new URL(e.url).pathname);
     expect(urls).toEqual([
-      "/es",
+      "/",
       "/en",
-      "/es/proyectos",
+      "/proyectos",
       "/en/proyectos",
-      "/es/casos/a",
+      "/casos/a",
       "/en/casos/a",
-      "/es/casos/b",
+      "/casos/b",
       "/en/casos/b",
     ]);
     expect(Object.keys(sitemapEntries(cases)[0].alternates.languages)).toEqual([

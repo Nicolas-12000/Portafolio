@@ -89,10 +89,10 @@ jobs:
       - name: Revisar enlaces sobre el sitio en marcha
         run: |
           pnpm start -p 3400 &
-          npx --yes wait-on http://localhost:3400/es
+          npx --yes wait-on http://localhost:3400/
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --include-fragments --base-url http://localhost:3400 http://localhost:3400/es http://localhost:3400/en http://localhost:3400/es/proyectos http://localhost:3400/es/casos/pilo
+          args: --no-progress --include-fragments --base-url http://localhost:3400 http://localhost:3400/ http://localhost:3400/en http://localhost:3400/proyectos http://localhost:3400/casos/pilo
           fail: true
 
   security:

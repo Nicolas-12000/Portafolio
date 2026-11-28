@@ -1,6 +1,7 @@
 import { profile } from "@site/content/profile";
 import type { Locale } from "@/i18n/routing";
 import type { Case } from "@/lib/content";
+import { localePath } from "@/lib/locale-path";
 import { SITE_URL } from "@/lib/seo";
 
 const abs = (path: string) => new URL(path, SITE_URL).toString();
@@ -15,7 +16,7 @@ export function llmsText(args: {
       `## ${heading}`,
       ...cases.map(
         (c) =>
-          `- [${c.title}](${abs(`/${locale}/casos/${c.slug}`)}): ${c.oneLiner}`,
+          `- [${c.title}](${abs(localePath(locale, `/casos/${c.slug}`))}): ${c.oneLiner}`,
       ),
       `- [CV](${abs(profile.cv[locale])})`,
     ].join("\n"),

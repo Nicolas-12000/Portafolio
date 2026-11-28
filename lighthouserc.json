@@ -3,10 +3,7 @@
     "collect": {
       "startServerCommand": "pnpm start -p 3300",
       "startServerReadyPattern": "Ready",
-      "url": [
-        "http://localhost:3300/es",
-        "http://localhost:3300/es/casos/pilo"
-      ],
+      "url": ["http://localhost:3300/", "http://localhost:3300/casos/pilo"],
       "numberOfRuns": 3
     },
     "assert": {
