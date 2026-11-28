@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_PUBLIC_SITE_URL: https://nicolas-garcia-pasmino.vercel.app
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      - run: pnpm test
+      # Caché incremental de Next (recomendada en su guía de CI).
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**', 'content/**', 'messages/**') }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - run: pnpm build
+      # El build se reutiliza en los jobs de e2e, Lighthouse y enlaces.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: |
+            .next
+            !.next/cache
+            .velite
+            public/static
+          include-hidden-files: true
+          retention-days: 1
+
+  e2e:
+    needs: check
+    # ubuntu-latest ya es 26.04 y Playwright aún no tiene sus paquetes del sistema; 24.04 sí.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+      # Sin caché a propósito: Playwright la desaconseja (restaurar tarda lo mismo que descargar).
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+
+  lighthouse:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+      - run: pnpm dlx @lhci/cli@0.15.1 autorun
+
+  links:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+      - name: Revisar enlaces sobre el sitio en marcha
+        run: |
+          pnpm start -p 3400 &
+          curl -sf --retry 30 --retry-connrefused --retry-delay 1 -o /dev/null http://localhost:3400/
+      # LinkedIn bloquea bots (responde 999); sin límites, los reintentos tardan minutos.
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --include-fragments --timeout 10 --max-retries 1 --exclude 'linkedin\.com' --exclude 'nicolas-garcia-pasmino\.vercel\.app' --base-url http://localhost:3400 http://localhost:3400/ http://localhost:3400/en http://localhost:3400/proyectos http://localhost:3400/casos/pilo
+          fail: true
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: pnpm/action-setup@v4
+      - run: pnpm audit --prod

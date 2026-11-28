@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+.next
+.velite
+public
+plan.md
+test-results
+playwright-report
+.scratch
