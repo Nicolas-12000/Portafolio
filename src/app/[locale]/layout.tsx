@@ -4,9 +4,12 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { themeScript } from "@/lib/theme";
+import { casesFor } from "@/lib/content";
+import { personJsonLd } from "@/lib/jsonld";
 import { SITE_URL, alternates } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { ThemeSync } from "@/components/layout/ThemeSync";
 import "../globals.css";
 
@@ -56,6 +59,10 @@ export default async function LocaleLayout({
   children,
 }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
+  const [meta, hero] = await Promise.all([
+    getTranslations("meta"),
+    getTranslations("hero"),
+  ]);
 
   return (
     <html
@@ -67,6 +74,13 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh bg-bg font-sans text-body text-fg">
+        <JsonLd
+          data={personJsonLd({
+            jobTitle: hero("label"),
+            description: meta("description"),
+            cases: casesFor(locale),
+          })}
+        />
         <NextIntlClientProvider>
           <ThemeSync />
           <Header />

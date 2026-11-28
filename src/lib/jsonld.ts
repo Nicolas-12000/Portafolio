@@ -1,0 +1,76 @@
+import { profile } from "@site/content/profile";
+import type { Locale } from "@/i18n/routing";
+import type { Case } from "@/lib/content";
+import { SITE_URL } from "@/lib/seo";
+
+const abs = (path: string) => new URL(path, SITE_URL).toString();
+
+const profiles = () => Object.values(profile.links).filter(Boolean);
+
+/** Temas de los que habla el sitio: la unión del stack de los casos, sin repetir. */
+export function knowsAbout(cases: readonly Case[]): string[] {
+  return [...new Set(cases.flatMap((c) => c.stack))];
+}
+
+export function personJsonLd(args: {
+  jobTitle: string;
+  description: string;
+  cases: readonly Case[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    url: abs("/"),
+    jobTitle: args.jobTitle,
+    description: args.description,
+    sameAs: profiles(),
+    knowsAbout: knowsAbout(args.cases),
+  };
+}
+
+export function caseJsonLd(locale: Locale, item: Case) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: item.title,
+    alternateName: item.fullName,
+    description: item.summary,
+    inLanguage: locale,
+    dateCreated: String(item.year),
+    url: abs(`/${locale}/casos/${item.slug}`),
+    author: { "@type": "Person", name: profile.name, url: abs("/") },
+    keywords: item.stack.join(", "),
+    ...(item.links.repo && { codeRepository: item.links.repo }),
+  };
+}
+
+/** JSON Resume (https://jsonresume.org/schema): solo lo que existe en `profile` y los casos. */
+export function resumeJson(
+  locale: Locale,
+  cases: readonly Case[],
+  label: string,
+) {
+  return {
+    basics: {
+      name: profile.name,
+      label,
+      ...(profile.email ? { email: profile.email } : {}),
+      url: abs(`/${locale}`),
+      profiles: [
+        { network: "GitHub", url: profile.links.github },
+        ...(profile.links.linkedin
+          ? [{ network: "LinkedIn", url: profile.links.linkedin }]
+          : []),
+      ],
+    },
+    projects: cases.map((c) => ({
+      name: c.title,
+      description: c.summary,
+      keywords: c.stack,
+      startDate: String(c.year),
+      url: abs(`/${locale}/casos/${c.slug}`),
+      roles: [c.role],
+    })),
+  };
+}

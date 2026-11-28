@@ -4,12 +4,14 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { casesFor, findCase, nextCase } from "@/lib/content";
+import { caseJsonLd } from "@/lib/jsonld";
 import { alternates } from "@/lib/seo";
 import { Container } from "@/components/layout/Container";
 import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
 import { Label } from "@/components/ui/Label";
 import { Tag } from "@/components/ui/Tag";
 import { CaseToc } from "@/components/case/CaseToc";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { MdxContent } from "@/components/case/MdxContent";
 
 export function generateStaticParams() {
@@ -51,6 +53,7 @@ export default async function CasePage({
 
   return (
     <article className="pt-12 pb-8 lg:pt-20">
+      <JsonLd data={caseJsonLd(locale, item)} />
       <Container className="flex flex-col gap-8">
         <nav aria-label={t("breadcrumb")}>
           <ol className="flex gap-2 text-small text-fg-3">
