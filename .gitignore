@@ -1,41 +1,56 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# ── Dependencias ───────────────────────────────
 /node_modules
 /.pnp
 .pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+.pnpm-store/
 
-# testing
-/coverage
-
-# next.js
+# ── Build y caché de Next / herramientas ───────
 /.next/
 /out/
-
-# production
 /build
+/dist
+/.velite
+/.content-collections
+*.tsbuildinfo
+next-env.d.ts
 
-# misc
-.DS_Store
-*.pem
+# ── Pruebas y calidad ──────────────────────────
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/.lighthouseci/
+/.vitest/
 
-# debug
+# ── Variables de entorno (solo se versiona el ejemplo) ──
+.env*
+!.env.example
+
+# ── Despliegue ─────────────────────────────────
+.vercel
+
+# ── Logs ───────────────────────────────────────
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# ── Sistema operativo y editores ───────────────
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
 
-# vercel
-.vercel
+# ── Secretos y certificados ────────────────────
+*.pem
+*.key
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# ── Archivos de trabajo locales (no se publican) ──
+plan.md
+/.claude/settings.local.json
+/.scratch/
