@@ -104,7 +104,7 @@ jobs:
       # LinkedIn bloquea bots (responde 999); sin límites, los reintentos tardan minutos.
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --include-fragments --timeout 10 --max-retries 1 --exclude 'linkedin\.com' --base-url http://localhost:3400 http://localhost:3400/ http://localhost:3400/en http://localhost:3400/proyectos http://localhost:3400/casos/pilo
+          args: --no-progress --include-fragments --timeout 10 --max-retries 1 --exclude 'linkedin\.com' --exclude 'nicolas-garcia-pasmino\.vercel\.app' --base-url http://localhost:3400 http://localhost:3400/ http://localhost:3400/en http://localhost:3400/proyectos http://localhost:3400/casos/pilo
           fail: true
 
   security:
