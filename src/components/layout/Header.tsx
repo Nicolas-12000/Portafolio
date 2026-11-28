@@ -2,8 +2,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { profile } from "@site/content/profile";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/Button";
-import { Kbd } from "@/components/ui/Kbd";
+import { casesFor } from "@/lib/content";
 import { ReadingProgress } from "@/components/fx/ReadingProgress";
+import { CommandTrigger } from "./CommandTrigger";
 import { Container } from "./Container";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { ThemeToggle } from "./ThemeToggle";
@@ -13,6 +14,13 @@ const sections = ["cases", "method", "about"] as const;
 export async function Header() {
   const t = await getTranslations("header");
   const locale = await getLocale();
+  const palette = {
+    cases: casesFor(locale).map(({ slug, title }) => ({ slug, title })),
+    email: profile.email,
+    cv: profile.cv[locale],
+    github: profile.links.github,
+    linkedin: profile.links.linkedin,
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-[10px]">
@@ -43,13 +51,7 @@ export async function Header() {
               ))}
             </ul>
           </nav>
-          {/* La paleta ⌘K se conecta en la fase de funcionalidades. */}
-          <button
-            type="button"
-            className="hidden h-10 items-center gap-2 rounded-md border border-line px-3 text-small text-fg-2 transition-colors hover:bg-surface sm:inline-flex"
-          >
-            {t("goTo")} <Kbd>⌘K</Kbd>
-          </button>
+          <CommandTrigger data={palette} />
           <ThemeToggle />
           <LocaleSwitch />
           <a

@@ -205,3 +205,14 @@ html {
 .float {
   animation: float 7s ease-in-out infinite alternate;
 }
+
+/* Paleta ⌘K: escala 0.98 → 1 y opacidad en 160 ms (DESIGN.md §5.9). */
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.98);
+  }
+}
+.palette {
+  animation: palette-in 160ms var(--ease-brand);
+}

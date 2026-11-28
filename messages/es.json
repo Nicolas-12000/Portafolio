@@ -23,7 +23,7 @@
     "dark": "Tema oscuro"
   },
   "locale": {
-    "switch": "Ver en inglés",
+    "switch": "EN · Ver en inglés",
     "label": "EN"
   },
   "hero": {
@@ -138,5 +138,23 @@
     "lead": "No existe o cambió de lugar. Lo demás sigue en pie.",
     "home": "Ir al inicio",
     "cases": "Ver los casos"
+  },
+  "palette": {
+    "label": "Paleta de comandos",
+    "placeholder": "Buscar un caso o una acción…",
+    "empty": "Sin resultados.",
+    "cases": "Casos",
+    "sections": "Secciones",
+    "actions": "Acciones",
+    "preferences": "Preferencias",
+    "home": "Inicio",
+    "projects": "Todos los proyectos",
+    "copyEmail": "Copiar correo",
+    "downloadCv": "Descargar CV",
+    "github": "Abrir GitHub",
+    "linkedin": "Abrir LinkedIn",
+    "theme": "Cambiar tema",
+    "language": "Ver en inglés",
+    "loading": "Cargando"
   }
 }

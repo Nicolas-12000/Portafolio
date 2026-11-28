@@ -23,7 +23,7 @@
     "dark": "Dark theme"
   },
   "locale": {
-    "switch": "Ver en español",
+    "switch": "ES · Ver en español",
     "label": "ES"
   },
   "hero": {
@@ -138,5 +138,23 @@
     "lead": "It doesn’t exist or it moved. Everything else is still standing.",
     "home": "Go home",
     "cases": "See the work"
+  },
+  "palette": {
+    "label": "Command palette",
+    "placeholder": "Search a case or an action…",
+    "empty": "No results.",
+    "cases": "Work",
+    "sections": "Sections",
+    "actions": "Actions",
+    "preferences": "Preferences",
+    "home": "Home",
+    "projects": "All projects",
+    "copyEmail": "Copy email",
+    "downloadCv": "Download CV",
+    "github": "Open GitHub",
+    "linkedin": "Open LinkedIn",
+    "theme": "Toggle theme",
+    "language": "Ver en español",
+    "loading": "Loading"
   }
 }
