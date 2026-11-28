@@ -7,6 +7,7 @@ import { themeScript } from "@/lib/theme";
 import { SITE_URL, alternates } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ThemeSync } from "@/components/layout/ThemeSync";
 import "../globals.css";
 
 const literata = Literata({
@@ -67,6 +68,7 @@ export default async function LocaleLayout({
       </head>
       <body className="min-h-dvh bg-bg font-sans text-body text-fg">
         <NextIntlClientProvider>
+          <ThemeSync />
           <Header />
           <main id="contenido">{children}</main>
           <Footer />
