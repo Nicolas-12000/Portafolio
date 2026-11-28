@@ -1,0 +1,69 @@
+import type { Metadata, Viewport } from "next";
+import { Instrument_Sans, JetBrains_Mono, Literata } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+import { themeScript } from "@/lib/theme";
+import { Header } from "@/components/layout/Header";
+import "../globals.css";
+
+const literata = Literata({
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-literata",
+  display: "swap",
+});
+
+const instrument = Instrument_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("meta");
+  return { title: t("title"), description: t("description") };
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FBF4F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#110B0C" },
+  ],
+};
+
+export default async function LocaleLayout({
+  children,
+}: LayoutProps<"/[locale]">) {
+  const locale = await getLocale();
+
+  return (
+    <html
+      lang={locale}
+      className={`${literata.variable} ${instrument.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-dvh bg-bg font-sans text-body text-fg">
+        <NextIntlClientProvider>
+          <Header />
+          <main id="contenido">{children}</main>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

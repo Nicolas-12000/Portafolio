@@ -373,8 +373,8 @@ Estilo de skeleton: fondo `--surface-2`, radio igual al elemento final, brillo c
 
 ## 9. Temas: comportamiento
 
-- Primera visita: sigue `prefers-color-scheme`. Elección guardada en `localStorage` (next-themes).
-- Script de next-themes en `<head>` para que no parpadee.
+- Primera visita: sigue `prefers-color-scheme`. Elección guardada en `localStorage` (clave `theme`).
+- Script propio en `<head>` (`src/lib/theme.ts`) para que no parpadee; sin dependencia (next-themes emite avisos de `<script>` con React 19).
 - Transición de tema: sin animar colores (evita parpadeos raros); el cambio es instantáneo.
 - `color-scheme` correcto en cada tema (barras de scroll y controles nativos).
 - `<meta name="theme-color">` con `--bg` de cada tema.

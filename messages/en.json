@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "title": "Nicolás García · Backend, cloud and security",
+    "description": "Software that stays standing, even on its worst day. Case studies in backend, cloud and security."
+  },
+  "header": {
+    "name": "Nicolás García",
+    "home": "Home",
+    "nav": {
+      "cases": "Work",
+      "method": "How I work",
+      "about": "Beyond code"
+    },
+    "goTo": "Go to…",
+    "cv": "CV",
+    "menu": "Menu",
+    "mainNav": "Main navigation",
+    "skip": "Skip to content"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
+  "locale": {
+    "switch": "Ver en español",
+    "label": "ES"
+  }
+}

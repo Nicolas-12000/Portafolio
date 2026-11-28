@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "title": "Nicolás García · Backend, nube y seguridad",
+    "description": "Software que se mantiene en pie, incluso en su peor día. Casos de estudio de backend, nube y seguridad."
+  },
+  "header": {
+    "name": "Nicolás García",
+    "home": "Inicio",
+    "nav": {
+      "cases": "Casos",
+      "method": "Cómo trabajo",
+      "about": "Fuera del código"
+    },
+    "goTo": "Ir a…",
+    "cv": "CV",
+    "menu": "Menú",
+    "mainNav": "Navegación principal",
+    "skip": "Saltar al contenido"
+  },
+  "theme": {
+    "toggle": "Cambiar tema",
+    "light": "Tema claro",
+    "dark": "Tema oscuro"
+  },
+  "locale": {
+    "switch": "Ver en inglés",
+    "label": "EN"
+  }
+}

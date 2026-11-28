@@ -1,0 +1,37 @@
+import type { ReactNode } from "react";
+import { Label } from "@/components/ui/Label";
+
+type Props = {
+  id: string;
+  label: string;
+  title: ReactNode;
+  lead: ReactNode;
+  controls?: ReactNode;
+  as?: "h1" | "h2";
+};
+
+/** Patrón obligatorio de encabezado: título a la izquierda, lead a la derecha (DESIGN.md §5.2). */
+export function SectionHeader({
+  id,
+  label,
+  title,
+  lead,
+  controls,
+  as: H = "h2",
+}: Props) {
+  return (
+    <header className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+      <div>
+        <Label>{label}</Label>
+        <H id={id} className="mt-6 font-serif text-section font-normal text-fg">
+          {title}
+          <span className="text-accent">.</span>
+        </H>
+      </div>
+      <div className="flex flex-col gap-6">
+        <p className="max-w-[34ch] font-serif text-lead text-fg-2">{lead}</p>
+        {controls}
+      </div>
+    </header>
+  );
+}

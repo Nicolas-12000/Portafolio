@@ -1,26 +1,170 @@
 @import "tailwindcss";
 
+/* Tema por clase en <html> (ver DESIGN.md §9). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Tokens de color · DESIGN.md §2.2 ───────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fbf4f2;
+  --surface: #fffaf8;
+  --surface-2: #f4e7e5;
+  --line: #ead8d6;
+  --line-2: #dcc4c2;
+  --text: #2a1418;
+  --text-2: #6a4f54;
+  --text-3: #7d6268;
+  --accent: #b8122f;
+  --accent-soft: rgba(184, 18, 47, 0.07);
+  --deep: #7a1428;
+  --paper: #fffaf8;
+  --calm: #2f6f73;
+  --calm-ink: #d7ecea;
+  --ok: #2f6f73;
+  --ghost: #f2e4e2;
+  --focus: var(--accent);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #110b0c;
+  --surface: #1a1113;
+  --surface-2: #23171a;
+  --line: #34242a;
+  --line-2: #46323a;
+  --text: #f7eeef;
+  --text-2: #c4b1b5;
+  --text-3: #9f8a90;
+  --accent: #e8364f;
+  --accent-soft: rgba(232, 54, 79, 0.12);
+  --deep: #4a0e1b;
+  --paper: #efe3e1;
+  --calm: #1f3b3e;
+  --calm-ink: #9fd3cd;
+  --ok: #7fc4be;
+  --ghost: #1e1316;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-deep: var(--deep);
+  --color-paper: var(--paper);
+  --color-calm: var(--calm);
+  --color-calm-ink: var(--calm-ink);
+  --color-ok: var(--ok);
+  --color-ghost: var(--ghost);
+
+  --font-serif: var(--font-literata), Georgia, serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* Radios · DESIGN.md §2.3 */
+  --radius-xs: 4px; /* Kbd */
+  --radius-sm: 6px; /* botones chicos, chips */
+  --radius-md: 8px; /* botones grandes, inputs */
+  --radius-lg: 12px; /* tarjetas, bento */
+
+  /* Escala tipográfica · DESIGN.md §3.2 (text-<token>) */
+  --text-display: clamp(46px, 6vw, 82px);
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -0.03em;
+  --text-section: clamp(56px, 6.4vw, 96px);
+  --text-section--line-height: 0.98;
+  --text-section--letter-spacing: -0.035em;
+  --text-h3: 32px;
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.02em;
+  --text-lead: 24px;
+  --text-lead--line-height: 1.45;
+  --text-prose: clamp(20px, 1.4vw, 22px);
+  --text-prose--line-height: 1.6;
+  --text-body: clamp(16px, 1.1vw, 18px);
+  --text-body--line-height: 1.6;
+  --text-ui: 16px;
+  --text-ui--line-height: 1.4;
+  --text-small: 15px;
+  --text-small--line-height: 1.45;
+  --text-label: 12px;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.06em;
+  --text-code: 13px;
+  --text-code--line-height: 1.5;
+  --text-giant: clamp(120px, 21vw, 300px);
+  --text-giant--line-height: 0.8;
+  --text-giant--letter-spacing: -0.05em;
+
+  /* Movimiento · DESIGN.md §7.1 */
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.35);
+
+  /* Ancho máximo del contenedor · DESIGN.md §4 */
+  --container-page: 1440px;
+}
+
+@utility gutter {
+  padding-inline: clamp(20px, 3.5vw, 48px);
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+html {
+  background: var(--bg);
+  color: var(--text);
+  scrollbar-color: var(--line-2) var(--bg);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Skeleton · DESIGN.md §8 ────────────────────────────────── */
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2),
+    var(--line),
+    var(--surface-2)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
