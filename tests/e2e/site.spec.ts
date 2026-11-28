@@ -37,7 +37,7 @@ test("cambia de tema y lo recuerda", async ({ page }) => {
 
 test("cambia de idioma conservando la ruta", async ({ page }) => {
   await page.goto("/proyectos");
-  await page.getByRole("link", { name: "Ver en inglés" }).click();
+  await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/en\/proyectos$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });

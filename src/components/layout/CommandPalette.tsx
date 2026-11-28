@@ -58,7 +58,7 @@ export default function CommandPalette({
     >
       <Command.Input
         placeholder={t("placeholder")}
-        className="h-14 w-full border-b border-line bg-transparent px-4 text-ui text-fg outline-none placeholder:text-fg-3"
+        className="h-14 w-full border-b border-line bg-transparent px-4 text-ui text-fg outline-none! placeholder:text-fg-3"
       />
       <Command.List className="max-h-[min(420px,60vh)] overflow-y-auto pb-2">
         <Command.Empty className="px-4 py-6 text-small text-fg-3">

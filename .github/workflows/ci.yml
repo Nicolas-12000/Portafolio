@@ -51,7 +51,8 @@ jobs:
 
   e2e:
     needs: check
-    runs-on: ubuntu-latest
+    # ubuntu-latest ya es 26.04 y Playwright aún no tiene sus paquetes del sistema; 24.04 sí.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

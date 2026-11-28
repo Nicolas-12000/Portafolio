@@ -138,6 +138,10 @@ html {
   color: var(--text);
   scrollbar-color: var(--line-2) var(--bg);
 }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
 ::selection {
   background: var(--accent);
   color: #fff;

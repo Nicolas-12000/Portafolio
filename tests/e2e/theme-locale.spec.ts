@@ -20,7 +20,7 @@ test("cambiar de idioma conserva el tema elegido", async ({ page }) => {
   await page.getByRole("button", { name: "Cambiar tema" }).click();
   const html = page.locator("html");
   await expect(html).toHaveClass(/dark/);
-  await page.getByRole("link", { name: "Ver en inglés" }).click();
+  await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/en$/);
   await expect(html).toHaveClass(/dark/);
 });
@@ -34,7 +34,7 @@ test.describe("navegador en inglés", () => {
     await page.goto("/");
     await expect(page).toHaveURL(/\/en$/);
 
-    await page.getByRole("link", { name: "Ver en español" }).click();
+    await page.getByRole("link", { name: "Español" }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
 

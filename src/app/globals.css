@@ -133,6 +133,12 @@ html::-webkit-scrollbar {
   display: none;
 }
 
+/* Barras de scroll internas (lista de ⌘K, bloques de código): finas y con los colores del tema. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
 ::selection {
   background: var(--accent);
   color: #fff;

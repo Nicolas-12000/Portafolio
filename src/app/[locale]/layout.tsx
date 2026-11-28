@@ -4,7 +4,6 @@ import { Instrument_Sans, JetBrains_Mono, Literata } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { themeScript } from "@/lib/theme";
 import { casesFor } from "@/lib/content";
 import { personJsonLd } from "@/lib/jsonld";
 import { SITE_URL, alternates } from "@/lib/seo";
@@ -12,6 +11,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MainContent } from "@/components/layout/MainContent";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ThemeScript } from "@/components/layout/ThemeScript";
 import { ThemeSync } from "@/components/layout/ThemeSync";
 import "../globals.css";
 
@@ -73,8 +73,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Script en línea del <head>: corre antes del primer pintado (guía de Next: preventing-flash-before-hydration). */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeScript />
       </head>
       <body className="min-h-dvh bg-bg font-sans text-body text-fg">
         <JsonLd

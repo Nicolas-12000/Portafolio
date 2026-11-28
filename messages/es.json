@@ -23,7 +23,7 @@
     "dark": "Tema oscuro"
   },
   "locale": {
-    "switch": "EN · Ver en inglés",
+    "switch": "EN · View in English",
     "label": "EN"
   },
   "hero": {
@@ -119,7 +119,7 @@
     "links": "Enlaces de contacto"
   },
   "case": {
-    "breadcrumb": "Migas de pan",
+    "breadcrumb": "Ruta de navegación",
     "cases": "Casos",
     "readingTime": "{minutes} min de lectura",
     "repo": "Repositorio",
@@ -164,7 +164,7 @@
     "github": "Abrir GitHub",
     "linkedin": "Abrir LinkedIn",
     "theme": "Cambiar tema",
-    "language": "Ver en inglés",
+    "language": "View in English",
     "loading": "Cargando"
   }
 }
