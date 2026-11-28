@@ -189,7 +189,7 @@ Subconjuntos `latin` y `latin-ext` (tildes y ñ). `display: 'swap'`.
 | `section`   | Literata        | `clamp(56px, 6.4vw, 96px)`  | 400     | 0.98       | -0.035em           | Títulos de sección                                               |
 | `h3-serif`  | Literata        | 32px                        | 400     | 1.2        | -0.02em            | Pie, subtítulos de caso                                          |
 | `closing`   | Literata        | `clamp(32px, 2.8vw, 40px)`  | 400     | 1.15       | -0.02em            | Frase de cierre del pie                                          |
-| `lead`      | Literata        | 24px                        | 400     | 1.45       | 0                  | Texto a la derecha de los títulos                                |
+| `lead`      | Literata        | `clamp(24px, 2vw, 30px)`    | 400     | 1.45       | 0                  | Texto a la derecha de los títulos                                |
 | `prose`     | Literata        | 20–22px                     | 400     | 1.6        | 0                  | Párrafos largos, casos de estudio (máx. 68 caracteres por línea) |
 | `body`      | Instrument Sans | 16–18px                     | 400     | 1.55–1.6   | 0                  | Interfaz, bajadas                                                |
 | `ui-strong` | Instrument Sans | 15–17px                     | 600     | 1.4        | 0                  | Botones, títulos de bento                                        |
@@ -239,7 +239,7 @@ Probar siempre en 390, 768, 1024, 1440 y 1920 px.
 
 - Etiqueta: guion de 18×2 px `--accent` + texto `label` `--text-3`.
 - Título: `section`, termina en punto `--accent`.
-- Derecha: `lead` en `--text-2`, centrado verticalmente contra el título (no contra etiqueta + título). Si hay controles, van debajo del texto; la columna va pegada al borde derecho para no chocar con títulos largos. En "Casos" las flechas van en una fila sobre el carrusel, a la derecha, y "Ver todos los proyectos" debajo de las tarjetas.
+- Derecha: `lead` en `--text-2`, centrado verticalmente contra el título (no contra etiqueta + título). Si hay controles, van debajo del texto; la columna va pegada al borde derecho para no chocar con títulos largos. En "Casos" las flechas van en una fila sobre el carrusel, a la derecha, y "Ver todos los proyectos" debajo de las tarjetas, alineado al borde izquierdo.
 - **Nunca** dejar la columna derecha vacía.
 
 ### 5.3 Botones

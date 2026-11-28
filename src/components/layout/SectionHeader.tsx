@@ -29,7 +29,7 @@ export function SectionHeader({
           <span className="text-accent">.</span>
         </H>
         <div className="flex flex-col gap-6 lg:justify-self-end">
-          <p className="max-w-[34ch] font-serif text-lead text-fg-2">{lead}</p>
+          <p className="max-w-[30ch] font-serif text-lead text-fg-2">{lead}</p>
           {controls}
         </div>
       </div>
