@@ -10,6 +10,7 @@
 /build
 /dist
 /.velite
+/public/static
 /.content-collections
 *.tsbuildinfo
 next-env.d.ts

@@ -1,0 +1,46 @@
+import { cases as allCases, type Case } from "@content";
+import type { Locale } from "@/i18n/routing";
+
+export type { Case };
+
+export const MAX_FEATURED = 4;
+
+const byOrder = (a: Case, b: Case) => a.order - b.order;
+
+/** Casos de un idioma, en orden de carrusel. */
+export function casesFor(
+  locale: Locale,
+  source: readonly Case[] = allCases,
+): Case[] {
+  return source.filter((c) => c.locale === locale).sort(byOrder);
+}
+
+/** Casos de la portada: `featured`, por `order`, máximo 4. */
+export function featuredCases(
+  locale: Locale,
+  source: readonly Case[] = allCases,
+): Case[] {
+  return casesFor(locale, source)
+    .filter((c) => c.featured)
+    .slice(0, MAX_FEATURED);
+}
+
+export function findCase(
+  locale: Locale,
+  slug: string,
+  source: readonly Case[] = allCases,
+): Case | undefined {
+  return source.find((c) => c.locale === locale && c.slug === slug);
+}
+
+/** Siguiente caso en el orden del carrusel; vuelve al primero al final. */
+export function nextCase(
+  locale: Locale,
+  slug: string,
+  source: readonly Case[] = allCases,
+): Case | undefined {
+  const list = casesFor(locale, source);
+  if (list.length < 2) return undefined;
+  const i = list.findIndex((c) => c.slug === slug);
+  return i === -1 ? undefined : list[(i + 1) % list.length];
+}
