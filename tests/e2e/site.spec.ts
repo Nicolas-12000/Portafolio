@@ -1,0 +1,89 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test("la raíz redirige al idioma y la portada se entiende", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/es$/);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator("#cases-track li").first()).toBeVisible();
+});
+
+test("cambia de tema y lo recuerda", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/es");
+  const html = page.locator("html");
+  await expect(html).not.toHaveClass(/dark/);
+  await page.getByRole("button", { name: "Cambiar tema" }).click();
+  await expect(html).toHaveClass(/dark/);
+  await page.reload();
+  await expect(html).toHaveClass(/dark/);
+});
+
+test("cambia de idioma conservando la ruta", async ({ page }) => {
+  await page.goto("/es/proyectos");
+  await page.getByRole("link", { name: "Ver en inglés" }).click();
+  await expect(page).toHaveURL(/\/en\/proyectos$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("⌘K abre la paleta y navega solo con teclado", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "atajo de teclado de escritorio");
+  await page.goto("/es");
+  await page.waitForLoadState("networkidle");
+  await page.keyboard.press("ControlOrMeta+k");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.type("cfarma");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/es\/casos\/cfarma$/);
+  await expect(dialog).toBeHidden();
+});
+
+test("en móvil el menú abre la paleta", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "solo móvil");
+  await page.goto("/es");
+  await page.getByRole("button", { name: "Menú" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("Text Pressure cambia el peso cerca del puntero", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "solo con puntero fino");
+  await page.goto("/es");
+  const name = page.locator("footer p[aria-hidden]");
+  await name.scrollIntoViewIfNeeded();
+  const first = name.locator("[data-char]").first();
+  await expect(first).toBeAttached();
+  const box = (await first.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(first).toHaveAttribute("style", /"wght" 7\d\d/);
+});
+
+for (const path of ["/es", "/en", "/es/casos/pilo", "/es/proyectos"]) {
+  test(`axe sin violaciones serias en ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path);
+    // Revela todo para que axe mida colores reales, no la opacidad de entrada.
+    await page.evaluate(() =>
+      document
+        .querySelectorAll<HTMLElement>(".reveal")
+        .forEach((e) => (e.dataset.shown = "")),
+    );
+    const { violations } = await new AxeBuilder({ page })
+      .exclude("footer p[aria-hidden]") // nombre decorativo, casi invisible a propósito (DESIGN.md §5.8)
+      .analyze();
+    const serious = violations.filter(
+      (v) => v.impact === "serious" || v.impact === "critical",
+    );
+    expect(
+      serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`),
+    ).toEqual([]);
+  });
+}

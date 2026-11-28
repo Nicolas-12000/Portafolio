@@ -34,7 +34,7 @@ export function CaseCard({
         />
         <span
           className={cn(
-            "absolute top-5 left-5 font-mono text-[11px] opacity-80",
+            "absolute top-5 left-5 font-mono text-[11px]",
             tone.title,
           )}
         >
