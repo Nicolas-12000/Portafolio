@@ -30,6 +30,12 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
+      # Caché incremental de Next (recomendada en su guía de CI).
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**', 'content/**', 'messages/**') }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - run: pnpm build
       # El build se reutiliza en los jobs de e2e, Lighthouse y enlaces.
       - uses: actions/upload-artifact@v4
@@ -37,6 +43,7 @@ jobs:
           name: build
           path: |
             .next
+            !.next/cache
             .velite
             public/static
           include-hidden-files: true
@@ -56,6 +63,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: build
+      # Sin caché a propósito: Playwright la desaconseja (restaurar tarda lo mismo que descargar).
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
 
@@ -92,10 +100,11 @@ jobs:
       - name: Revisar enlaces sobre el sitio en marcha
         run: |
           pnpm start -p 3400 &
-          npx --yes wait-on http://localhost:3400/
+          curl -sf --retry 30 --retry-connrefused --retry-delay 1 -o /dev/null http://localhost:3400/
+      # LinkedIn bloquea bots (responde 999); sin límites, los reintentos tardan minutos.
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --include-fragments --base-url http://localhost:3400 http://localhost:3400/ http://localhost:3400/en http://localhost:3400/proyectos http://localhost:3400/casos/pilo
+          args: --no-progress --include-fragments --timeout 10 --max-retries 1 --exclude 'linkedin\.com' --base-url http://localhost:3400 http://localhost:3400/ http://localhost:3400/en http://localhost:3400/proyectos http://localhost:3400/casos/pilo
           fail: true
 
   security:
