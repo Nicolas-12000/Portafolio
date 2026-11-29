@@ -13,6 +13,24 @@ export function knowsAbout(cases: readonly Case[]): string[] {
   return [...new Set(cases.flatMap((c) => c.stack))];
 }
 
+/** Variantes con las que pueden buscarte: con y sin segundo nombre, con y sin segundo apellido, con y sin tildes. */
+export function nameVariants(): string[] {
+  const { givenName: g, additionalName: m, familyName: f } = profile;
+  const [paternal] = f.split(" ");
+  const withAccents = [
+    `${g} ${m} ${f}`,
+    `${g} ${f}`,
+    `${g} ${m} ${paternal}`,
+    `${g} ${paternal}`,
+  ];
+  const plain = withAccents.map((n) =>
+    n.normalize("NFD").replace(/\p{M}/gu, ""),
+  );
+  return [...new Set([...withAccents, ...plain])].filter(
+    (n) => n !== profile.name,
+  );
+}
+
 export function personJsonLd(args: {
   jobTitle: string;
   description: string;
@@ -22,6 +40,10 @@ export function personJsonLd(args: {
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.name,
+    givenName: profile.givenName,
+    additionalName: profile.additionalName,
+    familyName: profile.familyName,
+    alternateName: nameVariants(),
     url: abs("/"),
     jobTitle: args.jobTitle,
     description: args.description,
