@@ -17,7 +17,7 @@ export async function AboutMe() {
             lead={t("lead")}
             align="start"
             controls={
-              <figure className="flex flex-col gap-2 border-l-2 border-accent pl-4">
+              <figure className="flex flex-col gap-2 self-end border-r-2 border-accent pr-4 text-right">
                 <blockquote className="font-serif text-prose text-fg italic">
                   {t("quote.text")}
                 </blockquote>
