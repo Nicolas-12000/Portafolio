@@ -6,9 +6,12 @@ import { useEffect, useRef, type ReactNode } from "react";
 export function Reveal({
   children,
   className,
+  delay = 0,
 }: {
   children: ReactNode;
   className?: string;
+  /** Desfase en ms para escalonar filas. */
+  delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -29,7 +32,11 @@ export function Reveal({
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${className ?? ""}`}>
+    <div
+      ref={ref}
+      className={`reveal ${className ?? ""}`}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+    >
       {children}
     </div>
   );
