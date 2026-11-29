@@ -21,7 +21,7 @@ export function CaseCard({ item }: { item: Case }) {
         <CaseArt
           art={item.art}
           className={cn(
-            "absolute inset-0 m-auto h-3/5 w-auto transition-transform duration-600 ease-brand group-hover:scale-[1.04]",
+            "absolute inset-0 size-full transition-transform duration-600 ease-brand group-hover:scale-[1.04]",
             tone.ink,
           )}
         />
