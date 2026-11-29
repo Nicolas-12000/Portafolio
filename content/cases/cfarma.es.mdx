@@ -1,40 +1,45 @@
 ---
-title: CFarma
-oneLiner: "[ ] Una línea sobre el problema que resolvió."
-year: 2024
-role: "[ ] Rol"
-stack: []
-tone: papel
-art: chain
+title: "Cfarma"
+fullName: "Módulo CPM · Central de Mezclas"
+oneLiner: "Construí solo el módulo con el que la central de mezclas de Cfarma prepara mezclas intravenosas."
+year: 2026
+role: "Único desarrollador del módulo"
+stack: ["MySQL", "NestJS", "React", "GCP", "GitHub Actions"]
+tone: vino
+art: rings
 featured: true
-order: 2
-summary: "[ ] Resumen de tres líneas."
+order: 1
+summary: "Cfarma ya tenía un software con varios módulos. Me encargaron uno nuevo y completo, CPM (Central de Mezclas), para un área que preparaba sueros y mezclas intravenosas con hojas de Excel. Lo construí desde cero como único desarrollador."
 ---
 
 ## El problema
 
-[ ] Qué estaba en juego y para quién.
+Cfarma ya usaba su propio software para el resto de la operación, pero la central de mezclas seguía fuera de él. Preparaba sueros y mezclas intravenosas con hojas de Excel y con la memoria de cada persona. No había un registro único de qué se preparó, con qué insumos y quién lo hizo. En una central de mezclas, esa trazabilidad es lo que permite responder cuando algo sale mal.
 
 ## Las restricciones
 
-[ ] Tiempo, equipo, presupuesto, normas.
+- Cuatro meses, de agosto a noviembre de 2026, incluidas las pruebas con el equipo antes de salir a producción.
+- Un solo desarrollador para todo el módulo: datos, API, interfaz y despliegue.
+- Un módulo nuevo dentro de un software que ya estaba en uso, sin interrumpir lo que funcionaba.
+- La preparación está sujeta a normativa sanitaria que, por confidencialidad del cliente, no detallo aquí.
 
 ## Las decisiones (y por qué)
 
-[ ] Dos o tres decisiones con su alternativa descartada.
+- **Entender antes de modelar.** Empecé por ver cómo trabaja cada persona de la central, porque sabía que los requerimientos iban a cambiar. Y cambiaron.
+- **Llevar la central al sistema, no rehacer su Excel.** Reemplazar una hoja por otra solo movía el problema de lugar. En CPM, la preparación y su registro viven en el mismo flujo, así que la trazabilidad no depende de que alguien se acuerde de anotarla.
 
 ## La arquitectura
 
-[ ] Diagrama y descripción en texto.
-
-## Lo que salió mal
-
-[ ] Un error real y cómo se corrigió.
+CPM es un módulo completo del software de Cfarma: base de datos MySQL, API en NestJS e interfaz en React, desplegado en GCP con integración y despliegue continuos en GitHub Actions. Es software de un cliente, así que no publico más detalle que ese.
 
 ## El resultado
 
-[ ] Solo números que se puedan defender.
+En producción desde noviembre de 2026, usado por el equipo de la central. Capacité a 5 de sus integrantes.
 
 ## Qué haría distinto
 
-[ ] Una o dos lecciones concretas.
+Al llegar me confié de requerimientos que ya estaban escritos. Debí escuchar más a quienes usan el sistema desde el primer día, porque varias de esas decisiones previas no reflejaban cómo se trabaja de verdad en la central.
+
+## Mi parte
+
+Desarrollo completo del módulo CPM, como único desarrollador: datos, API, interfaz y despliegue. No hay repositorio público porque el código es del cliente.

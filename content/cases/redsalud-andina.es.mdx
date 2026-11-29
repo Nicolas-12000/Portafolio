@@ -1,0 +1,63 @@
+---
+title: "RedSalud Andina"
+oneLiner: "Una red rural de salud que sigue funcionando cuando el internet se cae."
+year: 2026
+role: "Backend, equipo de 4"
+stack:
+  [
+    "Java 21",
+    "Spring Boot 4",
+    "Spring Modulith",
+    "PostgreSQL",
+    "Flyway",
+    "Resilience4j",
+    "OpenTelemetry",
+    "GitHub Actions",
+  ]
+tone: neutro
+art: nodes
+featured: true
+order: 6
+links:
+  repo: https://github.com/Nicolas-12000/RedSalud-Andina
+summary: "Caso del Diplomado en Arquitectura de Software: 14 centros rurales y 9 especialistas, 5 centros con enlaces de 2 Mbps que se cortan a diario y datos clínicos que no pueden salir del país. Lo implementé como un monolito modular con límites que rompen el build."
+---
+
+## El problema
+
+Una red rural de salud con 14 centros y 9 especialistas. Cinco centros tienen enlaces de 2 Mbps que se cortan a diario. Un cliente que reintenta por un corte no debe duplicar registros, nadie debe reservar dos veces el mismo cupo y nadie debe poder cambiar una receta ya firmada.
+
+## Las restricciones
+
+- Conectividad intermitente en buena parte de la red.
+- Los datos clínicos no pueden salir del país.
+- Un sistema legado con el historial de los pacientes que no se puede reemplazar.
+- Equipo de cuatro, en el marco del Diplomado en Arquitectura de Software.
+
+## Las decisiones (y por qué)
+
+- **Ids generados en el cliente y API idempotente.** Un reenvío devuelve el mismo resultado, también tras reiniciar o con dos instancias.
+- **Una política de conflictos explícita.** En los campos clínicos gana el último escritor, pero ambos valores quedan en la auditoría. Las reservas y las recetas firmadas las decide solo el servidor.
+- **Auditoría de cada lectura y de cada acceso rechazado,** con un reporte determinista de «quién vio esto y por qué», versionado y verificado por una prueba.
+- **Una capa anticorrupción para el legado,** con timeout, circuit breaker y la copia vencida marcada como tal.
+- **Un monolito modular,** con 7 ADR que explican qué no se separó y por qué: ningún módulo necesita todavía un perfil distinto de disponibilidad, latencia o escalado.
+
+## La arquitectura
+
+Un monolito modular con Spring Modulith: un módulo por contexto (identidad, agenda, episodio, receta, interconsulta, legado, auditoría y analítica) y un esquema de PostgreSQL por módulo. Ningún módulo lee las tablas de otro, no hay relaciones JPA entre módulos y los controladores viven en un solo módulo `api`. Spring Modulith y ArchUnit verifican estas reglas en cada build, así que romper un límite rompe la compilación. Los módulos hablan por servicios públicos o por eventos.
+
+<Callout tone="limit">
+  Es un proyecto académico. La parte de AWS (S3 con KMS, auditoría con Object
+  Lock, SQS) está planificada pero no construida, no existe el cliente con cola
+  local y tampoco el servicio de video. El rendimiento del historial del legado
+  se mide, pero no se ha probado bajo carga.
+</Callout>
+
+## Mi parte
+
+Desarrollo completo del backend hasta ahora. Un compañero armó la colección de Postman.
+
+## Documentos
+
+- [Reporte de auditoría versionado](https://github.com/Nicolas-12000/RedSalud-Andina/blob/main/docs/audit/who-read-report.json)
+- [Procesos BPMN](https://github.com/Nicolas-12000/RedSalud-Andina/blob/main/docs/bpmn.md)

@@ -1,0 +1,66 @@
+---
+title: "Nítida"
+oneLiner: "A chained, signed history where any tampering shows."
+year: 2026
+role: "Backend, team of 2"
+stack:
+  [
+    "Java 21",
+    "Spring Boot 4",
+    "Spring Modulith",
+    "PostgreSQL",
+    "Next.js",
+    "GitHub Actions",
+  ]
+tone: neutro
+art: chain
+featured: true
+order: 2
+links:
+  repo: https://github.com/Nicolas-12000/Nitida
+summary: "Nítida is a SaaS for motorcycle workshops with intake, work orders, payments, cash register and a per-bike history anyone can verify through a public link. Two of us built it for a Testing and Security course, and I wrote the whole backend."
+---
+
+## The problem
+
+A motorcycle workshop needs a history for each bike that nobody can alter without it showing, not the workshop and not the platform. Someone buying a used bike should be able to verify it through a link, with no account and without taking anyone’s word for it.
+
+## The constraints
+
+- Final project for a Testing and Security course, in a team of two.
+- The backend was what got graded, so security had to be provable with tests, not just described.
+
+## The decisions (and why)
+
+- **A chained, signed history.** Each entry is chained to the previous one (SHA-256 over RFC 8785 canonical JSON) and signed with Ed25519 using its workshop’s key. Any later change or deletion shows up on verification. I chose it for auditability: anyone can repeat the check.
+- **Each workshop isolated in the database itself.** PostgreSQL Row-Level Security as a second barrier on top of the application filter. The app connects with a role that doesn’t own the tables, so the policies always apply, even if a repository forgets to filter.
+- **Append-only as a permission, not a convention.** That role can’t update or delete the history or the audit trail.
+- **Security as part of the pipeline.** gitleaks, Trivy, CodeQL, SonarQube, ZAP, mutation testing and an SBOM. A change that breaks a barrier doesn’t reach the main branch.
+
+## The architecture
+
+A modular monolith with Spring Modulith on Spring Boot 4 and Java 21. Each module (orders, intake, catalog, history, identity, audit…) exposes only its public API, and ArchUnit plus Spring Modulith’s verification break the build if anyone crosses a boundary. Module diagrams are regenerated from the tests, so they don’t go stale. The Next.js frontend consumes an HTTP contract documented by hand in the repository.
+
+## The result
+
+- 15 architecture decision records, each with context, decision and consequences.
+- An OWASP Top 10:2025 map with the control, test and file for every risk.
+- A STRIDE threat model.
+
+<Callout tone="limit">
+  The signature proves integrity and which account recorded what and when, but
+  it isn’t strong non-repudiation against the platform, because the server keeps
+  the private keys (encrypted). Whoever controls the server, the database and
+  the master key could rewrite a whole chain. The planned mitigation is
+  publishing chain heads to an external log.
+</Callout>
+
+## My part
+
+Full development of the backend. My teammate built the frontend against the contract I documented.
+
+## Documents
+
+- [OWASP Top 10 map](https://github.com/Nicolas-12000/Nitida/blob/main/docs/owasp-top10.md)
+- [Threat model](https://github.com/Nicolas-12000/Nitida/blob/main/docs/amenazas.md)
+- [Architecture decisions](https://github.com/Nicolas-12000/Nitida/tree/main/docs/decisiones)

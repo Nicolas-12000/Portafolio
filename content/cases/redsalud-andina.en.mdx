@@ -1,0 +1,63 @@
+---
+title: "RedSalud Andina"
+oneLiner: "A rural health network that keeps working when the internet drops."
+year: 2026
+role: "Backend, team of 4"
+stack:
+  [
+    "Java 21",
+    "Spring Boot 4",
+    "Spring Modulith",
+    "PostgreSQL",
+    "Flyway",
+    "Resilience4j",
+    "OpenTelemetry",
+    "GitHub Actions",
+  ]
+tone: neutro
+art: nodes
+featured: true
+order: 6
+links:
+  repo: https://github.com/Nicolas-12000/RedSalud-Andina
+summary: "A case from a Software Architecture program: 14 rural centers and 9 specialists, 5 centers on 2 Mbps links that drop daily, and clinical data that can’t leave the country. I built it as a modular monolith whose boundaries break the build."
+---
+
+## The problem
+
+A rural health network with 14 centers and 9 specialists. Five centers run on 2 Mbps links that drop every day. A client retrying after an outage must not duplicate records, nobody should book the same slot twice and nobody should be able to change a prescription once it’s signed.
+
+## The constraints
+
+- Intermittent connectivity across much of the network.
+- Clinical data can’t leave the country.
+- A legacy system holding patient history that can’t be replaced.
+- A team of four, as part of a Software Architecture program.
+
+## The decisions (and why)
+
+- **Client-generated ids and an idempotent API.** A resend returns the same result, even after a restart or with two instances.
+- **An explicit conflict policy.** For clinical fields the last writer wins, but both values stay in the audit trail. Bookings and signed prescriptions are decided by the server only.
+- **Auditing every read and every denied access,** with a deterministic “who saw this and why” report, versioned and checked by a test.
+- **An anti-corruption layer for the legacy system,** with a timeout, a circuit breaker and stale copies marked as such.
+- **A modular monolith,** with 7 ADRs explaining what wasn’t split out and why: no module yet needs a different availability, latency or scaling profile.
+
+## The architecture
+
+A modular monolith with Spring Modulith: one module per context (identity, scheduling, episode, prescription, referral, legacy, audit and analytics) and one PostgreSQL schema per module. No module reads another’s tables, there are no JPA relations across modules and controllers live in a single `api` module. Spring Modulith and ArchUnit check these rules on every build, so crossing a boundary breaks compilation. Modules talk through public services or events.
+
+<Callout tone="limit">
+  It’s an academic project. The AWS part (S3 with KMS, Object Lock audit
+  storage, SQS) is planned but not built, and neither the client with a local
+  queue nor the video service exist yet. Legacy history performance is measured
+  but hasn’t been load tested.
+</Callout>
+
+## My part
+
+Full development of the backend so far. A teammate put together the Postman collection.
+
+## Documents
+
+- [Versioned audit report](https://github.com/Nicolas-12000/RedSalud-Andina/blob/main/docs/audit/who-read-report.json)
+- [BPMN processes](https://github.com/Nicolas-12000/RedSalud-Andina/blob/main/docs/bpmn.md)

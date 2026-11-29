@@ -19,6 +19,8 @@ const fixture = [
   make("d", 4),
   make("e", 5),
   make("f", 6),
+  make("g", 7),
+  make("h", 8),
   make("a", 1, { locale: "en" }),
 ];
 
@@ -31,15 +33,19 @@ describe("lib/content", () => {
       "d",
       "e",
       "f",
+      "g",
+      "h",
     ]);
   });
 
-  it("destacados: solo featured y máximo 4", () => {
+  it("destacados: solo featured y máximo 6", () => {
     expect(featuredCases("es", fixture).map((c) => c.slug)).toEqual([
       "a",
       "c",
       "d",
       "e",
+      "f",
+      "g",
     ]);
   });
 
@@ -50,7 +56,7 @@ describe("lib/content", () => {
 
   it("siguiente caso da la vuelta", () => {
     expect(nextCase("es", "a", fixture)?.slug).toBe("b");
-    expect(nextCase("es", "f", fixture)?.slug).toBe("a");
+    expect(nextCase("es", "h", fixture)?.slug).toBe("a");
     expect(nextCase("en", "a", fixture)).toBeUndefined();
   });
 });

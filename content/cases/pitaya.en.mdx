@@ -1,0 +1,73 @@
+---
+title: "PITAYA"
+oneLiner: "Which Facebook Ads campaigns convert, and how to split the next budget."
+year: 2026
+role: "Backend and frontend foundation, team of 2"
+stack:
+  [
+    "Next.js 16",
+    "React 19",
+    "Tailwind CSS v4",
+    "Recharts",
+    "FastAPI",
+    "pandas",
+    "scikit-learn",
+    "Vercel",
+  ]
+tone: rojo
+art: waves
+featured: true
+order: 5
+links:
+  repo: https://github.com/Nicolas-12000/PITAYA
+  demo: https://pitaya-nine.vercel.app
+summary: "PITAYA analyzes Facebook Ads campaigns to answer what converts, what it returns, which differences between campaigns matter and how to split the next budget. A Data Mining project with a live demo."
+---
+
+## The problem
+
+Looking at clicks and spend doesn’t tell you which differences between campaigns are real and which are noise, or how much money to move to each one. PITAYA answers four questions: what converts, what it returns, which difference matters and how to split the next budget.
+
+## The constraints
+
+- A Data Mining course project, in a team of two, following CRISP-DM end to end.
+- A public Kaggle dataset, with no real revenue.
+- Free hosting on Vercel, where the function’s disk doesn’t keep files.
+
+## The decisions (and why)
+
+- **The browser recomputes nothing.** Next.js presents and FastAPI answers, so every number comes from one place.
+- **Train offline.** The dataset and models ship with the repository, and no request ever triggers training.
+- **Two scenarios trained separately.** Before launch (campaign, age, gender, interest) and in flight (impressions, clicks, spend and the rates available at that moment), because what you know at each point is different.
+- **No leakage.** I left `Total_Conversion` out of the features because it already includes approved conversions; using it handed the model the answer.
+- **ROI doesn’t rest on a fixed assumption.** The value per approved conversion is editable by the user.
+- **Compare five models** (baseline, logistic regression, KNN, Random Forest and AdaBoost) instead of committing to one.
+
+## The architecture
+
+One Vercel project with two services: the Next.js interface and the FastAPI API, which receives everything under `/v1`. Reads come from a versioned snapshot (dataset, models and a manifest with the SHA-256 fingerprint of the dataset and config), and the database only stores recommendations. The backend is split into modules (catalog, modeling, performance, experiments, attribution and budget).
+
+## The result
+
+- A public demo with a documented API and a status page.
+- In the in-flight scenario, logistic regression came out on top: 0.64 test ROC-AUC against 0.54 for the baseline.
+- ruff, mypy and pytest with at least 80% coverage, with the same bar enforced on GitHub Actions.
+
+<Callout tone="limit">
+  The comparison between campaigns is observational, because the dataset isn’t a
+  randomized experiment and has no real revenue. And on Vercel, recommendation
+  history only lives as long as the instance stays up.
+</Callout>
+
+## What I would do differently
+
+I would decide from the start how to handle anomalous data, following the industry standard, instead of working it out along the way.
+
+## My part
+
+Full development of the backend and the foundation of the frontend and the design.
+
+## Documents
+
+- [API status](https://pitaya-nine.vercel.app/status)
+- [CRISP-DM methodology](https://github.com/Nicolas-12000/PITAYA/tree/main/docs/crisp-dm)

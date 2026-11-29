@@ -1,40 +1,45 @@
 ---
-title: CFarma
-oneLiner: "[ ] One line about the problem it solved."
-year: 2024
-role: "[ ] Role"
-stack: []
-tone: papel
-art: chain
+title: "Cfarma"
+fullName: "CPM module · Compounding Center"
+oneLiner: "I built, alone, the module Cfarma’s compounding center uses to prepare IV mixtures."
+year: 2026
+role: "Sole developer of the module"
+stack: ["MySQL", "NestJS", "React", "GCP", "GitHub Actions"]
+tone: vino
+art: rings
 featured: true
-order: 2
-summary: "[ ] Three-line summary."
+order: 1
+summary: "Cfarma already had software with several modules. I was asked to build a complete new one, CPM (Compounding Center), for an area that prepared IV fluids and mixtures on Excel sheets. I built it from scratch as the only developer."
 ---
 
 ## The problem
 
-[ ] What was at stake and for whom.
+Cfarma already ran the rest of its operation on its own software, but the compounding center was still outside it. It prepared IV fluids and mixtures with Excel sheets and each person’s memory. There was no single record of what was prepared, with which supplies and by whom. In a compounding center, that traceability is what lets you answer when something goes wrong.
 
 ## The constraints
 
-[ ] Time, team, budget, regulations.
+- Four months, from August to November 2026, including testing with the team before going live.
+- One developer for the whole module: data, API, interface and deployment.
+- A new module inside software that was already in use, without disrupting what worked.
+- The preparation is subject to health regulations that, for client confidentiality, I don’t detail here.
 
 ## The decisions (and why)
 
-[ ] Two or three decisions with the alternative you ruled out.
+- **Understand before modeling.** I started by watching how each person at the center works, because I knew the requirements would change. They did.
+- **Bring the center into the system instead of rebuilding its Excel.** Swapping one sheet for another would only move the problem. In CPM, preparation and its record live in the same flow, so traceability doesn’t depend on someone remembering to write it down.
 
 ## The architecture
 
-[ ] Diagram and a text description.
-
-## What went wrong
-
-[ ] A real mistake and how it was fixed.
+CPM is a complete module of Cfarma’s software: a MySQL database, a NestJS API and a React interface, deployed on GCP with continuous integration and delivery on GitHub Actions. It’s a client’s software, so that’s as much detail as I publish.
 
 ## The result
 
-[ ] Only numbers you can defend.
+In production since November 2026, used by the center’s team. I trained 5 of its members.
 
 ## What I would do differently
 
-[ ] One or two concrete lessons.
+When I arrived I trusted requirements that were already written down. I should have listened more to the people who use the system from day one, because several of those earlier decisions didn’t reflect how the center really works.
+
+## My part
+
+Full development of the CPM module, as the only developer: data, API, interface and deployment. There is no public repository because the code belongs to the client.

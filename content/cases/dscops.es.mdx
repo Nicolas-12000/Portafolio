@@ -1,0 +1,59 @@
+---
+title: "DSCOPS"
+oneLiner: "Un compilador que revisa tu infraestructura con 10 reglas de seguridad antes de generarla."
+year: 2026
+role: "Generadores, equipo de 3"
+stack:
+  [
+    "Python 3.12",
+    "Lark",
+    "FastAPI",
+    "Typer",
+    "Terraform",
+    "Kubernetes",
+    "Docker",
+    "GitHub Actions",
+  ]
+tone: calma
+art: grid
+featured: true
+order: 4
+links:
+  repo: https://github.com/Jonar519/DSCOPS
+summary: "DSCOPS es un compilador de un lenguaje declarativo propio. Describes servicios, bases de datos y dependencias una vez, y genera Docker Compose, Kubernetes, GitHub Actions y Terraform sin dejar pasar errores de seguridad."
+---
+
+## El problema
+
+Los errores de seguridad en infraestructura (secretos escritos a mano, bases de datos expuestas, contenedores que corren como root) se repiten porque la misma infraestructura se escribe a mano en cuatro formatos distintos: Docker Compose, Kubernetes, GitHub Actions y Terraform.
+
+## Las restricciones
+
+- Proyecto de Compiladores, en equipo de tres.
+- Tenía que ser un compilador de verdad: gramática, análisis semántico y generación, no plantillas con texto reemplazado.
+
+## Las decisiones (y por qué)
+
+- **Un modelo intermedio neutral.** Los generadores no conocen el lenguaje y el parser no sabe qué es Docker. Un generador nuevo no toca el resto.
+- **Reglas de seguridad como diagnósticos de compilador.** Cada regla tiene severidad y una ayuda accionable, con la línea y la columna del problema, y un código de salida distinto de cero para usarlo como compuerta de CI.
+- **Los secretos van por referencia.** El compilador nunca resuelve ni imprime su valor.
+- **La misma lógica para la CLI y la API REST.** Ninguna de las dos interfaces contiene reglas; solo leen la entrada y presentan el resultado.
+
+## La arquitectura
+
+Un pipeline en capas. El parser (Lark, LALR) produce un árbol de sintaxis literal, el análisis semántico lo valida y construye el modelo intermedio, y sobre ese modelo corren en paralelo las reglas de seguridad y los generadores. Solo si no hay errores se escriben los artefactos. Parser, semántica, reglas y generadores no se importan entre sí, así que cualquiera se puede reemplazar sin tocar los demás. La CLI (Typer) y la API (FastAPI) llaman a los mismos casos de uso.
+
+## El resultado
+
+- 10 reglas de seguridad.
+- Más de 160 pruebas con cobertura superior al 80 % y mypy estricto.
+- Un CI que valida sus propios ejemplos y artefactos. La imagen del propio proyecto pasa su regla de contenedor sin root.
+
+## Mi parte
+
+Desarrollo completo de los generadores: las reglas para traducir de nuestro lenguaje a Docker Compose, Kubernetes, GitHub Actions y Terraform, y el backend que los sostiene.
+
+## Documentos
+
+- [Reglas de seguridad](https://github.com/Jonar519/DSCOPS/blob/main/docs/rules.md)
+- [Arquitectura](https://github.com/Jonar519/DSCOPS/blob/main/docs/architecture.md)
