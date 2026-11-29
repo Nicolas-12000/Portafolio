@@ -1,0 +1,66 @@
+---
+title: "Nítida"
+oneLiner: "Un historial encadenado y firmado, donde cualquier alteración se detecta."
+year: 2026
+role: "Backend, equipo de 2"
+stack:
+  [
+    "Java 21",
+    "Spring Boot 4",
+    "Spring Modulith",
+    "PostgreSQL",
+    "Next.js",
+    "GitHub Actions",
+  ]
+tone: neutro
+art: chain
+featured: true
+order: 2
+links:
+  repo: https://github.com/Nicolas-12000/Nitida
+summary: "Nítida es un SaaS para talleres de motos con recepción, órdenes, pagos, caja y un historial de cada moto verificable con un enlace público. Lo construimos dos personas para Pruebas y Seguridad, y yo hice todo el backend."
+---
+
+## El problema
+
+Un taller de motos necesita un historial de cada moto que nadie pueda alterar sin que se note, ni el mismo taller ni la plataforma. Quien compra una moto usada debería poder verificarlo con un enlace, sin cuenta y sin confiar en la palabra de nadie.
+
+## Las restricciones
+
+- Proyecto final de Pruebas y Seguridad, en equipo de dos.
+- El backend era lo que se evaluaba, así que la seguridad tenía que poder demostrarse con pruebas y no solo describirse.
+
+## Las decisiones (y por qué)
+
+- **Un historial encadenado y firmado.** Cada entrada se encadena con la anterior (SHA-256 sobre JSON canónico RFC 8785) y se firma con Ed25519 con la llave de su taller. Así, cualquier alteración o borrado posterior aparece al verificar. Lo elegí por auditabilidad: la prueba la puede repetir cualquiera.
+- **Cada taller aislado en la propia base de datos.** Row-Level Security en PostgreSQL como segunda barrera, además del filtro de la aplicación. La aplicación se conecta con un rol que no es dueño de las tablas, así que las políticas siempre le aplican, aunque un repositorio olvide filtrar.
+- **«Solo se agrega» como permiso, no como convención.** Ese rol no puede modificar ni borrar ni el historial ni la auditoría.
+- **Seguridad como parte del pipeline.** gitleaks, Trivy, CodeQL, SonarQube, ZAP, pruebas de mutación y SBOM. Un cambio que rompe alguna barrera no llega a la rama principal.
+
+## La arquitectura
+
+Un monolito modular con Spring Modulith sobre Spring Boot 4 y Java 21. Cada módulo (órdenes, recepción, catálogo, historial, identidad, auditoría…) expone solo su API pública, y ArchUnit junto con la verificación de Spring Modulith rompen el build si alguien cruza un límite. Los diagramas de módulos se regeneran desde las pruebas, así que no se desactualizan. El frontend en Next.js consume un contrato HTTP documentado a mano en el repositorio.
+
+## El resultado
+
+- 15 decisiones de arquitectura documentadas, cada una con contexto, decisión y consecuencias.
+- El mapa del OWASP Top 10:2025 con control, prueba y archivo para cada riesgo.
+- Un modelo de amenazas STRIDE.
+
+<Callout tone="limit">
+  La firma prueba integridad y qué cuenta registró qué y cuándo, pero no es
+  no-repudio fuerte frente a la plataforma, porque el servidor guarda las llaves
+  privadas (cifradas). Quien controle el servidor, la base y la llave maestra
+  podría reescribir una cadena completa. La mitigación prevista es publicar las
+  cabezas de cadena en un registro externo.
+</Callout>
+
+## Mi parte
+
+Desarrollo completo del backend. El frontend lo desarrolló mi compañero de equipo contra el contrato que documenté.
+
+## Documentos
+
+- [Mapa OWASP Top 10](https://github.com/Nicolas-12000/Nitida/blob/main/docs/owasp-top10.md)
+- [Modelo de amenazas](https://github.com/Nicolas-12000/Nitida/blob/main/docs/amenazas.md)
+- [Decisiones de arquitectura](https://github.com/Nicolas-12000/Nitida/tree/main/docs/decisiones)

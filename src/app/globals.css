@@ -103,8 +103,8 @@
   --text-label--letter-spacing: 0.06em;
   --text-code: 13px;
   --text-code--line-height: 1.5;
-  --text-giant: clamp(120px, 21vw, 300px);
-  --text-giant--line-height: 0.8;
+  --text-giant: clamp(64px, 21vw, 300px);
+  --text-giant--line-height: 0.74;
   --text-giant--letter-spacing: -0.05em;
 
   /* Movimiento · DESIGN.md §7.1 */
@@ -207,13 +207,22 @@ main:has(.case-page) + footer {
 @media (scripting: enabled) {
   .reveal:not([data-shown]) {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
+  }
+  .reveal:not([data-shown]) .logo-draw :is(path, rect, circle, ellipse) {
+    stroke-dashoffset: 1;
   }
 }
 .reveal {
   transition:
     opacity 600ms var(--ease-brand),
     transform 600ms var(--ease-brand);
+}
+
+/* Trazo de logos al revelarse: cada forma lleva pathLength="1". */
+.logo-draw :is(path, rect, circle, ellipse) {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1s cubic-bezier(0.65, 0, 0.35, 1) 150ms;
 }
 
 @keyframes float {

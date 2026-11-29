@@ -32,7 +32,7 @@ export function CopyButton({
       type="button"
       onClick={copy}
       aria-label={label}
-      className="inline-flex size-11 items-center justify-center rounded-sm text-fg-3 transition-colors duration-160 hover:bg-surface hover:text-fg"
+      className="hidden size-11 items-center justify-center rounded-sm text-fg-3 transition-colors duration-160 hover:bg-surface hover:text-fg lg:inline-flex"
     >
       {copied ? <CheckIcon className="text-ok" /> : <CopyIcon />}
       <span aria-live="polite" className="sr-only">

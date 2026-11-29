@@ -8,7 +8,7 @@
     "home": "Inicio",
     "nav": {
       "cases": "Casos",
-      "method": "Cómo trabajo",
+      "method": "Método",
       "about": "Fuera del código"
     },
     "goTo": "Ir a…",
@@ -35,11 +35,11 @@
     "secondary": "Conóceme",
     "fig": {
       "caption": "FIG_01 · cómo construyo un sistema",
-      "people": "PERSONAS · QUIÉN LO USA",
-      "business": "NEGOCIO · QUÉ NECESITAN",
-      "code": "CÓDIGO · LO QUE LO CUMPLE",
-      "security": "SEGURIDAD · LO QUE LO PROTEGE",
-      "alt": "Diagrama de cuatro capas apiladas. Arriba, el código que cumple la lógica. A la izquierda, las personas que usan el sistema. La capa resaltada en carmín: el negocio y lo que necesitan. En la base, punteada, la seguridad que lo protege."
+      "people": "PERSONAS · LO USAN",
+      "business": "NEGOCIO · LO DEFINE",
+      "code": "CÓDIGO · LO CONSTRUYE",
+      "security": "SEGURIDAD · LO PROTEGE",
+      "alt": "Diagrama de cuatro capas apiladas, de abajo hacia arriba: la seguridad que protege el sistema, en la base y punteada; el negocio que lo define, resaltado en carmín; las personas que lo usan; y arriba, el código que lo construye."
     }
   },
   "cases": {
@@ -53,7 +53,7 @@
   },
   "method": {
     "label": "Método",
-    "title": "Cómo trabajo",
+    "title": "Del negocio a producción",
     "lead": "Dos reglas que repito en cada proyecto: entender a quién le sirve y protegerlo hasta producción.",
     "people": {
       "title": "Primero el negocio, después el código",
@@ -91,23 +91,15 @@
   "about": {
     "label": "Fuera del código",
     "title": "Mucho gusto, soy Nicolás",
-    "lead": "[ ] Un párrafo en primera persona: de dónde soy, qué me mueve y qué hago cuando no estoy programando.",
-    "facts": [
-      {
-        "k": "Pasatiempo",
-        "v": "[ ]"
-      },
-      {
-        "k": "Pasatiempo",
-        "v": "[ ]"
-      },
-      {
-        "k": "Color favorito",
-        "v": "Rojo"
-      }
-    ]
+    "lead": "Casi siempre estoy en el gimnasio o con mis colegas tomando café. Leo, planeo y escucho de todo, del perreo al bolero.",
+    "quote": {
+      "text": "«Cada uno es hijo de sus obras.»",
+      "author": "Miguel de Cervantes",
+      "source": "Don Quijote"
+    }
   },
   "footer": {
+    "write": "Escríbeme",
     "question": "¿Tus sistemas también tienen que aguantar su peor día?",
     "cta": "Hablemos",
     "copy": {
@@ -121,7 +113,6 @@
   "case": {
     "breadcrumb": "Ruta de navegación",
     "cases": "Casos",
-    "readingTime": "{minutes} min de lectura",
     "repo": "Repositorio",
     "demo": "Demo",
     "toc": "En esta página",
@@ -136,11 +127,13 @@
   "projects": {
     "label": "Proyectos",
     "title": "Todos los proyectos",
-    "lead": "Los casos destacados primero; después, proyectos más pequeños en una línea.",
+    "lead": "Los casos de estudio primero; después, proyectos más pequeños, contados en breve.",
     "cases": "Casos de estudio",
     "others": "Otros proyectos",
     "repo": "Repositorio",
-    "demo": "Demo"
+    "demo": "Demo",
+    "team": "Equipo de {n}",
+    "details": "Ver detalles"
   },
   "notFound": {
     "label": "404",

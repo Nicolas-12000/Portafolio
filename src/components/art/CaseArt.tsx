@@ -9,24 +9,28 @@ const AS = "var(--accent-soft)";
 const arts: Record<Art, React.ReactNode> = {
   rings: (
     <>
-      <circle cx="100" cy="70" r="22" />
-      <circle cx="100" cy="70" r="38" strokeDasharray="4 4" />
-      <circle cx="100" cy="70" r="54" opacity=".5" />
+      <circle cx="100" cy="70" r="52" strokeWidth="18" strokeOpacity=".14" />
+      <circle cx="100" cy="70" r="42" strokeOpacity=".7" />
     </>
   ),
   doc: (
     <>
-      <rect x="70" y="22" width="60" height="80" rx="3" />
-      <path d="M82 42h36M82 54h36M82 66h24" />
-      <g transform="rotate(-8 118 92)">
-        <rect x="96" y="82" width="46" height="18" rx="2" stroke={A} />
+      <rect x="72" y="20" width="56" height="78" fill="white" stroke="none" />
+      <path
+        d="M80 32h34M80 40h24M80 48h30"
+        stroke={A}
+        strokeOpacity=".3"
+        strokeWidth="1.5"
+      />
+      <g transform="rotate(-10 110 84)">
+        <rect x="94" y="78" width="32" height="12" stroke={A} />
         <text
-          x="119"
-          y="94.5"
+          x="110"
+          y="86.5"
           textAnchor="middle"
           fill={A}
           stroke="none"
-          fontSize="8"
+          fontSize="5.5"
           letterSpacing=".08em"
           className="font-mono"
         >
@@ -37,16 +41,20 @@ const arts: Record<Art, React.ReactNode> = {
   ),
   chain: (
     <>
-      <rect x="38" y="56" width="28" height="28" rx="2" />
-      <rect x="86" y="56" width="28" height="28" rx="2" />
-      <rect x="134" y="56" width="28" height="28" rx="2" stroke={A} fill={AS} />
-      <path d="M66 70h20M114 70h20" />
+      <rect x="46" y="58" width="24" height="24" strokeOpacity=".6" />
+      <rect x="88" y="58" width="24" height="24" strokeOpacity=".6" />
+      <rect x="130" y="58" width="24" height="24" stroke={A} fill={AS} />
+      <path d="M72 70h14M114 70h14" strokeOpacity=".6" />
     </>
   ),
   waves: (
     <>
-      {[46, 60, 74, 88].map((y) => (
-        <path key={y} d={`M30 ${y}c20-14 30-14 46 0s28 14 46 0 28-14 48 0`} />
+      {[0, 8, 16, 24, 32].map((d) => (
+        <path
+          key={d}
+          d={`M-10 ${84 + d}c30 0 40-26 70-26s40 26 70 26 40-26 80-26`}
+          strokeOpacity=".7"
+        />
       ))}
     </>
   ),
@@ -61,7 +69,9 @@ const arts: Record<Art, React.ReactNode> = {
             width="15"
             height="15"
             rx="1.5"
-            {...(r === 1 && c === 2 ? { stroke: A, fill: AS } : {})}
+            {...(r === 1 && c === 2
+              ? { stroke: A, fill: AS }
+              : { strokeOpacity: 0.7 })}
           />
         )),
       )}
@@ -69,9 +79,9 @@ const arts: Record<Art, React.ReactNode> = {
   ),
   nodes: (
     <>
-      <path d="M60 92L100 44l40 48z" strokeDasharray="4 4" />
-      <circle cx="60" cy="92" r="9" fill="currentColor" fillOpacity=".08" />
-      <circle cx="140" cy="92" r="9" fill="currentColor" fillOpacity=".08" />
+      <path d="M60 92L100 44l40 48z" strokeDasharray="3 3" strokeOpacity=".7" />
+      <circle cx="60" cy="92" r="9" fill="currentColor" fillOpacity=".12" />
+      <circle cx="140" cy="92" r="9" fill="currentColor" fillOpacity=".12" />
       <circle cx="100" cy="44" r="9" stroke={A} fill={AS} />
     </>
   ),
@@ -83,7 +93,7 @@ export function CaseArt({ art, className }: { art: Art; className?: string }) {
       viewBox="0 0 200 140"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1"
+      strokeWidth=".8"
       aria-hidden="true"
       className={className}
     >

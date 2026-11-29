@@ -3,6 +3,10 @@
 export const profile = {
   name: "Nicolás García",
   shortName: "Nicolás",
+  // Solo para datos estructurados (SEO); lo visible usa `name`.
+  givenName: "Nicolás",
+  additionalName: "Alejandro",
+  familyName: "García Pasmiño",
   email: "nicolas.garcia.pasmino@gmail.com",
   links: {
     github: "https://github.com/Nicolas-12000",

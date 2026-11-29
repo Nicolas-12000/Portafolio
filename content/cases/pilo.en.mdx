@@ -1,41 +1,59 @@
 ---
-title: PILO
+title: "PILO"
 fullName: Platform for Intelligent Logistics of Official Procedures
-oneLiner: "[ ] Official procedures where AI suggests and rules decide."
-year: 2025
-role: "[ ] Backend, team of 2"
-stack: [TypeScript, PostgreSQL]
-tone: vino
+oneLiner: "AI reads the paperwork and suggests; only server rules decide."
+year: 2026
+role: "Full development"
+stack:
+  [
+    "Java 21",
+    "Spring Boot",
+    "Next.js",
+    "PostgreSQL",
+    "AWS",
+    "Terraform",
+    "GitHub Actions",
+  ]
+tone: papel
 art: doc
 featured: true
-order: 1
-summary: "[ ] Three-line summary for readers who won’t read the whole case."
+order: 3
+links:
+  repo: https://github.com/Nicolas-12000/Pilo
+summary: "PILO is an academic system for handling Spanish administrative procedures. An AI extractor reads the PDF, but the server decides the state of each case, using rules anyone can verify."
 ---
 
 ## The problem
 
-[ ] What was at stake and for whom.
+Administrative procedures are slow because someone retypes an ID number, checks an expiry date and waits for an annex nobody asked for. Adding AI to that flow is easy. The hard part is deciding who’s in charge: if the AI invents a document number and the backend trusts it, a case that should never have moved gets approved.
 
 ## The constraints
 
-[ ] Time, team, budget, regulations.
+- An academic prototype built on real Spanish procedures (DNI/NIE, open catalogs from the BOE and datos.gob.es).
+- Everything on one small AWS machine, with no load balancer and no second instance.
 
 ## The decisions (and why)
 
-[ ] Two or three decisions with the alternative you ruled out.
+- **Separate who suggests from who decides.** The AI classifies the document and fills only the fields it can actually see. If a field isn’t in the file, it’s left out. Only the server changes a case’s status.
+- **Validate in code.** DNI/NIE check digits, date coherence, expected type, required fields and a confidence threshold. Rules anyone can read and test.
+- **Extraction off the main server.** An S3-triggered Lambda reads the PDF and returns the result through an idempotent callback. Extraction stays decoupled from the API and doesn’t compete for the machine’s memory.
+- **Disable one user without affecting everyone else.** The server loads the user’s state on every request, so the next call fails without rotating the JWT secret for all users.
 
 ## The architecture
 
-[ ] Diagram and a text description.
+The browser (Next.js) talks to a Spring Boot API, which stores data in PostgreSQL and files in object storage (disk locally, S3 on AWS). When a file lands in S3, a Python Lambda extracts the fields and sends them back through a callback. The API is a modular monolith organized by package (auth, cases, documents, workflows…) and ArchUnit enforces its boundaries; for example, the AI module can’t depend on persistence or workflows. Infrastructure is in Terraform and deployment runs on GitHub Actions with OIDC, with no stored keys.
 
-## What went wrong
+## The failures it handles
 
-[ ] A real mistake and how it was fixed.
+- **Lambda retries the same PDF.** The callback is idempotent and duplicate events don’t corrupt the case. After a few failures the document is marked as failed instead of looping the extractor.
+- **An account is compromised on a Friday.** An admin disables it and the API returns 401 on the next call, even though the token is still signed.
+- **A bad deploy.** Images are tagged, and one variable brings the previous jar back on the same machine.
 
-## The result
+<Callout tone="limit">
+  It’s an academic prototype. It doesn’t file anything with any public
+  authority.
+</Callout>
 
-[ ] Only numbers you can defend.
+## My part
 
-## What I would do differently
-
-[ ] One or two concrete lessons.
+Full development: backend, frontend, AI and the AWS deployment.

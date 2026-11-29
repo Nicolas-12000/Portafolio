@@ -15,6 +15,8 @@ import { CaseToc } from "@/components/case/CaseToc";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CasePageFallback } from "@/components/case/CasePageFallback";
 import { MdxContent } from "@/components/case/MdxContent";
+import { ProjectLogo } from "@/components/art/ProjectLogo";
+import { Reveal } from "@/components/fx/Reveal";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -57,6 +59,7 @@ async function CasePageContent({ params }: { params: CaseRouteParams }) {
   const { locale, item } = await load(params);
   if (!item) notFound();
   const t = await getTranslations("case");
+  const p = await getTranslations("projects");
   const next = nextCase(locale, item.slug);
   const links = [
     { href: item.links.repo, label: t("repo") },
@@ -70,8 +73,11 @@ async function CasePageContent({ params }: { params: CaseRouteParams }) {
         <nav aria-label={t("breadcrumb")}>
           <ol className="flex gap-2 text-small text-fg-3">
             <li>
-              <Link href="/#cases" className="hover:text-fg">
-                {t("cases")}
+              <Link
+                href="/proyectos"
+                className="transition-colors duration-160 hover:text-fg"
+              >
+                {p("title")}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
@@ -83,45 +89,60 @@ async function CasePageContent({ params }: { params: CaseRouteParams }) {
         <Label>
           {item.year} · {item.role}
         </Label>
-        <header className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-          <div>
-            <h1 className="font-serif text-section text-fg">
-              {item.title}
-              <span className="text-accent">.</span>
-            </h1>
-            {item.fullName && (
-              <p className="mt-4 font-serif text-lead text-fg-2">
-                {item.fullName}
-              </p>
-            )}
-          </div>
-          <div className="flex flex-col gap-6">
-            <p className="font-serif text-lead text-fg-2">{item.summary}</p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-small text-fg-3">
-              <span>{t("readingTime", { minutes: item.readingTime })}</span>
-              {links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-fg/80 hover:text-fg"
-                >
-                  {l.label} ↗
-                </a>
-              ))}
+        <Reveal>
+          <header className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+            <div>
+              <div className="flex items-center gap-4 sm:gap-6">
+                <ProjectLogo
+                  slug={item.slug}
+                  className="size-14 text-fg-2 sm:size-18 lg:size-22"
+                />
+                <h1 className="font-serif text-section text-fg">
+                  {item.title}
+                  <span className="text-accent">.</span>
+                </h1>
+              </div>
+              {item.fullName && (
+                <p className="mt-4 font-serif text-lead text-fg-2">
+                  {item.fullName}
+                </p>
+              )}
             </div>
-            {item.stack.length > 0 && (
-              <ul className="flex flex-wrap gap-2">
-                {item.stack.map((s) => (
-                  <li key={s}>
-                    <Tag>{s}</Tag>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </header>
+            <div className="flex flex-col gap-6">
+              <p className="font-serif text-prose text-fg-2">{item.summary}</p>
+              {links.length > 0 && (
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-small">
+                  {links.map((l) => (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex min-h-11 items-center gap-1.5 text-fg/80 transition-colors duration-160 hover:text-fg"
+                    >
+                      {l.label}
+                      <span
+                        aria-hidden="true"
+                        className="transition-transform duration-160 ease-brand group-hover:translate-x-0.75 group-hover:-translate-y-0.75 group-hover:text-accent"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              )}
+              {item.stack.length > 0 && (
+                <ul className="flex flex-wrap gap-2">
+                  {item.stack.map((s) => (
+                    <li key={s}>
+                      <Tag>{s}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </header>
+        </Reveal>
       </Container>
 
       <Container className="mt-16 grid gap-12 border-t border-line pt-12 lg:mt-24 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">

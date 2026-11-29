@@ -1,41 +1,59 @@
 ---
-title: PILO
+title: "PILO"
 fullName: Platform for Intelligent Logistics of Official Procedures
-oneLiner: "[ ] Trámites oficiales donde la IA sugiere y las reglas deciden."
-year: 2025
-role: "[ ] Backend, equipo de 2"
-stack: [TypeScript, PostgreSQL]
-tone: vino
+oneLiner: "La IA lee el trámite y sugiere; solo las reglas del servidor deciden."
+year: 2026
+role: "Desarrollo completo"
+stack:
+  [
+    "Java 21",
+    "Spring Boot",
+    "Next.js",
+    "PostgreSQL",
+    "AWS",
+    "Terraform",
+    "GitHub Actions",
+  ]
+tone: papel
 art: doc
 featured: true
-order: 1
-summary: "[ ] Resumen de tres líneas para quien no va a leer todo el caso."
+order: 3
+links:
+  repo: https://github.com/Nicolas-12000/Pilo
+summary: "PILO es un sistema académico para gestionar trámites administrativos de España. Un extractor con IA lee el PDF, pero quien decide el estado del expediente es el servidor, con reglas verificables."
 ---
 
 ## El problema
 
-[ ] Qué estaba en juego y para quién.
+Los trámites administrativos son lentos porque alguien retranscribe un DNI, revisa una fecha de vigencia y espera un anexo que nunca se pidió. Meter una IA en ese flujo es fácil. Lo difícil es decidir quién manda: si la IA inventa un número de documento y el backend confía en ella, aprueba un caso que no debía avanzar.
 
 ## Las restricciones
 
-[ ] Tiempo, equipo, presupuesto, normas.
+- Un prototipo académico sobre trámites reales de España (DNI/NIE, catálogos abiertos del BOE y datos.gob.es).
+- Todo en una sola máquina pequeña de AWS, sin balanceador ni segunda instancia.
 
 ## Las decisiones (y por qué)
 
-[ ] Dos o tres decisiones con su alternativa descartada.
+- **Separar quién sugiere de quién decide.** La IA clasifica el documento y rellena solo los campos que de verdad ve. Si un campo no está en el archivo, se omite. Solo el servidor cambia el estado del expediente.
+- **Validar en código.** Dígito de control del DNI/NIE, coherencia de fechas, tipo esperado, campos obligatorios y un umbral de confianza. Son reglas que cualquiera puede leer y probar.
+- **La extracción, fuera del servidor principal.** Una Lambda activada por S3 lee el PDF y devuelve el resultado con un callback idempotente. Así la extracción no se acopla a la API ni compite por la memoria de la máquina.
+- **Deshabilitar a un usuario sin afectar a los demás.** El servidor carga el estado del usuario en cada petición, así que la siguiente llamada falla sin rotar el secreto del JWT para todos.
 
 ## La arquitectura
 
-[ ] Diagrama y descripción en texto.
+El navegador (Next.js) habla con una API en Spring Boot, que guarda en PostgreSQL y en un almacenamiento de objetos (disco en local, S3 en AWS). Cuando un archivo llega a S3, una Lambda en Python extrae los campos y los devuelve por un callback. La API es un monolito modular por paquetes (autenticación, expedientes, documentos, flujos…) y ArchUnit hace cumplir sus límites; por ejemplo, el módulo de IA no puede depender de la persistencia ni de los flujos. La infraestructura está en Terraform y el despliegue en GitHub Actions con OIDC, sin llaves guardadas.
 
-## Lo que salió mal
+## Los fallos que maneja
 
-[ ] Un error real y cómo se corrigió.
+- **Lambda reintenta el mismo PDF.** El callback es idempotente y los eventos duplicados no corrompen el caso. Tras varios fallos el documento queda marcado como fallido, en vez de repetir la extracción sin fin.
+- **Una cuenta comprometida un viernes.** Un administrador la deshabilita y la API responde 401 en la siguiente llamada, aunque el token siga firmado.
+- **Un despliegue malo.** Las imágenes están etiquetadas, y una variable devuelve el jar anterior a la misma máquina.
 
-## El resultado
+<Callout tone="limit">
+  Es un prototipo académico. No presenta nada ante ninguna administración
+  pública.
+</Callout>
 
-[ ] Solo números que se puedan defender.
+## Mi parte
 
-## Qué haría distinto
-
-[ ] Una o dos lecciones concretas.
+Desarrollo completo: backend, frontend, IA y despliegue en AWS.

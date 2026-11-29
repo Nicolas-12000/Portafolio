@@ -1,0 +1,73 @@
+---
+title: "PITAYA"
+oneLiner: "Qué campañas de Facebook Ads convierten y cómo repartir el siguiente presupuesto."
+year: 2026
+role: "Backend y base del frontend, equipo de 2"
+stack:
+  [
+    "Next.js 16",
+    "React 19",
+    "Tailwind CSS v4",
+    "Recharts",
+    "FastAPI",
+    "pandas",
+    "scikit-learn",
+    "Vercel",
+  ]
+tone: rojo
+art: waves
+featured: true
+order: 5
+links:
+  repo: https://github.com/Nicolas-12000/PITAYA
+  demo: https://pitaya-nine.vercel.app
+summary: "PITAYA analiza campañas de Facebook Ads para responder qué convierte, cuánto retorna, qué diferencias entre campañas son relevantes y cómo repartir el siguiente presupuesto. Es un proyecto de Minería de Datos con demo en vivo."
+---
+
+## El problema
+
+Mirar clics y gasto no dice qué diferencias entre campañas son reales y cuáles son ruido, ni cuánto dinero mover a cada una. PITAYA responde cuatro preguntas: qué convierte, cuánto retorna, qué diferencia es relevante y cómo repartir el siguiente presupuesto.
+
+## Las restricciones
+
+- Proyecto de Minería de Datos, en equipo de dos, con la metodología CRISP-DM de punta a punta.
+- Un dataset público de Kaggle, sin ingresos reales.
+- Despliegue gratuito en Vercel, donde el disco de la función no guarda archivos.
+
+## Las decisiones (y por qué)
+
+- **El navegador no recalcula nada.** Next.js presenta y FastAPI responde, así que las cifras salen de un solo lugar.
+- **Entrenar offline.** El dataset y los modelos viajan con el repositorio, y ninguna petición dispara un entrenamiento.
+- **Dos escenarios entrenados por separado.** Antes del lanzamiento (campaña, edad, género, interés) y en vuelo (impresiones, clics, gasto y tasas disponibles en ese momento), porque lo que se sabe en cada momento es distinto.
+- **Sin fuga de información.** Dejé `Total_Conversion` fuera de las variables porque ya incluye las conversiones aprobadas; usarla le daba la respuesta al modelo.
+- **El ROI no depende de un supuesto fijo.** El valor por conversión aprobada lo puede cambiar el usuario.
+- **Comparar cinco modelos** (baseline, regresión logística, KNN, Random Forest y AdaBoost) en vez de casarme con uno.
+
+## La arquitectura
+
+Un solo proyecto de Vercel con dos servicios: la interfaz en Next.js y la API en FastAPI, que recibe todo lo que va a `/v1`. Las lecturas salen de un snapshot versionado (dataset, modelos y un manifiesto con la huella SHA-256 del dataset y la configuración), y la base solo guarda recomendaciones. El backend está dividido en módulos (catálogo, modelado, rendimiento, experimentos, atribución y presupuesto).
+
+## El resultado
+
+- Una demo pública con API documentada y página de estado.
+- En el escenario en vuelo, la regresión logística fue la mejor: ROC-AUC de 0,64 en prueba, frente a 0,54 del baseline.
+- ruff, mypy y pytest con cobertura de al menos 80 %, con la misma barra en GitHub Actions.
+
+<Callout tone="limit">
+  La comparación entre campañas es observacional, porque el dataset no es un
+  experimento aleatorizado ni trae ingresos reales. Y en Vercel el historial de
+  recomendaciones vive solo mientras la instancia sigue en pie.
+</Callout>
+
+## Qué haría distinto
+
+Definiría desde el principio cómo tratar los datos anómalos, siguiendo el estándar de la industria, en vez de resolverlo sobre la marcha.
+
+## Mi parte
+
+Desarrollo completo del backend y la base del frontend y del diseño.
+
+## Documentos
+
+- [Estado de la API](https://pitaya-nine.vercel.app/status)
+- [Metodología CRISP-DM](https://github.com/Nicolas-12000/PITAYA/tree/main/docs/crisp-dm)

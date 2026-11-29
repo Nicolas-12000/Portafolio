@@ -6,7 +6,7 @@ test("vuelve de un caso sin dejar la página anterior en el DOM", async ({
 }) => {
   await page.goto("/#about");
   await expect(page.locator("#about-title")).toBeVisible();
-  await page.getByRole("link", { name: /^2025 PILO/ }).click();
+  await page.getByRole("link", { name: /^2026 PILO/ }).click();
   await expect(page).toHaveURL(/\/casos\/pilo$/);
   await page.getByRole("link", { name: "Nicolás García" }).click();
   await expect(page).toHaveURL(/\/$/);
@@ -140,7 +140,9 @@ for (const width of [1440, 1024]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     // trial: verifica que el clic llegaría al elemento sin hacerlo.
-    for (const el of await page.locator("footer ul a, footer ul button").all())
+    for (const el of await page
+      .locator("footer ul a:visible, footer ul button:visible")
+      .all())
       await el.click({ trial: true, timeout: 2000 });
   });
 }

@@ -8,7 +8,7 @@
     "home": "Home",
     "nav": {
       "cases": "Work",
-      "method": "How I work",
+      "method": "Method",
       "about": "Beyond code"
     },
     "goTo": "Go to…",
@@ -35,11 +35,11 @@
     "secondary": "About me",
     "fig": {
       "caption": "FIG_01 · how I build a system",
-      "people": "PEOPLE · WHO USES IT",
-      "business": "BUSINESS · WHAT THEY NEED",
-      "code": "CODE · WHAT DELIVERS IT",
-      "security": "SECURITY · WHAT PROTECTS IT",
-      "alt": "Diagram of four stacked layers. On top, the code that delivers the logic. On the left, the people who use the system. The crimson layer: what the business needs. At the base, dashed, the security that protects it."
+      "people": "PEOPLE · USE IT",
+      "business": "BUSINESS · DEFINES IT",
+      "code": "CODE · BUILDS IT",
+      "security": "SECURITY · PROTECTS IT",
+      "alt": "Diagram of four stacked layers, from the bottom up: the security that protects the system, at the base and dashed; the business that defines it, highlighted in crimson; the people who use it; and on top, the code that builds it."
     }
   },
   "cases": {
@@ -53,7 +53,7 @@
   },
   "method": {
     "label": "Method",
-    "title": "How I work",
+    "title": "From business to production",
     "lead": "Two rules I repeat on every project: understand who it’s for and protect it all the way to production.",
     "people": {
       "title": "Business first, then code",
@@ -91,23 +91,15 @@
   "about": {
     "label": "Beyond code",
     "title": "Nice to meet you, I’m Nicolás",
-    "lead": "[ ] One first-person paragraph: where I’m from, what drives me and what I do when I’m not coding.",
-    "facts": [
-      {
-        "k": "Hobby",
-        "v": "[ ]"
-      },
-      {
-        "k": "Hobby",
-        "v": "[ ]"
-      },
-      {
-        "k": "Favorite color",
-        "v": "Red"
-      }
-    ]
+    "lead": "Most of the time I’m at the gym or having coffee with my buddies. I read, plan and listen to everything, from reggaeton to bolero.",
+    "quote": {
+      "text": "“Every man is the son of his own works.”",
+      "author": "Miguel de Cervantes",
+      "source": "Don Quijote"
+    }
   },
   "footer": {
+    "write": "Email me",
     "question": "Do your systems also need to survive their worst day?",
     "cta": "Let’s talk",
     "copy": {
@@ -121,7 +113,6 @@
   "case": {
     "breadcrumb": "Breadcrumb",
     "cases": "Work",
-    "readingTime": "{minutes} min read",
     "repo": "Repository",
     "demo": "Demo",
     "toc": "On this page",
@@ -136,11 +127,13 @@
   "projects": {
     "label": "Projects",
     "title": "All projects",
-    "lead": "Featured case studies first, then smaller projects in one line each.",
+    "lead": "Case studies first, then smaller projects in brief.",
     "cases": "Case studies",
     "others": "Other projects",
     "repo": "Repository",
-    "demo": "Demo"
+    "demo": "Demo",
+    "team": "Team of {n}",
+    "details": "See details"
   },
   "notFound": {
     "label": "404",

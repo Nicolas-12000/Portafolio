@@ -16,7 +16,11 @@ import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { HOME_SECTION_IDS, type HomeSectionId } from "@/lib/home-sections";
 
-const HEADER_OFFSET = 88;
+// Una sección pasa a ser la activa cuando su tope cruza esta fracción del viewport:
+// con el borde del header (88 px) el nav seguía marcando la anterior aunque ya se leyera la nueva.
+const ACTIVATE_AT = 0.35;
+// Piso en px: debe superar el scroll-mt más grande (about, 208 px) para que un clic lo deje activo.
+const MIN_LINE = 224;
 
 type Marker = { left: number; width: number };
 
@@ -56,9 +60,10 @@ export function HeaderScrollSpyProvider({ children }: { children: ReactNode }) {
 
     const read = () => {
       let current: HomeSectionId = "hero";
+      const line = Math.max(window.innerHeight * ACTIVATE_AT, MIN_LINE);
       for (const id of HOME_SECTION_IDS) {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= HEADER_OFFSET) current = id;
+        if (el && el.getBoundingClientRect().top <= line) current = id;
       }
       setActive(current);
     };
