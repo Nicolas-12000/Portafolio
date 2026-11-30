@@ -33,12 +33,17 @@ export function SectionHeader({
           align === "start" ? "lg:items-start" : "lg:items-center",
         )}
       >
-        <H id={id} className="font-serif text-section font-normal text-fg">
+        <H
+          id={id}
+          className="font-serif text-section font-normal text-balance text-fg"
+        >
           {title}
           <span className="text-accent">.</span>
         </H>
-        <div className="flex flex-col gap-6 lg:justify-self-end">
-          <p className="max-w-[30ch] font-serif text-lead text-fg-2">{lead}</p>
+        <div className="flex flex-col gap-6">
+          <p className="max-w-[44ch] font-serif text-lead text-pretty text-fg-2">
+            {lead}
+          </p>
           {controls}
         </div>
       </div>
