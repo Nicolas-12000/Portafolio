@@ -69,10 +69,7 @@ export default async function LocaleLayout({
   children,
 }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
-  const [meta, hero] = await Promise.all([
-    getTranslations("meta"),
-    getTranslations("hero"),
-  ]);
+  const meta = await getTranslations("meta");
 
   return (
     <html
@@ -86,7 +83,7 @@ export default async function LocaleLayout({
       <body className="min-h-dvh bg-bg font-sans text-body text-fg">
         <JsonLd
           data={personJsonLd({
-            jobTitle: hero("label"),
+            jobTitle: meta("jobTitle"),
             description: meta("description"),
             cases: casesFor(locale),
           })}

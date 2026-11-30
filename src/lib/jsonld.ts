@@ -2,9 +2,12 @@ import { profile } from "@site/content/profile";
 import type { Locale } from "@/i18n/routing";
 import type { Case } from "@/lib/content";
 import { localePath } from "@/lib/locale-path";
-import { SITE_URL } from "@/lib/seo";
+import { FULL_NAME, SITE_URL } from "@/lib/seo";
 
 const abs = (path: string) => new URL(path, SITE_URL).toString();
+
+// Un mismo @id enlaza la persona del layout con el autor de cada caso y el sitio.
+const PERSON_ID = () => abs("/#person");
 
 const profiles = () => Object.values(profile.links).filter(Boolean);
 
@@ -39,6 +42,7 @@ export function personJsonLd(args: {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": PERSON_ID(),
     name: profile.name,
     givenName: profile.givenName,
     additionalName: profile.additionalName,
@@ -62,9 +66,22 @@ export function caseJsonLd(locale: Locale, item: Case) {
     inLanguage: locale,
     dateCreated: String(item.year),
     url: abs(localePath(locale, `/casos/${item.slug}`)),
-    author: { "@type": "Person", name: profile.name, url: abs("/") },
+    author: { "@type": "Person", "@id": PERSON_ID(), name: profile.name },
     keywords: item.stack.join(", "),
     ...(item.links.repo && { codeRepository: item.links.repo }),
+  };
+}
+
+/** Nombre del sitio en Google: solo en la portada (developers.google.com/search/docs/appearance/site-names). */
+export function websiteJsonLd(locale: Locale) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: profile.name,
+    alternateName: FULL_NAME,
+    url: abs(localePath(locale)),
+    inLanguage: locale,
+    publisher: { "@id": PERSON_ID() },
   };
 }
 

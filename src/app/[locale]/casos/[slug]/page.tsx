@@ -7,7 +7,7 @@ import { routing } from "@/i18n/routing";
 import { casesFor, findCase, nextCase, prevCase } from "@/lib/content";
 import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
 import { caseJsonLd } from "@/lib/jsonld";
-import { alternates } from "@/lib/seo";
+import { FULL_NAME, alternates } from "@/lib/seo";
 import { Container } from "@/components/layout/Container";
 import { Label } from "@/components/ui/Label";
 import { Tag } from "@/components/ui/Tag";
@@ -35,9 +35,8 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/casos/[slug]">): Promise<Metadata> {
   const { locale, item } = await load(params);
   if (!item) return {};
-  const t = await getTranslations("header");
   return {
-    title: `${t("name")} · ${item.title}`,
+    title: `${item.title} · ${FULL_NAME}`,
     description: item.summary,
     alternates: alternates(locale, `/casos/${item.slug}`),
   };
@@ -68,7 +67,7 @@ async function CasePageContent({ params }: { params: CaseRouteParams }) {
   ].filter((l) => l.href);
 
   return (
-    <article className="case-page pt-12 pb-10 lg:pt-20 lg:pb-12">
+    <article className="case-page pt-6 pb-10 lg:pt-8 lg:pb-12">
       <JsonLd data={caseJsonLd(locale, item)} />
       <Container className="flex flex-col gap-8">
         <nav aria-label={t("breadcrumb")}>

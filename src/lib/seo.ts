@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { routing, type Locale } from "@/i18n/routing";
+import { profile } from "@site/content/profile";
 import { localePath } from "@/lib/locale-path";
 
 /** URL pública del sitio; en Vercel se define NEXT_PUBLIC_SITE_URL. */
@@ -18,3 +19,6 @@ export function alternates(locale: Locale, path = ""): Metadata["alternates"] {
     },
   };
 }
+
+/** Nombre completo: lo que distingue a "Nicolás García" en una búsqueda por nombre. */
+export const FULL_NAME = `${profile.givenName} ${profile.additionalName} ${profile.familyName}`;
