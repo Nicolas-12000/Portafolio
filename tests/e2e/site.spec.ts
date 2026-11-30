@@ -108,11 +108,17 @@ test("las flechas desplazan el carrusel también en pantallas anchas", async ({
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto("/");
   const track = page.locator("#cases-track");
-  // Espera a que el bucle centre el carrusel en las tarjetas originales.
-  await expect
-    .poll(() => track.evaluate((e) => e.scrollLeft))
-    .toBeGreaterThan(0);
-  const start = await track.evaluate((e) => e.scrollLeft);
+  // Espera a que el bucle centre el carrusel y deje de acomodarse (fuentes, snap).
+  const settled = () =>
+    track.evaluate(
+      (e) =>
+        new Promise<number>((r) => {
+          const a = e.scrollLeft;
+          setTimeout(() => r(a > 0 && a === e.scrollLeft ? a : -1), 300);
+        }),
+    );
+  await expect.poll(settled).toBeGreaterThan(0);
+  const start = await settled();
   await page.getByRole("button", { name: "Siguiente" }).click();
   await expect
     .poll(() => track.evaluate((e) => e.scrollLeft))
