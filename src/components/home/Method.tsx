@@ -58,7 +58,7 @@ function Cell({
 }) {
   return (
     <div className="flex flex-col gap-8 p-6 sm:p-10">
-      <div className="@container flex min-h-54 items-center">{ui}</div>
+      <div className="@container flex items-center xl:min-h-54">{ui}</div>
       <div className="flex flex-col gap-2">
         <h3 className="text-[17px] leading-[1.4] font-semibold text-fg">
           {title}
