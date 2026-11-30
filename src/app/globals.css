@@ -112,7 +112,7 @@
   --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.35);
 
   /* Ancho máximo del contenedor · DESIGN.md §4 */
-  --container-page: 1440px;
+  --container-page: 1600px;
 }
 
 @utility gutter {
