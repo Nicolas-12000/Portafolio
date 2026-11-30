@@ -19,7 +19,7 @@ import { HOME_SECTION_IDS, type HomeSectionId } from "@/lib/home-sections";
 // Una sección pasa a ser la activa cuando su tope cruza esta fracción del viewport:
 // con el borde del header (88 px) el nav seguía marcando la anterior aunque ya se leyera la nueva.
 const ACTIVATE_AT = 0.35;
-// Piso en px: debe superar el scroll-mt más grande (about, 208 px) para que un clic lo deje activo.
+// Piso en px: debe superar el scroll-mt más grande (about, 96 px) para que un clic lo deje activo.
 const MIN_LINE = 224;
 
 type Marker = { left: number; width: number };
