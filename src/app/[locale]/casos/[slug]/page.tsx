@@ -72,11 +72,11 @@ async function CasePageContent({ params }: { params: CaseRouteParams }) {
       <JsonLd data={caseJsonLd(locale, item)} />
       <Container className="flex flex-col gap-8">
         <nav aria-label={t("breadcrumb")}>
-          <ol className="flex gap-2 text-small text-fg-2">
+          <ol className="flex items-baseline gap-2 text-small text-fg-2">
             <li>
               <Link
                 href="/proyectos"
-                className="text-fg underline-offset-4 hover:underline"
+                className="text-ui text-fg underline-offset-4 hover:underline"
               >
                 {p("title")}
               </Link>
@@ -164,13 +164,21 @@ async function CasePageContent({ params }: { params: CaseRouteParams }) {
           >
             <Link
               href={`/casos/${prev.slug}`}
-              className={buttonClasses("secondary", "md", "w-full sm:w-auto")}
+              className={buttonClasses(
+                "primary",
+                "sm",
+                "min-h-11 w-full sm:w-auto sm:min-w-56",
+              )}
             >
               <ButtonArrow back /> {t("prev")}: {prev.title}
             </Link>
             <Link
               href={`/casos/${next.slug}`}
-              className={buttonClasses("primary", "md", "w-full sm:w-auto")}
+              className={buttonClasses(
+                "primary",
+                "sm",
+                "min-h-11 w-full sm:w-auto sm:min-w-56",
+              )}
             >
               {t("next")}: {next.title} <ButtonArrow />
             </Link>
