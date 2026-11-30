@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { profile } from "@site/content/profile";
 import { Logo } from "@/components/brand/Logo";
+import { HomeSectionLink } from "@/components/home/HomeSectionLink";
+import { Link } from "@/i18n/navigation";
 import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
 import { GithubIcon, LinkedinIcon, MailIcon } from "@/components/ui/icons";
 import { Container } from "./Container";
@@ -22,6 +24,9 @@ export async function Footer() {
     { key: "linkedin", href: links.linkedin, Icon: LinkedinIcon },
     { key: "github", href: links.github, Icon: GithubIcon },
   ] as const;
+
+  const toTop = "transition-opacity duration-160 hover:opacity-70";
+  const brand = <Logo title={profile.name} className="h-10 w-auto text-fg" />;
 
   const socialLinks = social.map(({ key, href, Icon }) => (
     <a
@@ -82,7 +87,22 @@ export async function Footer() {
           </CopyButton>
           {socialLinks}
           <span aria-hidden="true" className="mx-2.5 h-10 w-px bg-line" />
-          <Logo title={profile.name} className="h-10 w-auto text-fg" />
+          {/* HomeSectionLink lee la ruta: va en Suspense; sin JS queda un enlace normal al inicio. */}
+          <Suspense
+            fallback={
+              <Link href="/" aria-label={t("toTop")} className={toTop}>
+                {brand}
+              </Link>
+            }
+          >
+            <HomeSectionLink
+              section="hero"
+              aria-label={t("toTop")}
+              className={toTop}
+            >
+              {brand}
+            </HomeSectionLink>
+          </Suspense>
         </div>
       </Container>
       {/* Marca recortada por el overflow del pie: el desplazamiento deja ver solo la mitad superior. */}
