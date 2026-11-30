@@ -76,10 +76,10 @@
   --radius-lg: 12px; /* tarjetas, bento */
 
   /* Escala tipográfica · DESIGN.md §3.2 (text-<token>) */
-  --text-display: clamp(48px, 6.6vw, 96px);
+  --text-display: clamp(48px, 6vw, 88px);
   --text-display--line-height: 1.03;
   --text-display--letter-spacing: -0.03em;
-  --text-section: clamp(40px, 5vw, 72px);
+  --text-section: clamp(40px, 5.2vw, 76px);
   --text-section--line-height: 0.98;
   --text-section--letter-spacing: -0.035em;
   --text-h3: 32px;
@@ -88,7 +88,7 @@
   --text-closing: clamp(32px, 2.8vw, 40px);
   --text-closing--line-height: 1.15;
   --text-closing--letter-spacing: -0.02em;
-  --text-lead: clamp(24px, 2vw, 30px);
+  --text-lead: clamp(22px, 1.7vw, 26px);
   --text-lead--line-height: 1.45;
   --text-prose: clamp(20px, 1.4vw, 22px);
   --text-prose--line-height: 1.6;
