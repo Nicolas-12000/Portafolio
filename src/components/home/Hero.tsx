@@ -31,7 +31,7 @@ export async function Hero() {
             {t("title")} <em>{t("titleEm")}</em>
           </h1>
           <p
-            className="rise max-w-[52ch] text-body text-fg-2"
+            className="rise max-w-[52ch] text-prose text-fg-2"
             style={{ "--i": 2 } as React.CSSProperties}
           >
             {t("lead")}
