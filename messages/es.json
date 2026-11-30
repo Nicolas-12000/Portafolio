@@ -108,7 +108,8 @@
     "caseQuestion": "¿Tienes un problema parecido?",
     "copyEmail": "Copiar correo",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "toTop": "Volver al inicio"
   },
   "case": {
     "breadcrumb": "Ruta de navegación",

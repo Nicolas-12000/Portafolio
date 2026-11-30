@@ -25,13 +25,13 @@ export async function Hero() {
             <Label>{t("label")}</Label>
           </div>
           <h1
-            className="rise font-serif text-display font-normal text-fg"
+            className="rise font-serif text-display font-normal text-balance text-fg"
             style={{ "--i": 1 } as React.CSSProperties}
           >
-            {t("title")} <em>{t("titleEm")}</em>
+            {t("title")} <em className="block">{t("titleEm")}</em>
           </h1>
           <p
-            className="rise max-w-[52ch] text-prose text-fg-2"
+            className="rise max-w-[52ch] text-prose text-pretty text-fg-2"
             style={{ "--i": 2 } as React.CSSProperties}
           >
             {t("lead")}
@@ -54,7 +54,7 @@ export async function Hero() {
             </HomeSectionLink>
           </div>
         </div>
-        <div className="float mx-auto hidden w-full max-w-145 sm:block lg:-mt-16">
+        <div className="float mx-auto hidden w-full max-w-145 min-[1600px]:max-w-170 sm:block lg:-mt-4">
           <Fig01 labels={fig} />
         </div>
       </Container>

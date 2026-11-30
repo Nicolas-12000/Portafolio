@@ -58,7 +58,7 @@ export function Fig01({ labels }: { labels: Labels }) {
         viewBox={`0 0 ${VB_W} 460`}
         role="img"
         aria-label={labels.alt}
-        className="block h-auto w-full max-w-145"
+        className="block h-auto w-full"
         fill="none"
         strokeWidth="1"
         overflow="visible"

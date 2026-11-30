@@ -9,7 +9,7 @@ export function FooterLead() {
   const t = useTranslations("footer");
 
   return (
-    <p className="max-w-155 font-serif text-closing text-fg">
+    <p className="max-w-[32ch] font-serif text-closing text-fg">
       {t(inCase ? "caseQuestion" : "question")}{" "}
       {inCase ? (
         <Link

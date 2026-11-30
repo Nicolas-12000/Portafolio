@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
-/** Contenedor de página: 1440 px máx. con gutter fluido (DESIGN.md §4). */
+/** Contenedor de página: 1920 px máx. con gutter fluido (DESIGN.md §4). */
 export function Container({ className, ...props }: ComponentProps<"div">) {
   return (
     <div

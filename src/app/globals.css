@@ -76,10 +76,10 @@
   --radius-lg: 12px; /* tarjetas, bento */
 
   /* Escala tipográfica · DESIGN.md §3.2 (text-<token>) */
-  --text-display: clamp(48px, 6.6vw, 96px);
+  --text-display: clamp(48px, 6.4vw, 92px);
   --text-display--line-height: 1.03;
   --text-display--letter-spacing: -0.03em;
-  --text-section: clamp(40px, 5vw, 72px);
+  --text-section: clamp(40px, 5.8vw, 84px);
   --text-section--line-height: 0.98;
   --text-section--letter-spacing: -0.035em;
   --text-h3: 32px;
@@ -88,8 +88,8 @@
   --text-closing: clamp(32px, 2.8vw, 40px);
   --text-closing--line-height: 1.15;
   --text-closing--letter-spacing: -0.02em;
-  --text-lead: clamp(24px, 2vw, 30px);
-  --text-lead--line-height: 1.45;
+  --text-lead: clamp(18px, 1.65vw, 24px);
+  --text-lead--line-height: 1.55;
   --text-prose: clamp(20px, 1.4vw, 22px);
   --text-prose--line-height: 1.6;
   --text-body: clamp(16px, 1.1vw, 18px);
@@ -112,11 +112,23 @@
   --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.35);
 
   /* Ancho máximo del contenedor · DESIGN.md §4 */
-  --container-page: 1440px;
+  --container-page: 1920px;
 }
 
 @utility gutter {
-  padding-inline: clamp(20px, 3.5vw, 48px);
+  padding-inline: clamp(20px, 4vw, 72px);
+}
+
+/* Pantallas anchas: la escala sigue creciendo con el contenedor, con las mismas proporciones.
+   Bajo 1600 px no cambia nada; a 1920 px queda ~17 % más grande. DESIGN.md §3.2 */
+@media (min-width: 1600px) {
+  :root {
+    --text-display: clamp(92px, 5.6vw, 108px);
+    --text-section: clamp(84px, 5.1vw, 98px);
+    --text-lead: clamp(24px, 1.45vw, 28px);
+    --text-closing: clamp(40px, 2.4vw, 46px);
+    --text-prose: clamp(22px, 1.3vw, 25px);
+  }
 }
 
 /* ── Base ───────────────────────────────────────────────────── */
