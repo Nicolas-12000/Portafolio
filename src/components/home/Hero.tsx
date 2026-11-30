@@ -19,7 +19,7 @@ export async function Hero() {
 
   return (
     <section id="hero" className="scroll-mt-20">
-      <Container className="grid items-center gap-16 pt-16 md:pt-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:pt-24">
+      <Container className="grid items-center gap-16 pt-6 pb-8 md:pt-8 md:pb-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:pt-10 lg:pb-16">
         <div className="flex flex-col gap-8">
           <div className="rise" style={{ "--i": 0 } as React.CSSProperties}>
             <Label>{t("label")}</Label>
