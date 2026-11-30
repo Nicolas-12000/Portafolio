@@ -102,13 +102,12 @@
     "write": "Email me",
     "question": "Do your systems also need to survive their worst day?",
     "cta": "Let’s talk",
-    "copy": {
-      "email": "Copy email",
-      "linkedin": "Copy LinkedIn link",
-      "github": "Copy GitHub link"
-    },
     "copied": "Copied",
-    "links": "Contact links"
+    "links": "Contact links",
+    "caseQuestion": "Facing a similar problem?",
+    "copyEmail": "Copy email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
   },
   "case": {
     "breadcrumb": "Breadcrumb",
@@ -116,13 +115,13 @@
     "repo": "Repository",
     "demo": "Demo",
     "toc": "On this page",
-    "next": "Next case",
-    "contact": "Facing a similar problem?",
-    "contactCta": "Let’s talk",
     "decision": "Decision",
     "limit": "Limit",
     "before": "Before",
-    "after": "After"
+    "after": "After",
+    "prev": "Previous case",
+    "next": "Next case",
+    "nav": "More cases"
   },
   "projects": {
     "label": "Projects",

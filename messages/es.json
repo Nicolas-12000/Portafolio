@@ -102,13 +102,12 @@
     "write": "Escríbeme",
     "question": "¿Tus sistemas también tienen que aguantar su peor día?",
     "cta": "Hablemos",
-    "copy": {
-      "email": "Copiar correo",
-      "linkedin": "Copiar enlace de LinkedIn",
-      "github": "Copiar enlace de GitHub"
-    },
     "copied": "Copiado",
-    "links": "Enlaces de contacto"
+    "links": "Enlaces de contacto",
+    "caseQuestion": "¿Tienes un problema parecido?",
+    "copyEmail": "Copiar correo",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
   },
   "case": {
     "breadcrumb": "Ruta de navegación",
@@ -116,13 +115,13 @@
     "repo": "Repositorio",
     "demo": "Demo",
     "toc": "En esta página",
-    "next": "Siguiente caso",
-    "contact": "¿Tienes un problema parecido?",
-    "contactCta": "Hablemos",
     "decision": "Decisión",
     "limit": "Límite",
     "before": "Antes",
-    "after": "Después"
+    "after": "Después",
+    "prev": "Caso anterior",
+    "next": "Siguiente caso",
+    "nav": "Más casos"
   },
   "projects": {
     "label": "Proyectos",

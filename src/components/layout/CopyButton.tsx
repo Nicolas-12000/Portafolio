@@ -1,19 +1,25 @@
 "use client";
 
-import { useState } from "react";
-import { CheckIcon, CopyIcon } from "@/components/ui/icons";
+import { useState, type ReactNode } from "react";
+import { CheckIcon } from "@/components/ui/icons";
 
-/** Copia `value`; muestra ✓ y anuncia "Copiado" 2 s. Si el portapapeles falla, abre `fallback`. */
+/** Copia `value`; muestra ✓ en lugar de `icon` y anuncia "Copiado" 2 s. Si el portapapeles falla, abre `fallback`. */
 export function CopyButton({
   value,
   fallback,
   label,
   done,
+  icon,
+  className,
+  children,
 }: {
   value: string;
   fallback: string;
   label: string;
   done: string;
+  icon: ReactNode;
+  className?: string;
+  children?: ReactNode;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -32,9 +38,10 @@ export function CopyButton({
       type="button"
       onClick={copy}
       aria-label={label}
-      className="hidden size-11 items-center justify-center rounded-sm text-fg-3 transition-colors duration-160 hover:bg-surface hover:text-fg lg:inline-flex"
+      className={className}
     >
-      {copied ? <CheckIcon className="text-ok" /> : <CopyIcon />}
+      {copied ? <CheckIcon size={24} className="text-ok" /> : icon}
+      {children}
       <span aria-live="polite" className="sr-only">
         {copied ? done : ""}
       </span>

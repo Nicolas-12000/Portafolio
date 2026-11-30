@@ -130,7 +130,7 @@ test("el carrusel da la vuelta hacia la izquierda", async ({ page }) => {
   ).not.toHaveCount(0);
 });
 
-test("cada enlace del pie se puede copiar", async ({
+test("el correo del pie se puede copiar", async ({
   page,
   context,
   isMobile,
@@ -138,12 +138,12 @@ test("cada enlace del pie se puede copiar", async ({
   test.skip(isMobile, "permisos de portapapeles solo en escritorio");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  await page.getByRole("button", { name: "Copiar enlace de GitHub" }).click();
+  await page.getByRole("button", { name: "Copiar correo" }).click();
   await expect(
     page.locator("footer [aria-live]").filter({ hasText: "Copiado" }),
   ).toHaveCount(1);
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "https://github.com/Nicolas-12000",
+    "nicolas.garcia.pasmino@gmail.com",
   );
 });
 
@@ -157,7 +157,7 @@ for (const width of [1440, 1024]) {
     await page.goto("/");
     // trial: verifica que el clic llegaría al elemento sin hacerlo.
     for (const el of await page
-      .locator("footer ul a:visible, footer ul button:visible")
+      .locator("footer a:visible, footer button:visible")
       .all())
       await el.click({ trial: true, timeout: 2000 });
   });

@@ -34,14 +34,14 @@ export function buttonClasses(
   return cn(base, variants[variant], sizes[variant][size], className);
 }
 
-/** Flecha carmín que se desplaza 3 px en hover del grupo. */
-export function ButtonArrow() {
+/** Flecha carmín que se desplaza 3 px en hover del grupo (`back`: hacia la izquierda). */
+export function ButtonArrow({ back = false }: { back?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className="text-accent transition-transform duration-[160ms] ease-brand group-hover:translate-x-[3px]"
+      className={`text-accent transition-transform duration-[160ms] ease-brand ${back ? "group-hover:-translate-x-[3px]" : "group-hover:translate-x-[3px]"}`}
     >
-      →
+      {back ? "←" : "→"}
     </span>
   );
 }

@@ -4,11 +4,11 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { casesFor, findCase, nextCase } from "@/lib/content";
+import { casesFor, findCase, nextCase, prevCase } from "@/lib/content";
+import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
 import { caseJsonLd } from "@/lib/jsonld";
 import { alternates } from "@/lib/seo";
 import { Container } from "@/components/layout/Container";
-import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
 import { Label } from "@/components/ui/Label";
 import { Tag } from "@/components/ui/Tag";
 import { CaseToc } from "@/components/case/CaseToc";
@@ -60,6 +60,7 @@ async function CasePageContent({ params }: { params: CaseRouteParams }) {
   if (!item) notFound();
   const t = await getTranslations("case");
   const p = await getTranslations("projects");
+  const prev = prevCase(locale, item.slug);
   const next = nextCase(locale, item.slug);
   const links = [
     { href: item.links.repo, label: t("repo") },
@@ -71,16 +72,18 @@ async function CasePageContent({ params }: { params: CaseRouteParams }) {
       <JsonLd data={caseJsonLd(locale, item)} />
       <Container className="flex flex-col gap-8">
         <nav aria-label={t("breadcrumb")}>
-          <ol className="flex gap-2 text-small text-fg-3">
+          <ol className="flex gap-2 text-small text-fg-2">
             <li>
               <Link
                 href="/proyectos"
-                className="transition-colors duration-160 hover:text-fg"
+                className="text-fg underline-offset-4 hover:underline"
               >
                 {p("title")}
               </Link>
             </li>
-            <li aria-hidden="true">/</li>
+            <li aria-hidden="true" className="text-fg-3">
+              /
+            </li>
             <li aria-current="page" className="text-fg-2">
               {item.title}
             </li>
@@ -153,30 +156,27 @@ async function CasePageContent({ params }: { params: CaseRouteParams }) {
           <MdxContent code={item.body} />
         </div>
       </Container>
-
-      <Container className="mt-16 flex flex-col justify-center gap-6 border-y border-line py-10 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex min-h-11.5 items-center font-serif text-h3 text-fg">
-          {t("contact")}{" "}
-          <Link
-            href="/#contact"
-            className="whitespace-nowrap underline decoration-line-2 underline-offset-8 hover:decoration-accent"
+      {next && prev && (
+        <Container className="mt-16">
+          <nav
+            aria-label={t("nav")}
+            className="flex flex-col gap-3 border-t border-line pt-10 sm:flex-row sm:justify-between"
           >
-            {t("contactCta")}
-          </Link>
-        </p>
-        {next && (
-          <Link
-            href={`/casos/${next.slug}`}
-            className={buttonClasses(
-              "primary",
-              "md",
-              "w-full shrink-0 sm:w-auto",
-            )}
-          >
-            {t("next")}: {next.title} <ButtonArrow />
-          </Link>
-        )}
-      </Container>
+            <Link
+              href={`/casos/${prev.slug}`}
+              className={buttonClasses("secondary", "md", "w-full sm:w-auto")}
+            >
+              <ButtonArrow back /> {t("prev")}: {prev.title}
+            </Link>
+            <Link
+              href={`/casos/${next.slug}`}
+              className={buttonClasses("primary", "md", "w-full sm:w-auto")}
+            >
+              {t("next")}: {next.title} <ButtonArrow />
+            </Link>
+          </nav>
+        </Container>
+      )}
     </article>
   );
 }
