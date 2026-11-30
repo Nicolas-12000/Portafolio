@@ -54,7 +54,7 @@ export async function Hero() {
             </HomeSectionLink>
           </div>
         </div>
-        <div className="float mx-auto hidden w-full max-w-145 sm:block">
+        <div className="float mx-auto hidden w-full max-w-145 sm:block lg:-mt-16">
           <Fig01 labels={fig} />
         </div>
       </Container>
