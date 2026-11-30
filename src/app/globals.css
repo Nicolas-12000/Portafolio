@@ -119,6 +119,18 @@
   padding-inline: clamp(20px, 4vw, 72px);
 }
 
+/* Pantallas anchas: la escala sigue creciendo con el contenedor, con las mismas proporciones.
+   Bajo 1600 px no cambia nada; a 1920 px queda ~17 % más grande. DESIGN.md §3.2 */
+@media (min-width: 1600px) {
+  :root {
+    --text-display: clamp(92px, 5.6vw, 108px);
+    --text-section: clamp(84px, 5.1vw, 98px);
+    --text-lead: clamp(24px, 1.45vw, 28px);
+    --text-closing: clamp(40px, 2.4vw, 46px);
+    --text-prose: clamp(22px, 1.3vw, 25px);
+  }
+}
+
 /* ── Base ───────────────────────────────────────────────────── */
 html {
   background: var(--bg);

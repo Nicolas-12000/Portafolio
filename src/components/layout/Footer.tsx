@@ -47,7 +47,7 @@ export async function Footer() {
       <Container className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <Suspense
           fallback={
-            <p className="max-w-155 font-serif text-closing text-fg">
+            <p className="max-w-[32ch] font-serif text-closing text-fg">
               {t("question")} {t("cta")}
               <span className="text-accent">.</span>
             </p>
