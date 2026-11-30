@@ -108,10 +108,26 @@ test("las flechas desplazan el carrusel también en pantallas anchas", async ({
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto("/");
   const track = page.locator("#cases-track");
-  await page.getByRole("button", { name: "Siguiente" }).click();
+  // Espera a que el bucle centre el carrusel en las tarjetas originales.
   await expect
     .poll(() => track.evaluate((e) => e.scrollLeft))
     .toBeGreaterThan(0);
+  const start = await track.evaluate((e) => e.scrollLeft);
+  await page.getByRole("button", { name: "Siguiente" }).click();
+  await expect
+    .poll(() => track.evaluate((e) => e.scrollLeft))
+    .toBeGreaterThan(start);
+});
+
+test("el carrusel da la vuelta hacia la izquierda", async ({ page }) => {
+  await page.goto("/");
+  const prev = page.getByRole("button", { name: "Anterior" });
+  await expect(prev).toBeEnabled();
+  await prev.click();
+  // Las copias del bucle quedan fuera del árbol accesible: solo cuentan los casos reales.
+  await expect(
+    page.locator("#cases-track > li:not([aria-hidden])"),
+  ).not.toHaveCount(0);
 });
 
 test("cada enlace del pie se puede copiar", async ({
