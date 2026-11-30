@@ -179,7 +179,10 @@ export function HeaderRoot({
     }
 
     const h = header.getBoundingClientRect();
-    const t = target.getBoundingClientRect();
+    // Se mide el texto, no la caja: si el nombre se parte en dos líneas (móvil), la caja ocupa todo el ancho libre.
+    const range = document.createRange();
+    range.selectNodeContents(target);
+    const t = range.getBoundingClientRect();
     setMarker({ left: t.left - h.left, width: t.width });
   }, [active, getTarget, isHome]);
 

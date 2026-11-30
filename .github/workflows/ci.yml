@@ -35,7 +35,6 @@ jobs:
         with:
           path: .next/cache
           key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**', 'content/**', 'messages/**') }}
-          restore-keys: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - run: pnpm build
       # El build se reutiliza en los jobs de e2e, Lighthouse y enlaces.
       - uses: actions/upload-artifact@v4
