@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { featuredCases } from "@/lib/content";
 import { Container } from "@/components/layout/Container";
 import { SectionHeader } from "@/components/layout/SectionHeader";
-import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
+import { ButtonArrow } from "@/components/ui/Button";
 import { Reveal } from "@/components/fx/Reveal";
 import { CarouselControls } from "./CarouselControls";
 import { CaseCard } from "./CaseCard";
@@ -46,9 +46,12 @@ export async function Cases() {
           </ul>
           <Link
             href="/proyectos"
-            className={buttonClasses("link", "md", "self-start text-fg!")}
+            className="group inline-flex min-h-12 items-center gap-3 self-start font-serif text-lead text-fg"
           >
-            {t("all")} <ButtonArrow />
+            <span className="underline decoration-line-2 underline-offset-8 transition-colors duration-160 group-hover:decoration-accent">
+              {t("all")}
+            </span>
+            <ButtonArrow />
           </Link>
         </div>
       </Container>
