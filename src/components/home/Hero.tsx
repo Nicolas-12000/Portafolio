@@ -19,7 +19,7 @@ export async function Hero() {
 
   return (
     <section id="hero" className="scroll-mt-20">
-      <Container className="grid items-center gap-16 pt-16 md:pt-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:pt-24">
+      <Container className="grid items-center gap-16 pt-6 pb-8 md:pt-8 md:pb-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:pt-10 lg:pb-28">
         <div className="flex flex-col gap-8">
           <div className="rise" style={{ "--i": 0 } as React.CSSProperties}>
             <Label>{t("label")}</Label>
@@ -31,7 +31,7 @@ export async function Hero() {
             {t("title")} <em>{t("titleEm")}</em>
           </h1>
           <p
-            className="rise max-w-[52ch] text-body text-fg-2"
+            className="rise max-w-[52ch] text-prose text-fg-2"
             style={{ "--i": 2 } as React.CSSProperties}
           >
             {t("lead")}
@@ -54,7 +54,7 @@ export async function Hero() {
             </HomeSectionLink>
           </div>
         </div>
-        <div className="float mx-auto hidden w-full max-w-145 sm:block">
+        <div className="float mx-auto hidden w-full max-w-145 sm:block lg:-mt-16">
           <Fig01 labels={fig} />
         </div>
       </Container>

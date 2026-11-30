@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 export function CasePageFallback() {
   return (
     <article
-      className="case-page pt-12 pb-10 lg:pt-20 lg:pb-12"
+      className="case-page pt-6 pb-10 lg:pt-8 lg:pb-12"
       aria-busy="true"
       aria-live="polite"
     >

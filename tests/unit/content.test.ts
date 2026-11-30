@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { cases, type Case } from "@content";
-import { casesFor, featuredCases, findCase, nextCase } from "@/lib/content";
+import {
+  casesFor,
+  featuredCases,
+  findCase,
+  nextCase,
+  prevCase,
+} from "@/lib/content";
 
 const make = (slug: string, order: number, extra: Partial<Case> = {}): Case =>
   ({
@@ -54,10 +60,12 @@ describe("lib/content", () => {
     expect(findCase("en", "c", fixture)).toBeUndefined();
   });
 
-  it("siguiente caso da la vuelta", () => {
+  it("siguiente y anterior dan la vuelta", () => {
     expect(nextCase("es", "a", fixture)?.slug).toBe("b");
     expect(nextCase("es", "h", fixture)?.slug).toBe("a");
     expect(nextCase("en", "a", fixture)).toBeUndefined();
+    expect(prevCase("es", "a", fixture)?.slug).toBe("h");
+    expect(prevCase("es", "b", fixture)?.slug).toBe("a");
   });
 });
 

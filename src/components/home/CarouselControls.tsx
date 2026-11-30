@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { IconButton } from "@/components/ui/IconButton";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/icons";
 
-/** Flechas y arrastre con mouse del carrusel: mejora progresiva sobre un scroll-snap nativo identificado por id. */
+/** Flechas, arrastre con mouse y bucle infinito del carrusel: mejora progresiva sobre un scroll-snap nativo identificado por id. */
 export function CarouselControls({
   target,
   prev,
@@ -14,19 +14,45 @@ export function CarouselControls({
   prev: string;
   next: string;
 }) {
-  const [edge, setEdge] = useState({ start: true, end: false });
-
   useEffect(() => {
     const el = document.getElementById(target);
     if (!el) return;
-    const update = () =>
-      setEdge({
-        start: el.scrollLeft <= 1,
-        end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 1,
-      });
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    addEventListener("resize", update);
+
+    // Bucle: una copia de las tarjetas a cada lado; al quedar sobre una copia se salta, sin animar,
+    // a la misma posición en las originales. Las copias son solo visuales (ocultas al lector y al tabulador).
+    const originals = [...el.children] as HTMLElement[];
+    const n = originals.length;
+    const clone = (li: HTMLElement) => {
+      const c = li.cloneNode(true) as HTMLElement;
+      c.setAttribute("aria-hidden", "true");
+      c.querySelectorAll("a").forEach((a) => (a.tabIndex = -1));
+      return c;
+    };
+    const before = originals.map(clone);
+    const after = originals.map(clone);
+    el.prepend(...before);
+    el.append(...after);
+    const step = () =>
+      originals[0].offsetWidth +
+      (parseFloat(getComputedStyle(el).columnGap) || 0);
+    const center = () => {
+      const s = step();
+      const i = (((Math.round(el.scrollLeft / s) - n) % n) + n) % n;
+      el.scrollLeft = (n + i) * s;
+    };
+    el.scrollLeft = n * step();
+    let idle = 0;
+    const wrap = () => {
+      clearTimeout(idle);
+      // Espera a que termine el desplazamiento (scroll suave, inercia o snap).
+      idle = window.setTimeout(() => {
+        if (dragging) return;
+        const w = n * step();
+        if (el.scrollLeft < w || el.scrollLeft >= 2 * w) center();
+      }, 150);
+    };
+    el.addEventListener("scroll", wrap, { passive: true });
+    addEventListener("resize", center);
 
     // Arrastre con mouse (en táctil el navegador ya desplaza solo).
     let startX = 0;
@@ -96,8 +122,10 @@ export function CarouselControls({
     el.addEventListener("dragstart", noNativeDrag);
 
     return () => {
-      el.removeEventListener("scroll", update);
-      removeEventListener("resize", update);
+      clearTimeout(idle);
+      [...before, ...after].forEach((c) => c.remove());
+      el.removeEventListener("scroll", wrap);
+      removeEventListener("resize", center);
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
@@ -124,7 +152,6 @@ export function CarouselControls({
       <IconButton
         aria-label={prev}
         aria-controls={target}
-        disabled={edge.start}
         onClick={() => go(-1)}
       >
         <ArrowLeftIcon />
@@ -132,7 +159,6 @@ export function CarouselControls({
       <IconButton
         aria-label={next}
         aria-controls={target}
-        disabled={edge.end}
         onClick={() => go(1)}
       >
         <ArrowRightIcon />

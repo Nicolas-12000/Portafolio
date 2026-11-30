@@ -34,7 +34,7 @@ Una red rural de salud con 14 centros y 9 especialistas. Cinco centros tienen en
 - Un sistema legado con el historial de los pacientes que no se puede reemplazar.
 - Equipo de cuatro, en el marco del Diplomado en Arquitectura de Software.
 
-## Las decisiones (y por qué)
+## Las decisiones
 
 - **Ids generados en el cliente y API idempotente.** Un reenvío devuelve el mismo resultado, también tras reiniciar o con dos instancias.
 - **Una política de conflictos explícita.** En los campos clínicos gana el último escritor, pero ambos valores quedan en la auditoría. Las reservas y las recetas firmadas las decide solo el servidor.

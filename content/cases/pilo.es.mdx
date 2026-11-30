@@ -32,7 +32,7 @@ Los trámites administrativos son lentos porque alguien retranscribe un DNI, rev
 - Un prototipo académico sobre trámites reales de España (DNI/NIE, catálogos abiertos del BOE y datos.gob.es).
 - Todo en una sola máquina pequeña de AWS, sin balanceador ni segunda instancia.
 
-## Las decisiones (y por qué)
+## Las decisiones
 
 - **Separar quién sugiere de quién decide.** La IA clasifica el documento y rellena solo los campos que de verdad ve. Si un campo no está en el archivo, se omite. Solo el servidor cambia el estado del expediente.
 - **Validar en código.** Dígito de control del DNI/NIE, coherencia de fechas, tipo esperado, campos obligatorios y un umbral de confianza. Son reglas que cualquiera puede leer y probar.

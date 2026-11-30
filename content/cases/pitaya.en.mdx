@@ -1,6 +1,6 @@
 ---
 title: "PITAYA"
-oneLiner: "Which Facebook Ads campaigns convert, and how to split the next budget."
+oneLiner: "Analyzes Facebook Ads campaigns to decide where to invest the next budget."
 year: 2026
 role: "Backend and frontend foundation, team of 2"
 stack:
@@ -34,7 +34,7 @@ Looking at clicks and spend doesn’t tell you which differences between campaig
 - A public Kaggle dataset, with no real revenue.
 - Free hosting on Vercel, where the function’s disk doesn’t keep files.
 
-## The decisions (and why)
+## The decisions
 
 - **The browser recomputes nothing.** Next.js presents and FastAPI answers, so every number comes from one place.
 - **Train offline.** The dataset and models ship with the repository, and no request ever triggers training.

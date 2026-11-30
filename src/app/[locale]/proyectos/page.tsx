@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { projects } from "@site/content/projects";
 import { Link } from "@/i18n/navigation";
 import { casesFor } from "@/lib/content";
-import { alternates } from "@/lib/seo";
+import { FULL_NAME, alternates } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 import { Container } from "@/components/layout/Container";
 import { SectionHeader } from "@/components/layout/SectionHeader";
@@ -13,9 +13,8 @@ import { Reveal } from "@/components/fx/Reveal";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("projects");
-  const h = await getTranslations("header");
   return {
-    title: `${h("name")} · ${t("title")}`,
+    title: `${t("title")} · ${FULL_NAME}`,
     description: t("lead"),
     alternates: alternates(await getLocale(), "/proyectos"),
   };
@@ -60,7 +59,7 @@ export default async function ProjectsPage() {
   const cases = casesFor(locale);
 
   return (
-    <Container className="flex flex-col gap-20 py-16 lg:py-24">
+    <Container className="flex flex-col gap-20 pt-8 pb-16 lg:pt-10 lg:pb-24">
       <Reveal>
         <SectionHeader
           id="projects-title"

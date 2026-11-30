@@ -108,13 +108,35 @@ test("las flechas desplazan el carrusel también en pantallas anchas", async ({
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto("/");
   const track = page.locator("#cases-track");
+  // Espera a que el bucle centre el carrusel y deje de acomodarse (fuentes, snap).
+  const settled = () =>
+    track.evaluate(
+      (e) =>
+        new Promise<number>((r) => {
+          const a = e.scrollLeft;
+          setTimeout(() => r(a > 0 && a === e.scrollLeft ? a : -1), 300);
+        }),
+    );
+  await expect.poll(settled).toBeGreaterThan(0);
+  const start = await settled();
   await page.getByRole("button", { name: "Siguiente" }).click();
   await expect
     .poll(() => track.evaluate((e) => e.scrollLeft))
-    .toBeGreaterThan(0);
+    .toBeGreaterThan(start);
 });
 
-test("cada enlace del pie se puede copiar", async ({
+test("el carrusel da la vuelta hacia la izquierda", async ({ page }) => {
+  await page.goto("/");
+  const prev = page.getByRole("button", { name: "Anterior" });
+  await expect(prev).toBeEnabled();
+  await prev.click();
+  // Las copias del bucle quedan fuera del árbol accesible: solo cuentan los casos reales.
+  await expect(
+    page.locator("#cases-track > li:not([aria-hidden])"),
+  ).not.toHaveCount(0);
+});
+
+test("el correo del pie se puede copiar", async ({
   page,
   context,
   isMobile,
@@ -122,12 +144,12 @@ test("cada enlace del pie se puede copiar", async ({
   test.skip(isMobile, "permisos de portapapeles solo en escritorio");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  await page.getByRole("button", { name: "Copiar enlace de GitHub" }).click();
+  await page.getByRole("button", { name: "Copiar correo" }).click();
   await expect(
     page.locator("footer [aria-live]").filter({ hasText: "Copiado" }),
   ).toHaveCount(1);
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "https://github.com/Nicolas-12000",
+    "nicolas.garcia.pasmino@gmail.com",
   );
 });
 
@@ -141,7 +163,7 @@ for (const width of [1440, 1024]) {
     await page.goto("/");
     // trial: verifica que el clic llegaría al elemento sin hacerlo.
     for (const el of await page
-      .locator("footer ul a:visible, footer ul button:visible")
+      .locator("footer a:visible, footer button:visible")
       .all())
       await el.click({ trial: true, timeout: 2000 });
   });

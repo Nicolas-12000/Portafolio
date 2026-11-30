@@ -33,14 +33,27 @@ export function findCase(
   return source.find((c) => c.locale === locale && c.slug === slug);
 }
 
-/** Siguiente caso en el orden del carrusel; vuelve al primero al final. */
-export function nextCase(
+/** Caso a `step` posiciones en el orden del carrusel, circular (1 = siguiente, -1 = anterior). */
+function caseAt(
   locale: Locale,
   slug: string,
-  source: readonly Case[] = allCases,
+  step: number,
+  source: readonly Case[],
 ): Case | undefined {
   const list = casesFor(locale, source);
   if (list.length < 2) return undefined;
   const i = list.findIndex((c) => c.slug === slug);
-  return i === -1 ? undefined : list[(i + 1) % list.length];
+  return i === -1 ? undefined : list[(i + step + list.length) % list.length];
 }
+
+export const nextCase = (
+  locale: Locale,
+  slug: string,
+  source: readonly Case[] = allCases,
+) => caseAt(locale, slug, 1, source);
+
+export const prevCase = (
+  locale: Locale,
+  slug: string,
+  source: readonly Case[] = allCases,
+) => caseAt(locale, slug, -1, source);

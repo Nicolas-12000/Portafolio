@@ -7,7 +7,7 @@ export async function AboutMe() {
   const t = await getTranslations("about");
 
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-52">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-24">
       <Container>
         <Reveal>
           <SectionHeader

@@ -1,33 +1,43 @@
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { profile } from "@site/content/profile";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
+import { GithubIcon, LinkedinIcon, MailIcon } from "@/components/ui/icons";
 import { Container } from "./Container";
 import { CopyButton } from "./CopyButton";
+import { FooterLead } from "./FooterLead";
 import { GiantName } from "./GiantName";
+
+const circle =
+  "group relative inline-flex size-14 shrink-0 items-center justify-center rounded-full border border-line text-fg-2 transition-colors duration-160 hover:border-accent hover:text-fg";
+// Etiqueta flotante: solo en escritorio (en táctil no hay hover).
+const tip =
+  "pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 rounded-sm border border-line bg-surface px-2.5 py-1 font-mono text-label whitespace-nowrap text-fg-2 opacity-0 transition-opacity duration-160 group-hover:opacity-100 group-focus-visible:opacity-100 lg:block";
 
 export async function Footer() {
   const t = await getTranslations("footer");
   const { email, links } = profile;
+  const social = [
+    { key: "linkedin", href: links.linkedin, Icon: LinkedinIcon },
+    { key: "github", href: links.github, Icon: GithubIcon },
+  ] as const;
 
-  // Se muestra la dirección tal cual (sin protocolo): es lo que la gente copia y reconoce.
-  const items = [
-    email && {
-      key: "email" as const,
-      href: `mailto:${email}`,
-      value: email,
-      text: email,
-    },
-    ...(["linkedin", "github"] as const).map(
-      (key) =>
-        links[key] && {
-          key,
-          href: links[key],
-          value: links[key],
-          text: links[key].replace(/^https?:\/\/(www\.)?/, ""),
-        },
-    ),
-  ].filter((i) => !!i);
+  const socialLinks = social.map(({ key, href, Icon }) => (
+    <a
+      key={key}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t(key)}
+      className={circle}
+    >
+      <Icon size={24} />
+      <span aria-hidden="true" className={tip}>
+        {t(key)} ↗
+      </span>
+    </a>
+  ));
 
   return (
     <footer
@@ -35,84 +45,44 @@ export async function Footer() {
       className="mt-16 overflow-hidden border-t border-line pt-18 lg:mt-28"
     >
       <Container className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-        <p className="max-w-155 font-serif text-closing text-fg">
-          {t("question")}{" "}
-          <span className="whitespace-nowrap">
-            {t("cta")}
-            <span className="text-accent">.</span>
-          </span>
-        </p>
-        {/* Móvil y tablet: correo como botón y redes como filas. */}
-        <div className="flex flex-col gap-6 lg:hidden">
-          {email && (
-            <a
-              href={`mailto:${email}`}
-              className={buttonClasses("primary", "md", "w-full")}
-            >
-              {t("write")}
-              <ButtonArrow />
-            </a>
-          )}
-          <ul
-            aria-label={t("links")}
-            className="border-t border-line text-small"
+        <Suspense
+          fallback={
+            <p className="max-w-155 font-serif text-closing text-fg">
+              {t("question")} {t("cta")}
+              <span className="text-accent">.</span>
+            </p>
+          }
+        >
+          <FooterLead />
+        </Suspense>
+        {/* Móvil y tablet: correo como botón y redes como íconos al lado. */}
+        <div className="flex items-center gap-3 lg:hidden">
+          <a
+            href={`mailto:${email}`}
+            className={buttonClasses("secondary", "md", "flex-1")}
           >
-            {items
-              .filter((i) => i.key !== "email")
-              .map((i) => (
-                <li key={i.key} className="border-b border-line">
-                  <a
-                    href={i.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-13 items-center justify-between gap-3 text-fg/80 transition-colors duration-160 hover:text-fg"
-                  >
-                    <span className="min-w-0 wrap-anywhere">{i.text}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              ))}
-          </ul>
+            {t("write")}
+            <ButtonArrow />
+          </a>
+          {socialLinks}
         </div>
-        <div className="hidden flex-col gap-4 lg:flex">
-          <Logo
-            title={profile.name}
-            className="h-7 w-auto self-center text-fg lg:self-end"
-          />
-          <ul
-            aria-label={t("links")}
-            className="flex w-fit flex-col self-end text-small lg:self-auto"
+        {/* Escritorio: íconos en fila y el logo como firma al final. */}
+        <div className="hidden items-center gap-3.5 lg:flex">
+          <CopyButton
+            value={email}
+            fallback={`mailto:${email}`}
+            label={t("copyEmail")}
+            done={t("copied")}
+            icon={<MailIcon size={24} />}
+            className={circle}
           >
-            {items.map((i) => (
-              <li
-                key={i.key}
-                className="flex items-center justify-end gap-3 lg:justify-between"
-              >
-                <a
-                  href={i.href}
-                  {...(i.key !== "email" && {
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                  })}
-                  className="group inline-flex min-h-11 items-center gap-1.5 text-fg/80 transition-colors duration-160 hover:text-fg"
-                >
-                  {i.text}
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-160 ease-brand group-hover:translate-x-0.75 group-hover:-translate-y-0.75 group-hover:text-accent"
-                  >
-                    ↗
-                  </span>
-                </a>
-                <CopyButton
-                  value={i.value}
-                  fallback={i.href}
-                  label={t(`copy.${i.key}`)}
-                  done={t("copied")}
-                />
-              </li>
-            ))}
-          </ul>
+            <span aria-hidden="true" className={tip}>
+              {email}
+            </span>
+          </CopyButton>
+          {socialLinks}
+          <span aria-hidden="true" className="mx-2.5 h-10 w-px bg-line" />
+          <Logo title={profile.name} className="h-10 w-auto text-fg" />
         </div>
       </Container>
       {/* Marca recortada por el overflow del pie: el desplazamiento deja ver solo la mitad superior. */}

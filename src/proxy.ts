@@ -5,6 +5,7 @@ import { routing } from "./i18n/routing";
 export default createMiddleware(routing);
 
 export const config = {
-  // Todo menos API, internos de Next/Vercel y archivos con extensión.
-  matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
+  // Todo menos API, internos de Next/Vercel, archivos con extensión e imágenes Open Graph
+  // (las de /es/… no deben redirigir: algunos lectores de vistas previas no siguen el 307).
+  matcher: "/((?!api|trpc|_next|_vercel|.*opengraph-image|.*\\..*).*)",
 };
