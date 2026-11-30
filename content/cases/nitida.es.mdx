@@ -30,7 +30,7 @@ Un taller de motos necesita un historial de cada moto que nadie pueda alterar si
 - Proyecto final de Pruebas y Seguridad, en equipo de dos.
 - El backend era lo que se evaluaba, así que la seguridad tenía que poder demostrarse con pruebas y no solo describirse.
 
-## Las decisiones (y por qué)
+## Las decisiones
 
 - **Un historial encadenado y firmado.** Cada entrada se encadena con la anterior (SHA-256 sobre JSON canónico RFC 8785) y se firma con Ed25519 con la llave de su taller. Así, cualquier alteración o borrado posterior aparece al verificar. Lo elegí por auditabilidad: la prueba la puede repetir cualquiera.
 - **Cada taller aislado en la propia base de datos.** Row-Level Security en PostgreSQL como segunda barrera, además del filtro de la aplicación. La aplicación se conecta con un rol que no es dueño de las tablas, así que las políticas siempre le aplican, aunque un repositorio olvide filtrar.
@@ -57,7 +57,7 @@ Un monolito modular con Spring Modulith sobre Spring Boot 4 y Java 21. Cada mód
 
 ## Mi parte
 
-Desarrollo completo del backend. El frontend lo desarrolló mi compañero de equipo contra el contrato que documenté.
+Desarrollé todo el backend. Mi compañero de equipo construyó el frontend siguiendo la guía que escribí sobre cómo conectarse con él.
 
 ## Documentos
 

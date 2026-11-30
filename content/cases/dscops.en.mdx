@@ -20,6 +20,7 @@ featured: true
 order: 4
 links:
   repo: https://github.com/Jonar519/DSCOPS
+  demo: https://dscops.vercel.app
 summary: "DSCOPS is a compiler for its own declarative language. You describe services, databases and dependencies once, and it generates Docker Compose, Kubernetes, GitHub Actions and Terraform without letting security mistakes through."
 ---
 
@@ -32,7 +33,7 @@ Infrastructure security mistakes (hand-written secrets, exposed databases, conta
 - A Compilers course project, in a team of three.
 - It had to be a real compiler: grammar, semantic analysis and code generation, not templates with string replacement.
 
-## The decisions (and why)
+## The decisions
 
 - **A neutral intermediate model.** The generators don’t know the language and the parser doesn’t know what Docker is. A new generator doesn’t touch anything else.
 - **Security rules as compiler diagnostics.** Each rule has a severity and actionable help, with the line and column of the problem, and a non-zero exit code so it can gate CI.

@@ -34,7 +34,7 @@ A rural health network with 14 centers and 9 specialists. Five centers run on 2 
 - A legacy system holding patient history that can’t be replaced.
 - A team of four, as part of a Software Architecture program.
 
-## The decisions (and why)
+## The decisions
 
 - **Client-generated ids and an idempotent API.** A resend returns the same result, even after a restart or with two instances.
 - **An explicit conflict policy.** For clinical fields the last writer wins, but both values stay in the audit trail. Bookings and signed prescriptions are decided by the server only.

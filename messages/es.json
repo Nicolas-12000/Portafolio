@@ -8,7 +8,7 @@
     "home": "Inicio",
     "nav": {
       "cases": "Casos",
-      "method": "Método",
+      "method": "Cómo trabajo",
       "about": "Fuera del código"
     },
     "goTo": "Ir a…",
@@ -52,7 +52,7 @@
     "list": "Casos de estudio"
   },
   "method": {
-    "label": "Método",
+    "label": "Cómo trabajo",
     "title": "Del negocio a producción",
     "lead": "Dos reglas que repito en cada proyecto: entender a quién le sirve y protegerlo hasta producción.",
     "people": {
@@ -127,7 +127,7 @@
   "projects": {
     "label": "Proyectos",
     "title": "Todos los proyectos",
-    "lead": "Los casos de estudio primero; después, proyectos más pequeños, contados en breve.",
+    "lead": "Aquí está la evidencia. De lo más complejo a lo más compacto.",
     "cases": "Casos de estudio",
     "others": "Otros proyectos",
     "repo": "Repositorio",

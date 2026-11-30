@@ -1,10 +1,10 @@
 ---
 title: "Cfarma"
 fullName: "Módulo CPM · Central de Mezclas"
-oneLiner: "Construí solo el módulo con el que la central de mezclas de Cfarma prepara mezclas intravenosas."
+oneLiner: "Desarrollé completo el módulo de la central de mezclas de Cfarma."
 year: 2026
-role: "Único desarrollador del módulo"
-stack: ["MySQL", "NestJS", "React", "GCP", "GitHub Actions"]
+role: "A cargo del desarrollo completo del módulo"
+stack: ["MySQL", "NestJS", "React"]
 tone: vino
 art: rings
 featured: true
@@ -19,18 +19,18 @@ Cfarma ya usaba su propio software para el resto de la operación, pero la centr
 ## Las restricciones
 
 - Cuatro meses, de agosto a noviembre de 2026, incluidas las pruebas con el equipo antes de salir a producción.
-- Un solo desarrollador para todo el módulo: datos, API, interfaz y despliegue.
+- Un solo desarrollador para todo el módulo: datos, API e interfaz.
 - Un módulo nuevo dentro de un software que ya estaba en uso, sin interrumpir lo que funcionaba.
 - La preparación está sujeta a normativa sanitaria que, por confidencialidad del cliente, no detallo aquí.
 
-## Las decisiones (y por qué)
+## Las decisiones
 
 - **Entender antes de modelar.** Empecé por ver cómo trabaja cada persona de la central, porque sabía que los requerimientos iban a cambiar. Y cambiaron.
 - **Llevar la central al sistema, no rehacer su Excel.** Reemplazar una hoja por otra solo movía el problema de lugar. En CPM, la preparación y su registro viven en el mismo flujo, así que la trazabilidad no depende de que alguien se acuerde de anotarla.
 
 ## La arquitectura
 
-CPM es un módulo completo del software de Cfarma: base de datos MySQL, API en NestJS e interfaz en React, desplegado en GCP con integración y despliegue continuos en GitHub Actions. Es software de un cliente, así que no publico más detalle que ese.
+CPM es un módulo completo del software de Cfarma, organizado como un monolito modular: base de datos MySQL, API en NestJS e interfaz en React. Es software de un cliente, así que no publico más detalle que ese.
 
 ## El resultado
 
@@ -42,4 +42,4 @@ Al llegar me confié de requerimientos que ya estaban escritos. Debí escuchar m
 
 ## Mi parte
 
-Desarrollo completo del módulo CPM, como único desarrollador: datos, API, interfaz y despliegue. No hay repositorio público porque el código es del cliente.
+Desarrollo completo del módulo CPM: datos, API e interfaz. No hay repositorio público porque el código es del cliente.

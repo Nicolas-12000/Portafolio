@@ -30,7 +30,7 @@ A motorcycle workshop needs a history for each bike that nobody can alter withou
 - Final project for a Testing and Security course, in a team of two.
 - The backend was what got graded, so security had to be provable with tests, not just described.
 
-## The decisions (and why)
+## The decisions
 
 - **A chained, signed history.** Each entry is chained to the previous one (SHA-256 over RFC 8785 canonical JSON) and signed with Ed25519 using its workshop’s key. Any later change or deletion shows up on verification. I chose it for auditability: anyone can repeat the check.
 - **Each workshop isolated in the database itself.** PostgreSQL Row-Level Security as a second barrier on top of the application filter. The app connects with a role that doesn’t own the tables, so the policies always apply, even if a repository forgets to filter.
@@ -57,7 +57,7 @@ A modular monolith with Spring Modulith on Spring Boot 4 and Java 21. Each modul
 
 ## My part
 
-Full development of the backend. My teammate built the frontend against the contract I documented.
+I built the entire backend. My teammate built the frontend following the guide I wrote on how to connect to it.
 
 ## Documents
 

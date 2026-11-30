@@ -8,7 +8,7 @@
     "home": "Home",
     "nav": {
       "cases": "Work",
-      "method": "Method",
+      "method": "How I work",
       "about": "Beyond code"
     },
     "goTo": "Go to…",
@@ -52,7 +52,7 @@
     "list": "Case studies"
   },
   "method": {
-    "label": "Method",
+    "label": "How I work",
     "title": "From business to production",
     "lead": "Two rules I repeat on every project: understand who it’s for and protect it all the way to production.",
     "people": {
@@ -127,7 +127,7 @@
   "projects": {
     "label": "Projects",
     "title": "All projects",
-    "lead": "Case studies first, then smaller projects in brief.",
+    "lead": "Here’s the evidence. From the most complex to the most compact.",
     "cases": "Case studies",
     "others": "Other projects",
     "repo": "Repository",

@@ -32,7 +32,7 @@ Administrative procedures are slow because someone retypes an ID number, checks 
 - An academic prototype built on real Spanish procedures (DNI/NIE, open catalogs from the BOE and datos.gob.es).
 - Everything on one small AWS machine, with no load balancer and no second instance.
 
-## The decisions (and why)
+## The decisions
 
 - **Separate who suggests from who decides.** The AI classifies the document and fills only the fields it can actually see. If a field isn’t in the file, it’s left out. Only the server changes a case’s status.
 - **Validate in code.** DNI/NIE check digits, date coherence, expected type, required fields and a confidence threshold. Rules anyone can read and test.
