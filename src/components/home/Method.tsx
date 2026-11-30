@@ -28,10 +28,10 @@ function Row({
   );
 }
 
-/** Paso del flujo. En celdas angostas se apila en columna (flecha hacia abajo); desde `@xl` va en una fila. */
+/** Paso del flujo. En celdas angostas se apila en columna (flecha hacia abajo); desde `@xl` va en una fila que ocupa todo el ancho. */
 function Step({ children, first }: { children: string; first: boolean }) {
   return (
-    <li className="flex shrink-0 flex-col items-center gap-1 @xl:flex-row @xl:items-center @xl:gap-1.5">
+    <li className="flex shrink-0 flex-col items-center gap-1 @xl:flex-1 @xl:flex-row @xl:items-center @xl:gap-1.5">
       {!first && (
         <span
           aria-hidden="true"
@@ -40,7 +40,7 @@ function Step({ children, first }: { children: string; first: boolean }) {
           →
         </span>
       )}
-      <span className="rounded-sm border border-line bg-bg px-2.5 py-2 font-mono text-code whitespace-nowrap text-fg transition-colors duration-160 hover:border-accent hover:bg-accent-soft">
+      <span className="rounded-sm border border-line bg-bg px-2.5 py-2 text-center font-mono text-code whitespace-nowrap text-fg transition-colors duration-160 hover:border-accent hover:bg-accent-soft @xl:flex-1">
         {children}
       </span>
     </li>
@@ -114,7 +114,7 @@ export async function Method() {
               title={t("sec.title")}
               body={t("sec.body")}
               ui={
-                <ol className="flex w-full flex-col items-center gap-1 @xl:flex-row @xl:items-center @xl:justify-center @xl:gap-1.5">
+                <ol className="flex w-full flex-col items-center gap-1 py-4 xl:py-0 @xl:flex-row @xl:items-center @xl:gap-1.5">
                   {pipeline.map((step, i) => (
                     <Step key={step} first={i === 0}>
                       {t(`sec.rows.${step}`)}
