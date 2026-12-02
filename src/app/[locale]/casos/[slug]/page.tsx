@@ -7,7 +7,7 @@ import { routing } from "@/i18n/routing";
 import { casesFor, findCase, nextCase, prevCase } from "@/lib/content";
 import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
 import { caseJsonLd } from "@/lib/jsonld";
-import { FULL_NAME, alternates } from "@/lib/seo";
+import { FULL_NAME, pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/layout/Container";
 import { Label } from "@/components/ui/Label";
 import { Tag } from "@/components/ui/Tag";
@@ -35,11 +35,13 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/casos/[slug]">): Promise<Metadata> {
   const { locale, item } = await load(params);
   if (!item) return {};
-  return {
+  return pageMetadata({
+    locale,
     title: `${item.title} · ${FULL_NAME}`,
     description: item.summary,
-    alternates: alternates(locale, `/casos/${item.slug}`),
-  };
+    path: `/casos/${item.slug}`,
+    type: "article",
+  });
 }
 
 export default function CasePage({

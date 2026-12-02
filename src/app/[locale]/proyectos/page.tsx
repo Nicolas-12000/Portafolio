@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { projects } from "@site/content/projects";
 import { Link } from "@/i18n/navigation";
 import { casesFor } from "@/lib/content";
-import { FULL_NAME, alternates } from "@/lib/seo";
+import { FULL_NAME, pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 import { Container } from "@/components/layout/Container";
 import { SectionHeader } from "@/components/layout/SectionHeader";
@@ -13,11 +13,15 @@ import { Reveal } from "@/components/fx/Reveal";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("projects");
-  return {
+  const locale = await getLocale();
+  return pageMetadata({
+    locale,
     title: `${t("title")} · ${FULL_NAME}`,
     description: t("lead"),
-    alternates: alternates(await getLocale(), "/proyectos"),
-  };
+    path: "/proyectos",
+    // Al definir openGraph propio se pierde la imagen heredada: se reusa la de la portada.
+    image: `/${locale}/opengraph-image`,
+  });
 }
 
 const STAGGER = 70;

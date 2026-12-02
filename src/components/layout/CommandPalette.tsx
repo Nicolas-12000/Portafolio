@@ -95,7 +95,12 @@ export default function CommandPalette({
           {data.email && (
             <Command.Item
               className={item}
-              onSelect={run(() => navigator.clipboard.writeText(data.email))}
+              onSelect={run(() =>
+                // Igual que CopyButton: si el portapapeles falla, abre el correo.
+                navigator.clipboard
+                  .writeText(data.email)
+                  .catch(() => (location.href = `mailto:${data.email}`)),
+              )}
             >
               {t("copyEmail")}
             </Command.Item>

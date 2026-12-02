@@ -6,7 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { casesFor } from "@/lib/content";
 import { personJsonLd } from "@/lib/jsonld";
-import { SITE_URL, alternates } from "@/lib/seo";
+import { SITE_URL, pageMetadata } from "@/lib/seo";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MainContent } from "@/components/layout/MainContent";
@@ -44,17 +44,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getTranslations("meta"), getLocale()]);
   return {
     metadataBase: SITE_URL,
-    title: t("title"),
-    description: t("description"),
-    alternates: alternates(locale),
-    openGraph: {
-      type: "website",
-      siteName: t("title"),
+    ...pageMetadata({
+      locale,
       title: t("title"),
       description: t("description"),
-      locale,
-    },
-    twitter: { card: "summary_large_image" },
+    }),
   };
 }
 

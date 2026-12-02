@@ -82,6 +82,9 @@ jobs:
         with:
           name: build
       - run: pnpm dlx @lhci/cli@0.15.1 autorun
+      # Móvil (perfil por defecto de Lighthouse): así llega la mayoría desde LinkedIn.
+      # shortcut: rendimiento móvil solo avisa; pasarlo a "error" cuando el CI muestre ≥ 0.9 estable.
+      - run: pnpm dlx @lhci/cli@0.15.1 autorun --config=lighthouserc.mobile.json
 
   links:
     needs: check
