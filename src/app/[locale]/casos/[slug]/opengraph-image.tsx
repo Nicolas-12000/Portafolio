@@ -25,9 +25,10 @@ export default async function Image({
   return ogCard({
     title: item?.title ?? FULL_NAME,
     // Nombres largos (RedSalud Andina) bajan de tamaño para caber en una línea.
-    size: !item ? 64 : item.title.length > 10 ? 104 : 140,
+    size: !item ? 68 : item.title.length > 10 ? 104 : 140,
     lead: item?.oneLiner,
     name: FULL_NAME,
+    label: meta("ogLabel"),
     role: meta("jobTitle"),
   });
 }

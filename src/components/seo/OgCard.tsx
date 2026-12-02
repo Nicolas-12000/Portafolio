@@ -20,17 +20,20 @@ const INK = {
 const fonts = Promise.all([
   readFile(join(process.cwd(), "assets/fonts/Literata-Regular.ttf")),
   readFile(join(process.cwd(), "assets/fonts/Literata-Italic.ttf")),
+  readFile(join(process.cwd(), "assets/fonts/JetBrainsMono-Regular.ttf")),
+  readFile(join(process.cwd(), "assets/fonts/InstrumentSans-Regular.ttf")),
 ]);
 
 /**
- * Vista previa al compartir (WhatsApp, LinkedIn, Slack). Se ve como el hero:
- * titular grande en Literata, segunda línea en cursiva, y abajo nombre, rol y logo.
+ * Vista previa al compartir (WhatsApp, LinkedIn, Slack). Arriba logo y etiqueta mono; al centro
+ * el titular en Literata; abajo el nombre (lo más visible después del titular) y el rol.
  */
 export async function ogCard({
   title,
   titleEm,
-  size = 64,
+  size = 68,
   lead,
+  label,
   name,
   role,
 }: {
@@ -40,10 +43,12 @@ export async function ogCard({
   size?: number;
   /** Línea secundaria bajo el titular (casos). */
   lead?: string;
+  /** Etiqueta mono de arriba a la derecha. */
+  label: string;
   name: string;
   role: string;
 }) {
-  const [regular, italic] = await fonts;
+  const [regular, italic, mono, sans] = await fonts;
   // Satori no tiene texto en línea con varios estilos: se arma palabra por palabra para que el
   // punto final (en acento, como en el sitio) quede pegado a la última palabra al partir líneas.
   const line = (text: string, dot: boolean, italic = false) => {
@@ -78,8 +83,7 @@ export async function ogCard({
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
-        padding: "80px 80px 64px",
+        padding: "72px 72px 64px",
         background: INK.bg,
         color: INK.text,
         fontFamily: "Literata",
@@ -88,12 +92,35 @@ export async function ogCard({
       <div
         style={{
           display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <svg viewBox={LOGO_VIEWBOX} width={84} height={50}>
+          <path fill={INK.text} d={LOGO_PATH} />
+          <circle cx="1204.7" cy="-62" r="62" fill={INK.accent} />
+        </svg>
+        <div
+          style={{
+            fontFamily: "JetBrains Mono",
+            fontSize: 20,
+            letterSpacing: "0.2em",
+            textTransform: "uppercase",
+            color: INK.text3,
+          }}
+        >
+          {label.split(" · ").join("  ·  ")}
+        </div>
+      </div>
+
+      <div
+        style={{
+          display: "flex",
           flexDirection: "column",
           justifyContent: "center",
           flexGrow: 1,
-          paddingBottom: 40,
           fontSize: size,
-          lineHeight: 1.1,
+          lineHeight: 1.12,
           letterSpacing: "-0.01em",
         }}
       >
@@ -102,7 +129,7 @@ export async function ogCard({
         {lead && (
           <div
             style={{
-              marginTop: 28,
+              marginTop: 24,
               fontSize: 32,
               lineHeight: 1.3,
               fontStyle: "italic",
@@ -118,20 +145,22 @@ export async function ogCard({
       <div
         style={{
           display: "flex",
-          alignItems: "flex-end",
+          alignItems: "baseline",
           justifyContent: "space-between",
-          paddingTop: 36,
+          paddingTop: 32,
           borderTop: `1px solid ${INK.line}`,
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <div style={{ fontSize: 34 }}>{name}</div>
-          <div style={{ fontSize: 28, color: INK.text3 }}>{role}</div>
+        <div style={{ fontSize: 40 }}>{name}</div>
+        <div
+          style={{
+            fontFamily: "Instrument Sans",
+            fontSize: 24,
+            color: INK.text3,
+          }}
+        >
+          {role}
         </div>
-        <svg viewBox={LOGO_VIEWBOX} width={128} height={76}>
-          <path fill={INK.text} d={LOGO_PATH} />
-          <circle cx="1204.7" cy="-62" r="62" fill={INK.accent} />
-        </svg>
       </div>
     </div>,
     {
@@ -139,6 +168,8 @@ export async function ogCard({
       fonts: [
         { name: "Literata", data: regular, style: "normal", weight: 400 },
         { name: "Literata", data: italic, style: "italic", weight: 400 },
+        { name: "JetBrains Mono", data: mono, style: "normal", weight: 400 },
+        { name: "Instrument Sans", data: sans, style: "normal", weight: 400 },
       ],
     },
   );

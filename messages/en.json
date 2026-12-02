@@ -2,7 +2,8 @@
   "meta": {
     "title": "Nicolás Alejandro García Pasmiño · Software Engineer",
     "description": "Nicolás Alejandro García Pasmiño, backend software engineer in cloud and security. Case studies of systems that hold up on their worst day.",
-    "jobTitle": "Software Engineer"
+    "jobTitle": "Software Engineer",
+    "ogLabel": "Cloud · Security"
   },
   "header": {
     "name": "Nicolás García",
