@@ -31,7 +31,7 @@ const fonts = Promise.all([
 export async function ogCard({
   title,
   titleEm,
-  size = 68,
+  size = 64,
   lead,
   label,
   name,
