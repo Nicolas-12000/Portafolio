@@ -40,6 +40,7 @@ describe("SEO", () => {
     expect(Object.keys(sitemapEntries(cases)[0].alternates.languages)).toEqual([
       "es",
       "en",
+      "x-default",
     ]);
   });
 

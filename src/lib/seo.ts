@@ -33,6 +33,9 @@ export function alternates(locale: Locale, path = ""): Metadata["alternates"] {
   };
 }
 
+// Open Graph pide idioma_PAÍS (ogp.me/#optional).
+const OG_LOCALE: Record<Locale, string> = { es: "es_ES", en: "en_US" };
+
 /** Metadatos de una página. Next reemplaza `openGraph` y `twitter` enteros en cada segmento, así que van completos aquí. */
 export function pageMetadata(args: {
   locale: Locale;
@@ -58,7 +61,7 @@ export function pageMetadata(args: {
       title,
       description,
       url: localePath(locale, path),
-      locale,
+      locale: OG_LOCALE[locale],
       ...images,
     },
     twitter: { card: "summary_large_image", title, description, ...images },

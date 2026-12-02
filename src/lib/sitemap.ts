@@ -17,9 +17,11 @@ export function sitemapEntries(cases: readonly Case[]) {
     routing.locales.map((locale) => ({
       url: url(locale, path),
       alternates: {
-        languages: Object.fromEntries(
-          routing.locales.map((l) => [l, url(l, path)]),
-        ),
+        // Igual que el hreflang del HTML (`alternates` en seo.ts).
+        languages: {
+          ...Object.fromEntries(routing.locales.map((l) => [l, url(l, path)])),
+          "x-default": url(routing.defaultLocale, path),
+        },
       },
     })),
   );
