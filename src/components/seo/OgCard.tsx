@@ -31,7 +31,7 @@ const fonts = Promise.all([
 export async function ogCard({
   title,
   titleEm,
-  size = 64,
+  size = 70,
   lead,
   label,
   name,
@@ -58,7 +58,7 @@ export async function ogCard({
         style={{
           display: "flex",
           flexWrap: "wrap",
-          columnGap: Math.round(size * 0.24),
+          columnGap: Math.round(size * 0.2),
           fontStyle: italic ? "italic" : "normal",
         }}
       >
@@ -121,7 +121,7 @@ export async function ogCard({
           flexGrow: 1,
           fontSize: size,
           lineHeight: 1.12,
-          letterSpacing: "-0.01em",
+          letterSpacing: "-0.025em",
         }}
       >
         {line(title, !titleEm)}
