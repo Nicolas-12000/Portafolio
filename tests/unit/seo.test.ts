@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Case } from "@/lib/content";
 import { caseJsonLd, knowsAbout, resumeJson } from "@/lib/jsonld";
 import { llmsText } from "@/lib/llms";
+import { pageMetadata } from "@/lib/seo";
 import { sitemapEntries } from "@/lib/sitemap";
 
 const make = (slug: string, stack: string[], locale: "es" | "en" = "es") =>
@@ -40,6 +41,25 @@ describe("SEO", () => {
       "es",
       "en",
     ]);
+  });
+
+  it("pageMetadata no pone `images` si no se pide (anularía el opengraph-image del archivo)", () => {
+    const own = pageMetadata({
+      locale: "en",
+      title: "t",
+      description: "d",
+      path: "/casos/a",
+    });
+    expect(own.openGraph).not.toHaveProperty("images");
+    expect(own.twitter).not.toHaveProperty("images");
+    expect(own.openGraph).toMatchObject({ url: "/en/casos/a", title: "t" });
+    const reused = pageMetadata({
+      locale: "es",
+      title: "t",
+      description: "d",
+      image: "/es/opengraph-image",
+    });
+    expect(reused.openGraph).toHaveProperty("images");
   });
 
   it("caseJsonLd omite el repo si no existe", () => {
