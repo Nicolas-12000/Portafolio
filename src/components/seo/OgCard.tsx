@@ -15,13 +15,12 @@ const INK = {
   accent: "#E8364F",
 };
 
-// next/og no lee woff2: Literata en TTF (OFL, Google Fonts). Rutas literales para que
-// el trazado de archivos de Next las incluya en la función desplegada.
-const fonts = () =>
-  Promise.all([
-    readFile(join(process.cwd(), "assets/fonts/Literata-Regular.ttf")),
-    readFile(join(process.cwd(), "assets/fonts/Literata-Italic.ttf")),
-  ]);
+// next/og no lee woff2: Literata en TTF (OFL, Google Fonts). Se lee al cargar el módulo, como en
+// la guía de Next: leerla dentro de la petición vuelve dinámica la imagen y deja de generarse en el build.
+const fonts = Promise.all([
+  readFile(join(process.cwd(), "assets/fonts/Literata-Regular.ttf")),
+  readFile(join(process.cwd(), "assets/fonts/Literata-Italic.ttf")),
+]);
 
 /**
  * Vista previa al compartir (WhatsApp, LinkedIn, Slack). Se ve como el hero:
@@ -44,7 +43,7 @@ export async function ogCard({
   name: string;
   role: string;
 }) {
-  const [regular, italic] = await fonts();
+  const [regular, italic] = await fonts;
   // Satori no tiene texto en línea con varios estilos: se arma palabra por palabra para que el
   // punto final (en acento, como en el sitio) quede pegado a la última palabra al partir líneas.
   const line = (text: string, dot: boolean, italic = false) => {
