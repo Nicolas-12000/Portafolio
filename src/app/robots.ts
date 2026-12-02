@@ -11,7 +11,13 @@ const TRAINING_BOTS = [
   "CCBot", // Common Crawl
   "meta-externalagent", // Meta
   "Bytespider", // ByteDance
+  "anthropic-ai", // Anthropic, token anterior a ClaudeBot
+  "cohere-ai", // Cohere
+  "Diffbot", // Diffbot, datos para modelos
+  "omgili", // Webz.io, datos para modelos
 ];
+// Se dejan permitidos a propósito: OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User,
+// PerplexityBot y Perplexity-User. Buscan o leen la página cuando alguien pregunta; no entrenan.
 
 export default function robots(): MetadataRoute.Robots {
   return {
