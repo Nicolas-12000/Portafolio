@@ -31,7 +31,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       # Caché incremental de Next (recomendada en su guía de CI).
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .next/cache
           key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**', 'content/**', 'messages/**') }}
