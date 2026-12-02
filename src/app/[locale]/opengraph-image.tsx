@@ -26,6 +26,7 @@ export default async function Image({
     title: hero("title"),
     titleEm: hero("titleEm"),
     name: FULL_NAME,
+    label: meta("ogLabel"),
     role: meta("jobTitle"),
   });
 }
