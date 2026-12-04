@@ -1,9 +1,11 @@
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { profile } from "@site/content/profile";
 import { Logo } from "@/components/brand/Logo";
 import { HomeSectionLink } from "@/components/home/HomeSectionLink";
+import { casesFor } from "@/lib/content";
 import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
 import { GithubIcon, LinkedinIcon, MailIcon } from "@/components/ui/icons";
 import { Container } from "./Container";
@@ -20,6 +22,9 @@ const tip =
 export async function Footer() {
   const t = await getTranslations("footer");
   const { email, links } = profile;
+  const caseTitles = Object.fromEntries(
+    casesFor((await getLocale()) as Locale).map((c) => [c.slug, c.title]),
+  );
   const social = [
     { key: "linkedin", href: links.linkedin, Icon: LinkedinIcon },
     { key: "github", href: links.github, Icon: GithubIcon },
@@ -58,7 +63,7 @@ export async function Footer() {
             </p>
           }
         >
-          <FooterLead />
+          <FooterLead caseTitles={caseTitles} />
         </Suspense>
         {/* Móvil y tablet: correo como botón y redes como íconos al lado. */}
         <div className="flex items-center gap-3 lg:hidden">
