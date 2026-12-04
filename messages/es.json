@@ -107,6 +107,7 @@
     "copied": "Copiado",
     "links": "Enlaces de contacto",
     "caseQuestion": "¿Tienes un problema parecido?",
+    "subject": "Sobre el caso {case}",
     "copyEmail": "Copiar correo",
     "linkedin": "LinkedIn",
     "github": "GitHub",
