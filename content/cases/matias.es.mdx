@@ -1,0 +1,110 @@
+---
+title: "M.A.T.I.A.S."
+fullName: "Monitor de Avance para Tu Intensidad, Aproximaciones y Series"
+oneLiner: "App de entrenamiento de fuerza que funciona sin señal y sugiere el peso de cada serie."
+year: 2026
+role: "Proyecto personal, de la idea a la nube"
+stack:
+  [
+    "Next.js",
+    "TypeScript",
+    "Java 21",
+    "Spring Boot",
+    "Spring Modulith",
+    "AWS Lambda",
+    "Aurora DSQL",
+    "Terraform",
+  ]
+tone: calma
+art: barbell
+featured: true
+order: 2
+links:
+  repo: https://github.com/Nicolas-12000/matias
+  app: https://matias.amplify.app
+summary: "App de entrenamiento de fuerza que funciona sin señal y sugiere qué peso levantar en cada serie. Está en producción en AWS desde diciembre de 2026 y lleva el nombre de Matías, un caniche blanco."
+---
+
+## El problema
+
+Estás entre dos series, cansado y sin señal, tratando de recordar cuánto levantaste la semana pasada. Como no te acuerdas, repites el mismo peso o pones uno al azar, y al cabo de unos meses ya no sabes si de verdad avanzaste.
+
+A mí me gusta el gimnasio, así que decidí construir algo que se acordara por mí.
+
+## La solución
+
+Cuando abres el entreno, M.A.T.I.A.S. ya tiene un peso sugerido para cada serie, pensado con los discos y las mancuernas que hay en tu gimnasio. Si te sirve, lo guardas con un toque y sigues entrenando. Y si no hay señal no pasa nada, porque todo queda primero en el celular y se sincroniza después.
+
+<Screens label="FIG_01 · la app con datos de ejemplo">
+  <Screen
+    src="/cases/matias-hoy.webp"
+    width={640}
+    height={1385}
+    alt="Pantalla Hoy: press de banca con barra, con tres aproximaciones y las series efectivas, cada una con su peso y sus repeticiones sugeridas, y un botón para guardar la primera."
+  />
+  <Screen
+    src="/cases/matias-progreso.webp"
+    width={640}
+    height={1385}
+    alt="Pantalla Progreso: semanas cumplidas, entrenos y series de las últimas 12 semanas, y una gráfica con la tendencia de la fuerza."
+  />
+  <Screen
+    src="/cases/matias-huella.webp"
+    width={640}
+    height={1385}
+    alt="Pantalla Tus Huellas: una imagen para compartir, una huella de perro hecha con puntos a partir de los entrenos de la persona, con el botón para descargarla."
+  />
+</Screens>
+
+## Las decisiones
+
+Todo partió del lugar donde se usa. En un gimnasio la red falla justo cuando la necesitas, de modo que las pantallas leen de una base de datos en el celular y ahí mismo se calculan las sugerencias. El precio fue un cliente mucho más complejo, que tiene que saber quién gana cuando dos dispositivos cambian lo mismo. Cada cambio viaja además con su propio ID, para que un reintento no termine guardando la misma serie dos veces.
+
+La otra condición fue el dinero, porque quería que mantenerla costara 0 dólares. Por eso vive en las capas gratis de AWS y se apaga sola antes de salirse de ellas. Renuncié a que la API esté siempre disponible, aunque la app sigue funcionando sin ella.
+
+Con ese presupuesto, los microservicios sobraban. Preferí un solo despliegue en Java, dividido en módulos que no se meten en lo del otro. Mantener esa división resultó más difícil de lo que pensaba.
+
+## La IA y los límites
+
+Usé IA para construir la app y me tocó ponerle límites, porque varias veces se pasó por encima de la arquitectura. Si le quedaba más fácil usar algo interno de otro módulo, lo usaba, y como el código igual funcionaba, a simple vista parecía bien.
+
+Lo que la frenó fue una prueba automática. Spring Modulith revisa los límites entre módulos, así que cuando se los saltaba la prueba fallaba y tocaba corregir. Con la optimización pasó algo parecido, porque si yo no la pedía, casi ni la tenía en cuenta.
+
+De ahí salió mi forma de trabajar con ella. Las pruebas son el arnés, así que la IA puede avanzar rápido porque hay algo que la sostiene cuando se equivoca. Hoy son unas 800 entre la API y la web, y corren en GitHub Actions con cada cambio, junto con la revisión de tipos, el contrato de la API y el análisis de seguridad. En el motor que sugiere los pesos fui un paso más allá, con pruebas de mutación que dañan el código a propósito para comprobar que alguna prueba se dé cuenta.
+
+Además, el análisis de seguridad se repite todos los días aunque nadie toque el código, porque una dependencia que hoy está bien puede amanecer con una vulnerabilidad. Si algo falla, prefiero enterarme por una prueba y no por quien está en el gimnasio.
+
+## Un despliegue terco
+
+Con la app lista llegó el momento de subirla. El primer despliegue creó todo en AWS, pero la comprobación final falló, y volvió a fallar hasta completar 6 veces.
+
+Lo fácil habría sido subirle la memoria o el tiempo de espera. Sin embargo, en los registros se veía que el tráfico llegaba antes de tiempo. Java tarda en arrancar, y para evitar esa espera uso SnapStart, que guarda una copia de la aplicación ya iniciada. El problema era que las peticiones entraban cuando esa copia todavía no estaba lista.
+
+Al final bastó con que el despliegue esperara a que terminara, sin gastar un recurso más.
+
+## El resultado
+
+La app está en producción desde el 26 de diciembre de 2026 y cualquiera puede entrar y entrenar con ella sin crear una cuenta, porque en ese caso los datos se quedan en su navegador. La cuenta sirve para sincronizar, y por ahora la tienen 5 personas invitadas, ya que así controlo cuánto se usa Lambda.
+
+La espera de Java también bajó. En las mediciones del primer día en AWS, arrancar la API de cero toma 9,3 segundos de mediana (12 muestras), mientras que restaurar la copia toma 1,1 (3 muestras). Ya en marcha, una petición normal responde en 26 milisegundos (mediana de 48 muestras).
+
+Hoy es una app pequeña, pero quise saber si aguantaría crecer. En mi computador, con 214.000 series guardadas, enviar 100 cambios tarda 66 milisegundos (p95).
+
+<Callout tone="limit">
+  Las cifras de AWS son del primer día y con poco tráfico, así que van a
+  cambiar. Y como la prioridad es no gastar, ante un ataque grande la API se
+  apaga hasta que yo la reactive.
+</Callout>
+
+## Qué haría distinto
+
+Pondría en pruebas las reglas que de verdad importan, y lo haría desde el primer día. Al principio me confié de las instrucciones que le daba a la IA, hasta que entendí que una instrucción se puede pasar por alto y una prueba que falla no.
+
+## Mi parte
+
+Como es un proyecto personal, me tocó pasar por todo, desde el motor de entrenamiento y la web hasta la API y la infraestructura. El código se puede leer en GitHub, con una licencia (PolyForm Noncommercial) que no permite el uso comercial.
+
+## Documentos
+
+- [Decisiones de arquitectura](https://github.com/Nicolas-12000/matias/tree/main/docs/adr)
+- [Arquitectura](https://github.com/Nicolas-12000/matias/blob/main/docs/architecture.md)

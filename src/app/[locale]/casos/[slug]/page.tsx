@@ -65,7 +65,7 @@ async function CasePageContent({ params }: { params: CaseRouteParams }) {
   const next = nextCase(locale, item.slug);
   const links = [
     { href: item.links.repo, label: t("repo") },
-    { href: item.links.demo, label: t("demo") },
+    { href: item.links.app, label: t("app") },
   ].filter((l) => l.href);
 
   return (
@@ -102,7 +102,8 @@ async function CasePageContent({ params }: { params: CaseRouteParams }) {
                   className="size-14 text-fg-2 sm:size-18 lg:size-22"
                 />
                 <h1 className="font-serif text-section text-fg">
-                  {item.title}
+                  {/* M.A.T.I.A.S. ya termina en punto: el del diseño lo reemplaza. */}
+                  {item.title.replace(/\.$/, "")}
                   <span className="text-accent">.</span>
                 </h1>
               </div>

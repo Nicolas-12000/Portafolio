@@ -32,7 +32,7 @@
     "label": "Backend · Nube · Seguridad",
     "title": "Software que se mantiene en pie,",
     "titleEm": "incluso en su peor día.",
-    "lead": "Soy Nicolás, ingeniero de software con foco en backend, nube y seguridad. Construyo productos a partir de cómo trabaja la gente que los va a usar.",
+    "lead": "Soy Nicolás, ingeniero de software con foco en backend, nube y seguridad. Resuelvo problemas entendiendo primero cómo trabajan las personas, y con eso construyo productos que de verdad les ayuden.",
     "primary": "Ver los casos",
     "secondary": "Conóceme",
     "fig": {
@@ -117,7 +117,7 @@
     "breadcrumb": "Ruta de navegación",
     "cases": "Casos",
     "repo": "Repositorio",
-    "demo": "Demo",
+    "app": "Abrir la app",
     "toc": "En esta página",
     "decision": "Decisión",
     "limit": "Límite",

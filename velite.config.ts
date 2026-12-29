@@ -16,13 +16,21 @@ const cases = {
       role: s.string(),
       stack: s.array(s.string()).max(8),
       tone: s.enum(["vino", "papel", "calma", "neutro", "rojo"]),
-      art: s.enum(["rings", "doc", "chain", "waves", "grid", "nodes"]),
+      art: s.enum([
+        "bag",
+        "barbell",
+        "moto",
+        "doc",
+        "compiler",
+        "pitaya",
+        "andes",
+      ]),
       featured: s.boolean().default(false),
       order: s.number(),
       links: s
         .object({
           repo: s.string().url().optional(),
-          demo: s.string().url().optional(),
+          app: s.string().url().optional(),
         })
         .default({}),
       summary: s.string().max(280),

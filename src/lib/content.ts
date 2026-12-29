@@ -3,7 +3,7 @@ import type { Locale } from "@/i18n/routing";
 
 export type { Case };
 
-export const MAX_FEATURED = 6;
+export const MAX_FEATURED = 7;
 
 const byOrder = (a: Case, b: Case) => a.order - b.order;
 
@@ -15,7 +15,7 @@ export function casesFor(
   return source.filter((c) => c.locale === locale).sort(byOrder);
 }
 
-/** Casos de la portada: `featured`, por `order`, máximo 6. */
+/** Casos de la portada: `featured`, por `order`, máximo MAX_FEATURED. */
 export function featuredCases(
   locale: Locale,
   source: readonly Case[] = allCases,

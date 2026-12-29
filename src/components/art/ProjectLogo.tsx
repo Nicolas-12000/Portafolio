@@ -7,11 +7,25 @@ const petal = "M32 22C26 16 27 10 32 4C37 10 38 16 32 22Z";
 const logos: Record<string, React.ReactNode> = {
   cfarma: (
     <>
-      <path
-        pathLength={1}
-        d="M32 5C32 5 13 27 13 40A19 19 0 0 0 51 40C51 27 32 5 32 5Z"
-      />
-      <path pathLength={1} d="M32 33V47M25 40H39" stroke={A} />
+      <path pathLength={1} d="M32 4V10" />
+      <rect pathLength={1} x="15" y="10" width="34" height="38" rx="7" />
+      <path pathLength={1} d="M32 48V60" />
+      <path pathLength={1} d="M32 21V37M24 29H40" stroke={A} />
+    </>
+  ),
+  // Huella: los dedos arriba y una mancuerna como almohadilla.
+  matias: (
+    <>
+      <g fill={A} fillOpacity=".25" stroke={A}>
+        <ellipse pathLength={1} cx="11" cy="24" rx="4" ry="5.5" />
+        <ellipse pathLength={1} cx="25" cy="13" rx="4" ry="6" />
+        <ellipse pathLength={1} cx="39" cy="13" rx="4" ry="6" />
+        <ellipse pathLength={1} cx="53" cy="24" rx="4" ry="5.5" />
+      </g>
+      <path pathLength={1} d="M24 45H40" />
+      <rect pathLength={1} x="16" y="33" width="8" height="24" rx="3" />
+      <rect pathLength={1} x="40" y="33" width="8" height="24" rx="3" />
+      <path pathLength={1} d="M10 40V50M54 40V50" />
     </>
   ),
   nitida: (

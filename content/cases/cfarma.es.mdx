@@ -1,45 +1,49 @@
 ---
 title: "Cfarma"
 fullName: "Módulo CPM · Central de Mezclas"
-oneLiner: "Desarrollé completo el módulo de la central de mezclas de Cfarma."
+oneLiner: "Una central de mezclas que pasó de muchos libros de Excel a un solo sistema."
 year: 2026
-role: "A cargo del desarrollo completo del módulo"
+role: "Del soporte a construir el módulo completo"
 stack: ["MySQL", "NestJS", "React"]
 tone: vino
-art: rings
+art: bag
 featured: true
 order: 1
-summary: "Cfarma ya tenía un software con varios módulos. Me encargaron uno nuevo y completo, CPM (Central de Mezclas), para un área que preparaba sueros y mezclas intravenosas con hojas de Excel. Lo construí desde cero, de principio a fin."
+summary: "Llegué a Cfarma para corregir errores sencillos de su software y terminé construyendo, desde cero, el módulo de su central de mezclas, un área que prepara medicamentos para cada paciente y que llevaba todo su proceso en Excel."
 ---
 
 ## El problema
 
-Cfarma ya usaba su propio software para el resto de la operación, pero la central de mezclas seguía fuera de él. Preparaba sueros y mezclas intravenosas con hojas de Excel y con la memoria de cada persona. No había un registro único de qué se preparó, con qué insumos y quién lo hizo. En una central de mezclas, esa trazabilidad es lo que permite responder cuando algo sale mal.
+Detrás de cada bolsa que sale de una central de mezclas hay un paciente esperándola. Si un día alguien pregunta qué llevaba esa bolsa, de qué lote salió y quién la revisó, la respuesta no puede tardar.
 
-## Las restricciones
+En Cfarma esa respuesta existía, aunque estaba repartida en muchos libros de Excel. Con ellos llevaban todo el proceso, desde que llegaba la solicitud hasta que se entregaba la mezcla. El resto de la operación ya trabajaba en el software de la empresa, mientras que la central seguía por fuera, pasándose archivos difíciles de compartir y todavía más difíciles de auditar.
 
-- Cuatro meses, de agosto a noviembre de 2026, incluidas las pruebas con el equipo antes de salir a producción.
-- Un solo desarrollador para todo el módulo: datos, API e interfaz.
-- Un módulo nuevo dentro de un software que ya estaba en uso, sin interrumpir lo que funcionaba.
-- La preparación está sujeta a normativa sanitaria que, por confidencialidad del cliente, no detallo aquí.
+## Cómo llegué
 
-## Las decisiones
+Yo no entré a resolver eso. Entré como apoyo, a corregir errores sencillos del software que ya usaban, y con el tiempo me fueron confiando cosas más grandes, hasta que la tarea dejó de ser un arreglo y pasó a ser un módulo entero. Era el de la central de mezclas y había que construirlo desde cero.
 
-- **Entender antes de modelar.** Empecé por ver cómo trabaja cada persona de la central, porque sabía que los requerimientos iban a cambiar. Y cambiaron.
-- **Llevar la central al sistema, no rehacer su Excel.** Reemplazar una hoja por otra solo movía el problema de lugar. En CPM, la preparación y su registro viven en el mismo flujo, así que la trazabilidad no depende de que alguien se acuerde de anotarla.
+Tenía cuatro meses, de agosto a noviembre de 2026, y era el único desarrollador del módulo. Además, el software estaba en uso, así que nada de lo que yo hiciera podía interrumpir a los demás.
 
-## La arquitectura
+## Lo que encontré
 
-CPM es un módulo completo del software de Cfarma, organizado como un monolito modular: base de datos MySQL, API en NestJS e interfaz en React. Es software de un cliente, así que no publico más detalle que ese.
+Ya había requerimientos escritos y lo más cómodo era seguirlos al pie de la letra. Aun así, antes de diseñar quise ver cómo trabajaba cada persona de la central, porque sospechaba que el papel no lo contaba todo. Y así fue, los requerimientos cambiaron.
+
+También entendí que copiar sus hojas de Excel en una página web solo iba a mover el problema de lugar. Lo que hacía falta era que preparar y registrar fueran una misma cosa, para que nadie tuviera que acordarse de anotar después.
+
+## Lo que construí
+
+El módulo acompaña cada preparación de principio a fin, y cubre los medicamentos estériles, la nutrición parenteral y el reempaque.
+
+La nutrición es donde mejor se nota el cambio. Cuando se preparan varias bolsas seguidas, los lotes y las revisiones de la jornada son los mismos, de modo que ahora se registran una sola vez y el sistema los copia a todas.
+
+Como en el proceso intervienen varias personas, la pantalla le muestra a cada quien lo que le toca, mientras que el servidor comprueba que de verdad pueda hacerlo. Así queda claro quién firmó cada paso.
+
+Por dentro es un monolito modular con MySQL, NestJS y React, con 185 pruebas de backend. No cuento más detalles porque es software de un cliente y la preparación está sujeta a normativa sanitaria.
 
 ## El resultado
 
-En producción desde noviembre de 2026, usado por el equipo de la central. Capacité a 5 de sus integrantes.
+El módulo está en producción desde noviembre de 2026 y lo usa el equipo de la central, después de que capacité a 5 de sus integrantes. Yo lo sigo acompañando hasta enero de 2027. Lo que antes había que buscar entre archivos hoy sale en un PDF, por orden o por periodo, listo para una auditoría.
 
 ## Qué haría distinto
 
-Al llegar me confié de requerimientos que ya estaban escritos. Debí escuchar más a quienes usan el sistema desde el primer día, porque varias de esas decisiones previas no reflejaban cómo se trabaja de verdad en la central.
-
-## Mi parte
-
-Desarrollo completo del módulo CPM: datos, API e interfaz. No hay repositorio público porque el código es del cliente.
+Aunque quise entender primero, al llegar me confié de más en lo que ya estaba escrito. Varias de esas decisiones no reflejaban cómo se trabaja de verdad en la central, y lo habría visto antes si desde el primer día hubiera escuchado más a quienes iban a usar el sistema.

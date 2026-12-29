@@ -1,0 +1,110 @@
+---
+title: "M.A.T.I.A.S."
+fullName: "Monitor de Avance para Tu Intensidad, Aproximaciones y Series"
+oneLiner: "A strength training app that works without signal and suggests the weight for every set."
+year: 2026
+role: "Personal project, from idea to cloud"
+stack:
+  [
+    "Next.js",
+    "TypeScript",
+    "Java 21",
+    "Spring Boot",
+    "Spring Modulith",
+    "AWS Lambda",
+    "Aurora DSQL",
+    "Terraform",
+  ]
+tone: calma
+art: barbell
+featured: true
+order: 2
+links:
+  repo: https://github.com/Nicolas-12000/matias
+  app: https://matias.amplify.app
+summary: "A strength training app that works without signal and suggests what to lift on every set. It has been live on AWS since December 2026 and is named after Matías, a white toy poodle."
+---
+
+## The problem
+
+You are between sets, tired and without signal, trying to remember what you lifted last week. You can’t, so you repeat the same weight or guess one, and a few months later you no longer know whether you really improved.
+
+I like the gym, so I decided to build something that would remember for me.
+
+## The solution
+
+When you open your workout, M.A.T.I.A.S. already has a suggested weight for every set, based on the plates and dumbbells your gym has. If it works for you, one tap saves it and you keep training. Losing signal doesn’t matter either, because everything is stored on the phone first and synced later.
+
+<Screens label="FIG_01 · the app with sample data (in Spanish)">
+  <Screen
+    src="/cases/matias-hoy.webp"
+    width={640}
+    height={1385}
+    alt="Today screen: barbell bench press with three warm-ups and the working sets, each with a suggested weight and reps, and a button to save the first one."
+  />
+  <Screen
+    src="/cases/matias-progreso.webp"
+    width={640}
+    height={1385}
+    alt="Progress screen: weeks met, workouts and sets over the last 12 weeks, and a chart with the strength trend."
+  />
+  <Screen
+    src="/cases/matias-huella.webp"
+    width={640}
+    height={1385}
+    alt="Huellas screen: an image to share, a paw print made of dots from the person’s own workouts, with a download button."
+  />
+</Screens>
+
+## The decisions
+
+It all started from where the app is used. In a gym the network fails right when you need it, so the screens read from a database on the phone, and suggestions are calculated there too. The price was a much more complex client, one that has to know who wins when two devices change the same thing. Every change also travels with its own ID, so a retry never saves the same set twice.
+
+The other condition was money, because I wanted it to cost 0 dollars to run. That’s why it lives in the AWS free tiers and turns itself off before leaving them. I gave up having the API always available, although the app keeps working without it.
+
+On that budget, microservices were too much. I chose a single Java deployment, split into modules that stay out of each other’s business. Keeping them apart turned out to be harder than I thought.
+
+## AI and its limits
+
+I used AI to build the app and had to set limits for it, because several times it went right over the architecture. If reaching into another module’s internals was easier, it did, and since the code still worked, it looked fine at first glance.
+
+What stopped it was an automated test. Spring Modulith checks the borders between modules, so whenever the AI crossed one, the test failed and it had to be fixed. Something similar happened with optimization, which it barely considered unless I asked.
+
+That shaped the way I work with it. The tests are the harness, so the AI can move fast because something holds it when it slips. There are around 800 of them today across the API and the web app, and they run on GitHub Actions with every change, together with type checks, the API contract and security analysis. For the engine that suggests the weights I went one step further, with mutation tests that break the code on purpose to check that some test notices.
+
+The security analysis also runs every day even if nobody touches the code, because a dependency that is fine today can wake up with a vulnerability. If something breaks, I’d rather hear it from a test than from someone at the gym.
+
+## A stubborn deploy
+
+With the app ready, it was time to ship it. The first deployment created everything on AWS, but the final check failed, and kept failing until it had done so 6 times.
+
+The easy move would have been to raise the memory or the timeout. The logs, however, showed traffic arriving too early. Java is slow to start, and to avoid that wait I use SnapStart, which keeps a copy of the application already started. Requests were coming in before that copy was ready.
+
+In the end, it was enough to make the deployment wait for it, without spending a single extra resource.
+
+## The result
+
+The app has been live since December 26, 2026, and anyone can open it and train without creating an account, because in that case the data stays in their browser. An account is for syncing, and for now 5 invited people have one, since that lets me control how much Lambda is used.
+
+Java’s wait went down too. In the measurements from the first day on AWS, starting the API from zero takes a median of 9.3 seconds (12 samples), while restoring the copy takes 1.1 (3 samples). Once running, a regular request takes 26 milliseconds (median of 48 samples).
+
+It’s a small app today, but I wanted to know whether it could take growth. On my computer, with 214,000 stored sets, sending 100 changes takes 66 milliseconds (p95).
+
+<Callout tone="limit">
+  The AWS figures come from the first day, with little traffic, so they will
+  change. And since the priority is not to spend, a large attack turns the API
+  off until I turn it back on.
+</Callout>
+
+## What I would do differently
+
+I would put the rules that really matter into tests, and I would do it from day one. At first I trusted the instructions I gave the AI, until I understood that an instruction can be overlooked and a failing test can’t.
+
+## My part
+
+Since it’s a personal project, I got to work on everything, from the training engine and the web app to the API and the infrastructure. The code can be read on GitHub, under a license (PolyForm Noncommercial) that doesn’t allow commercial use.
+
+## Documents
+
+- [Architecture decisions](https://github.com/Nicolas-12000/matias/tree/main/docs/adr)
+- [Architecture](https://github.com/Nicolas-12000/matias/blob/main/docs/architecture.md)

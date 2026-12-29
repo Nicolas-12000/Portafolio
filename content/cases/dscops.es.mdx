@@ -15,12 +15,12 @@ stack:
     "GitHub Actions",
   ]
 tone: calma
-art: grid
+art: compiler
 featured: true
-order: 4
+order: 5
 links:
   repo: https://github.com/Jonar519/DSCOPS
-  demo: https://dscops.vercel.app
+  app: https://dscops.vercel.app
 summary: "DSCOPS es un compilador de un lenguaje declarativo propio. Describes servicios, bases de datos y dependencias una vez, y genera Docker Compose, Kubernetes, GitHub Actions y Terraform sin dejar pasar errores de seguridad."
 ---
 
@@ -49,6 +49,15 @@ Un pipeline en capas. El parser (Lark, LALR) produce un árbol de sintaxis liter
 - 10 reglas de seguridad.
 - Más de 160 pruebas con cobertura superior al 80 % y mypy estricto.
 - Un CI que valida sus propios ejemplos y artefactos. La imagen del propio proyecto pasa su regla de contenedor sin root.
+
+<Screens label="FIG_01 · el playground">
+  <Screen
+    src="/cases/dscops-playground.webp"
+    width={964}
+    height={690}
+    alt="Playground de DSCOPS: a la izquierda, el código de dos servicios con sus réplicas y secretos por referencia; a la derecha, el resultado sin errores ni advertencias y con las diez reglas de seguridad aprobadas."
+  />
+</Screens>
 
 ## Mi parte
 

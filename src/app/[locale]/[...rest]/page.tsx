@@ -9,6 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: `${t("title")} · ${FULL_NAME}`, robots: { index: false } };
 }
 
+// Solo da 404: sin esto, la validación de navegación instantánea (dev) trata el `notFound()` como error.
+export const instant = false;
+
 // Cualquier ruta desconocida dentro de un idioma muestra el 404 traducido.
 export default function CatchAll() {
   notFound();
