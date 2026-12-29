@@ -72,7 +72,7 @@ What stopped it was an automated test. Spring Modulith checks the borders betwee
 
 That shaped the way I work with it. The tests are the harness, so the AI can move fast because something holds it when it slips. There are around 800 of them today across the API and the web app, and they run on GitHub Actions with every change, together with type checks, the API contract and security analysis. For the engine that suggests the weights I went one step further, with mutation tests that break the code on purpose to check that some test notices.
 
-And every night, while nobody is watching, another batch throws odd data at the API, looks for vulnerabilities and simulates five people training at once next to an abusive client. If something breaks, I hear it from a test and not from someone at the gym.
+The security analysis also runs every day even if nobody touches the code, because a dependency that is fine today can wake up with a vulnerability. If something breaks, I’d rather hear it from a test than from someone at the gym.
 
 ## A stubborn deploy
 

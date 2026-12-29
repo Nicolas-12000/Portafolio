@@ -72,7 +72,7 @@ Lo que la frenó fue una prueba automática. Spring Modulith revisa los límites
 
 De ahí salió mi forma de trabajar con ella. Las pruebas son el arnés, así que la IA puede avanzar rápido porque hay algo que la sostiene cuando se equivoca. Hoy son unas 800 entre la API y la web, y corren en GitHub Actions con cada cambio, junto con la revisión de tipos, el contrato de la API y el análisis de seguridad. En el motor que sugiere los pesos fui un paso más allá, con pruebas de mutación que dañan el código a propósito para comprobar que alguna prueba se dé cuenta.
 
-Y cada noche, mientras nadie mira, otra tanda ataca la API con datos raros, busca vulnerabilidades y simula a cinco personas entrenando a la vez junto a un cliente abusivo. Si algo falla, me entero por la prueba y no por quien está en el gimnasio.
+Además, el análisis de seguridad se repite todos los días aunque nadie toque el código, porque una dependencia que hoy está bien puede amanecer con una vulnerabilidad. Si algo falla, prefiero enterarme por una prueba y no por quien está en el gimnasio.
 
 ## Un despliegue terco
 
