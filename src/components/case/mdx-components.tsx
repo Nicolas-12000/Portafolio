@@ -1,5 +1,4 @@
 import type { ComponentProps, ReactNode } from "react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Label } from "@/components/ui/Label";
 
@@ -63,18 +62,23 @@ function Screens({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function Screen(props: {
+// `<img>` y no `next/image`: el archivo ya viene optimizado y el componente sumaba JS a todos los casos.
+function Screen({
+  alt,
+  ...props
+}: {
   src: string;
   alt: string;
   width: number;
   height: number;
 }) {
-  // `unoptimized`: el archivo ya viene en su tamaño final y el sitio debe poder exportarse.
   return (
-    <Image
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
       {...props}
-      alt={props.alt}
-      unoptimized
+      alt={alt}
+      loading="lazy"
+      decoding="async"
       className="h-auto w-3/5 shrink-0 snap-start rounded-md border border-line only:w-full sm:w-0 sm:flex-1"
     />
   );
