@@ -15,13 +15,13 @@ stack:
     "Vercel",
   ]
 tone: rojo
-art: waves
+art: pitaya
 featured: true
-order: 5
+order: 6
 links:
   repo: https://github.com/Nicolas-12000/PITAYA
-  demo: https://pitaya-nine.vercel.app
-summary: "PITAYA analiza campañas de Facebook Ads para responder qué convierte, cuánto retorna, qué diferencias entre campañas son relevantes y cómo repartir el siguiente presupuesto. Es un proyecto de Minería de Datos con demo en vivo."
+  app: https://pitaya-nine.vercel.app
+summary: "PITAYA analiza campañas de Facebook Ads para responder qué convierte, cuánto retorna, qué diferencias entre campañas son relevantes y cómo repartir el siguiente presupuesto. Es un proyecto de Minería de Datos y está publicado."
 ---
 
 ## El problema
@@ -49,9 +49,18 @@ Un solo proyecto de Vercel con dos servicios: la interfaz en Next.js y la API en
 
 ## El resultado
 
-- Una demo pública con API documentada y página de estado.
+- La aplicación está publicada, con API documentada y página de estado.
 - En el escenario en vuelo, la regresión logística fue la mejor: ROC-AUC de 0,64 en prueba, frente a 0,54 del baseline.
 - ruff, mypy y pytest con cobertura de al menos 80 %, con la misma barra en GitHub Actions.
+
+<Screens label="FIG_01 · el resumen de campañas">
+  <Screen
+    src="/cases/pitaya-resumen.webp"
+    width={1280}
+    height={800}
+    alt="Resumen de PITAYA: retorno estimado, gasto, conversiones aprobadas y ROAS de tres campañas, con el costo por conversión de cada una y los cinco segmentos que más rinden."
+  />
+</Screens>
 
 <Callout tone="limit">
   La comparación entre campañas es observacional, porque el dataset no es un

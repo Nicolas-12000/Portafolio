@@ -1,45 +1,49 @@
 ---
 title: "Cfarma"
 fullName: "CPM module · Compounding Center"
-oneLiner: "I built, end to end, the module for Cfarma’s compounding center."
+oneLiner: "A compounding center that went from many Excel workbooks to a single system."
 year: 2026
-role: "In charge of the full development of the module"
+role: "From support to building the whole module"
 stack: ["MySQL", "NestJS", "React"]
 tone: vino
-art: rings
+art: bag
 featured: true
 order: 1
-summary: "Cfarma already had software with several modules. I was asked to build a complete new one, CPM (Compounding Center), for an area that prepared IV fluids and mixtures on Excel sheets. I built it from scratch, end to end."
+summary: "I joined Cfarma to fix simple bugs in its software and ended up building, from scratch, the module for its compounding center, an area that prepares medication for each patient and ran its whole process on Excel."
 ---
 
 ## The problem
 
-Cfarma already ran the rest of its operation on its own software, but the compounding center was still outside it. It prepared IV fluids and mixtures with Excel sheets and each person’s memory. There was no single record of what was prepared, with which supplies and by whom. In a compounding center, that traceability is what lets you answer when something goes wrong.
+Behind every bag that leaves a compounding center there is a patient waiting for it. If one day someone asks what was in that bag, which batch it came from and who checked it, the answer can’t take long.
 
-## The constraints
+At Cfarma that answer existed, but it was scattered across many Excel workbooks. They ran the whole process on them, from the moment a request came in until the mixture was delivered. The rest of the operation already worked in the company’s software, while the center stayed outside it, passing around files that were hard to share and even harder to audit.
 
-- Four months, from August to November 2026, including testing with the team before going live.
-- One developer for the whole module: data, API and interface.
-- A new module inside software that was already in use, without disrupting what worked.
-- The preparation is subject to health regulations that, for client confidentiality, I don’t detail here.
+## How I got there
 
-## The decisions
+I wasn’t hired to solve that. I came in as support, fixing simple bugs in the software they already used, and over time they trusted me with bigger things, until the task was no longer a fix but an entire module. It was the one for the compounding center, and it had to be built from scratch.
 
-- **Understand before modeling.** I started by watching how each person at the center works, because I knew the requirements would change. They did.
-- **Bring the center into the system instead of rebuilding its Excel.** Swapping one sheet for another would only move the problem. In CPM, preparation and its record live in the same flow, so traceability doesn’t depend on someone remembering to write it down.
+I had four months, from August to November 2026, and I was the module’s only developer. The software was also in use, so nothing I did could get in anyone’s way.
 
-## The architecture
+## What I found
 
-CPM is a complete module of Cfarma’s software, organized as a modular monolith: a MySQL database, a NestJS API and a React interface. It’s a client’s software, so that’s as much detail as I publish.
+There were written requirements, and following them to the letter was the comfortable option. Still, before designing anything I wanted to see how each person at the center worked, because I suspected the paper didn’t tell the whole story. It didn’t, and the requirements changed.
+
+I also understood that copying their Excel sheets into a web page would only move the problem somewhere else. Preparing and recording had to become the same thing, so that nobody had to remember to write it down later.
+
+## What I built
+
+The module follows each preparation from start to finish, and it covers sterile medication, parenteral nutrition and repackaging.
+
+Nutrition is where the change shows best. When several bags are prepared in a row, the batches and checks of the session are the same, so now they are recorded once and the system copies them to every bag.
+
+Since several people take part in the process, the screen shows each of them what is theirs to do, while the server checks that they are really allowed to do it. That way it’s clear who signed each step.
+
+Under the hood it’s a modular monolith with MySQL, NestJS and React, with 185 backend tests. I don’t share more because it’s a client’s software and the preparation is subject to health regulations.
 
 ## The result
 
-In production since November 2026, used by the center’s team. I trained 5 of its members.
+The module has been in production since November 2026 and the center’s team uses it, after I trained 5 of its members. I’m staying with it until January 2027. What used to mean searching through files now comes out as a PDF, per order or per period, ready for an audit.
 
 ## What I would do differently
 
-When I arrived I trusted requirements that were already written down. I should have listened more to the people who use the system from day one, because several of those earlier decisions didn’t reflect how the center really works.
-
-## My part
-
-Full development of the CPM module: data, API and interface. There is no public repository because the code belongs to the client.
+Even though I wanted to understand first, I arrived trusting what was already written a bit too much. Several of those decisions didn’t reflect how the center really works, and I would have seen it sooner by listening more, from day one, to the people who were going to use the system.

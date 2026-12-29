@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Label } from "@/components/ui/Label";
 
@@ -40,6 +41,42 @@ function Callout({
       <Label muted={tone === "limit"}>{t(tone)}</Label>
       {children}
     </aside>
+  );
+}
+
+/** Capturas ya optimizadas en `public/cases/` (WebP). Varias van en fila; en móvil se deslizan. */
+function Screens({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <figure className="my-12 rounded-lg border border-line p-4 sm:p-6">
+      <figcaption className="mb-6 font-mono text-[11px] tracking-[0.06em] text-fg-3">
+        {label}
+      </figcaption>
+      <div
+        role="group"
+        aria-label={label}
+        tabIndex={0}
+        className="flex snap-x gap-4 overflow-x-auto"
+      >
+        {children}
+      </div>
+    </figure>
+  );
+}
+
+function Screen(props: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}) {
+  // `unoptimized`: el archivo ya viene en su tamaño final y el sitio debe poder exportarse.
+  return (
+    <Image
+      {...props}
+      alt={props.alt}
+      unoptimized
+      className="h-auto w-3/5 shrink-0 snap-start rounded-md border border-line only:w-full sm:w-0 sm:flex-1"
+    />
   );
 }
 
@@ -107,6 +144,8 @@ const pre = (props: ComponentProps<"pre">) => (
 
 export const mdxComponents = {
   Figure,
+  Screens,
+  Screen,
   Callout,
   Stat,
   Compare,

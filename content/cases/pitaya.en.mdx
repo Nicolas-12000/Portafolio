@@ -15,13 +15,13 @@ stack:
     "Vercel",
   ]
 tone: rojo
-art: waves
+art: pitaya
 featured: true
-order: 5
+order: 6
 links:
   repo: https://github.com/Nicolas-12000/PITAYA
-  demo: https://pitaya-nine.vercel.app
-summary: "PITAYA analyzes Facebook Ads campaigns to answer what converts, what it returns, which differences between campaigns matter and how to split the next budget. A Data Mining project with a live demo."
+  app: https://pitaya-nine.vercel.app
+summary: "PITAYA analyzes Facebook Ads campaigns to answer what converts, what it returns, which differences between campaigns matter and how to split the next budget. A Data Mining project, live on the web."
 ---
 
 ## The problem
@@ -49,9 +49,18 @@ One Vercel project with two services: the Next.js interface and the FastAPI API,
 
 ## The result
 
-- A public demo with a documented API and a status page.
+- The application is live, with a documented API and a status page.
 - In the in-flight scenario, logistic regression came out on top: 0.64 test ROC-AUC against 0.54 for the baseline.
 - ruff, mypy and pytest with at least 80% coverage, with the same bar enforced on GitHub Actions.
+
+<Screens label="FIG_01 · the campaign overview (in Spanish)">
+  <Screen
+    src="/cases/pitaya-resumen.webp"
+    width={1280}
+    height={800}
+    alt="PITAYA overview: estimated return, spend, approved conversions and ROAS for three campaigns, with the cost per conversion of each one and the five best performing segments."
+  />
+</Screens>
 
 <Callout tone="limit">
   The comparison between campaigns is observational, because the dataset isn’t a

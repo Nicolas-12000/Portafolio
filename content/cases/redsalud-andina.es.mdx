@@ -2,25 +2,25 @@
 title: "RedSalud Andina"
 oneLiner: "Una red rural de salud que sigue funcionando cuando el internet se cae."
 year: 2026
-role: "Backend, equipo de 4"
+role: "Backend y despliegue en AWS, equipo de 4"
 stack:
   [
     "Java 21",
     "Spring Boot 4",
     "Spring Modulith",
     "PostgreSQL",
-    "Flyway",
+    "AWS ECS",
+    "Cognito",
     "Resilience4j",
-    "OpenTelemetry",
     "GitHub Actions",
   ]
 tone: neutro
-art: nodes
+art: andes
 featured: true
-order: 6
+order: 7
 links:
   repo: https://github.com/Nicolas-12000/RedSalud-Andina
-summary: "Caso del Diplomado en Arquitectura de Software: 14 centros rurales y 9 especialistas, 5 centros con enlaces de 2 Mbps que se cortan a diario y datos clínicos que no pueden salir del país. Lo implementé como un monolito modular con límites que rompen el build."
+summary: "Caso del Diplomado en Arquitectura de Software: 14 centros rurales y 9 especialistas, 5 centros con enlaces de 2 Mbps que se cortan a diario y datos clínicos que no pueden salir del país. Es un monolito modular que desplegamos en AWS."
 ---
 
 ## El problema
@@ -46,16 +46,22 @@ Una red rural de salud con 14 centros y 9 especialistas. Cinco centros tienen en
 
 Un monolito modular con Spring Modulith: un módulo por contexto (identidad, agenda, episodio, receta, interconsulta, legado, auditoría y analítica) y un esquema de PostgreSQL por módulo. Ningún módulo lee las tablas de otro, no hay relaciones JPA entre módulos y los controladores viven en un solo módulo `api`. Spring Modulith y ArchUnit verifican estas reglas en cada build, así que romper un límite rompe la compilación. Los módulos hablan por servicios públicos o por eventos.
 
+## El despliegue
+
+En diciembre de 2026 llevamos el sistema a AWS. Yo lideré el despliegue y me encargué del clúster de ECS, donde corrían la API y la web sobre Fargate. La entrada pasaba por un API Gateway que validaba la sesión de Cognito y por un balanceador que rechazaba todo lo que no viniera de ahí.
+
+Como cada quien había avanzado por su lado, lo más exigente fue juntar las piezas. Con un compañero conectamos la base de datos, el balanceador, los adjuntos en S3 y la cola que avisaba a la farmacia, hasta que una petición con sesión iniciada recorrió el camino completo. Después de comprobarlo lo apagamos, para no seguir pagando por un proyecto académico.
+
 <Callout tone="limit">
-  Es un proyecto académico. La parte de AWS (S3 con KMS, auditoría con Object
-  Lock, SQS) está planificada pero no construida, no existe el cliente con cola
-  local y tampoco el servicio de video. El rendimiento del historial del legado
-  se mide, pero no se ha probado bajo carga.
+  Es un proyecto académico. El sistema legado está simulado, y todavía no
+  existen el cliente con cola local ni el servicio de video. El despliegue
+  estuvo en una sola región de AWS en Estados Unidos, así que con pacientes
+  reales habría que moverlo para cumplir la restricción de los datos.
 </Callout>
 
 ## Mi parte
 
-Desarrollo completo del backend hasta ahora. Un compañero armó la colección de Postman.
+Hice la mayor parte del backend, lideré el despliegue y monté el clúster de ECS. Todos participamos en algo. Un compañero construyó la web y trabajó conmigo en la integración con AWS, mientras que otro separó el proyecto en módulos de Maven y amplió las pruebas de la API, con las que encontró errores que corregimos.
 
 ## Documentos
 
