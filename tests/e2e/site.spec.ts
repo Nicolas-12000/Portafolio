@@ -6,8 +6,8 @@ test("vuelve de un caso sin dejar la página anterior en el DOM", async ({
 }) => {
   await page.goto("/#about");
   await expect(page.locator("#about-title")).toBeVisible();
-  await page.getByRole("link", { name: /^2026 PILO/ }).click();
-  await expect(page).toHaveURL(/\/casos\/pilo$/);
+  await page.getByRole("link", { name: /^2026 Cfarma/ }).click();
+  await expect(page).toHaveURL(/\/casos\/cfarma$/);
   await page.getByRole("link", { name: "Nicolás García" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator(".case-page")).toHaveCount(0);
@@ -80,7 +80,7 @@ test("Text Pressure cambia el peso cerca del puntero", async ({
   await expect(first).toHaveAttribute("style", /"wght" 7\d\d/);
 });
 
-for (const path of ["/", "/en", "/casos/pilo", "/proyectos"]) {
+for (const path of ["/", "/en", "/casos/pilo", "/casos/matias", "/proyectos"]) {
   test(`axe sin violaciones serias en ${path}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
