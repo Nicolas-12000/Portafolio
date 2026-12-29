@@ -47,7 +47,12 @@ const arts: Record<Art, React.ReactNode> = {
   ),
   barbell: (
     <>
-      <path d="M28 64h144" strokeWidth="2.4" />
+      {/* La barra va por tramos: las pesas son translúcidas y se vería a través. */}
+      <path
+        d="M28 64h9M43 64h3M55 64h3M69 64h62M142 64h3M154 64h3M163 64h9"
+        strokeWidth="2.4"
+        strokeLinecap="butt"
+      />
       <g fill="currentColor" fillOpacity=".16">
         <rect x="58" y="34" width="11" height="60" rx="3" />
         <rect x="131" y="34" width="11" height="60" rx="3" />
