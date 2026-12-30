@@ -117,12 +117,12 @@ export const projects: Project[] = [
       es: [
         "Coordiné el equipo y ayudé a desplegar todos los servicios en AWS (Kafka en EC2, servicios y RabbitMQ en Docker).",
         "Ocho servicios separados que se comunican por eventos y colas.",
-        "Reglas de fraude por velocidad (5 transferencias seguidas) y por monto alto, con dashboard en vivo.",
+        "Detecta fraude en vivo cuando alguien hace más de 3 transferencias en un minuto o mueve un monto superior a 10.000.",
       ],
       en: [
         "I coordinated the team and helped deploy every service on AWS (Kafka on EC2, services and RabbitMQ in Docker).",
         "Eight separate services that talk through events and queues.",
-        "Fraud rules for velocity (5 transfers in a row) and high amounts, with a live dashboard.",
+        "Flags fraud live when someone makes more than 3 transfers in a minute or moves an amount above 10,000.",
       ],
     },
     links: { repo: "https://github.com/dramirezdlp99/ejercicio-banco-p2p" },

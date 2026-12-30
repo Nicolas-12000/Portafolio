@@ -36,7 +36,7 @@ Los trámites administrativos son lentos porque alguien retranscribe un DNI, rev
 
 - **Separar quién sugiere de quién decide.** La IA clasifica el documento y rellena solo los campos que de verdad ve. Si un campo no está en el archivo, se omite. Solo el servidor cambia el estado del expediente.
 - **Validar en código.** Dígito de control del DNI/NIE, coherencia de fechas, tipo esperado, campos obligatorios y un umbral de confianza. Son reglas que cualquiera puede leer y probar.
-- **La extracción, fuera del servidor principal.** Una Lambda activada por S3 lee el PDF y devuelve el resultado con un callback idempotente. Así la extracción no se acopla a la API ni compite por la memoria de la máquina.
+- **La extracción, fuera del servidor principal.** Una Lambda activada por S3 lee el PDF con la API de Gemini y devuelve el resultado con un callback idempotente. Así la extracción no se acopla a la API ni compite por la memoria de la máquina.
 - **Deshabilitar a un usuario sin afectar a los demás.** El servidor carga el estado del usuario en cada petición, así que la siguiente llamada falla sin rotar el secreto del JWT para todos.
 
 ## La arquitectura
@@ -50,8 +50,9 @@ El navegador (Next.js) habla con una API en Spring Boot, que guarda en PostgreSQ
 - **Un despliegue malo.** Las imágenes están etiquetadas, y una variable devuelve el jar anterior a la misma máquina.
 
 <Callout tone="limit">
-  Es un prototipo académico. No presenta nada ante ninguna administración
-  pública.
+  Es un prototipo académico y no presenta nada ante ninguna administración
+  pública. Después de la calificación apagué la infraestructura de AWS para no
+  seguir pagándola.
 </Callout>
 
 ## Mi parte

@@ -40,7 +40,7 @@ A rural health network with 14 centers and 9 specialists. Five centers run on 2 
 - **An explicit conflict policy.** For clinical fields the last writer wins, but both values stay in the audit trail. Bookings and signed prescriptions are decided by the server only.
 - **Auditing every read and every denied access,** with a deterministic “who saw this and why” report, versioned and checked by a test.
 - **An anti-corruption layer for the legacy system,** with a timeout, a circuit breaker and stale copies marked as such.
-- **A modular monolith,** with 7 ADRs explaining what wasn’t split out and why: no module yet needs a different availability, latency or scaling profile.
+- **A modular monolith,** because no module needs a different availability, latency or scaling profile yet. This and the other architecture decisions are documented in 7 ADRs.
 
 ## The architecture
 

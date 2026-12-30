@@ -66,25 +66,27 @@ Con ese presupuesto, los microservicios sobraban. Preferí un solo despliegue en
 
 ## La IA y los límites
 
-Usé IA para construir la app y me tocó ponerle límites, porque varias veces se pasó por encima de la arquitectura. Si le quedaba más fácil usar algo interno de otro módulo, lo usaba, y como el código igual funcionaba, a simple vista parecía bien.
+Usé IA para construir la app y trabajé con TDD, así que primero iba la prueba que fallaba y después el código que la hacía pasar. Aun así me tocó ponerle límites, porque varias veces se pasó por encima de la arquitectura. Si le quedaba más fácil usar algo interno de otro módulo, lo usaba, y como el código igual funcionaba, a simple vista parecía bien. Lo que la frenó fue Spring Modulith, que revisa los límites entre módulos y hace fallar una prueba cuando alguien se los salta.
 
-Lo que la frenó fue una prueba automática. Spring Modulith revisa los límites entre módulos, así que cuando se los saltaba la prueba fallaba y tocaba corregir. Con la optimización pasó algo parecido, porque si yo no la pedía, casi ni la tenía en cuenta.
+De ahí salió mi forma de trabajar con ella. Las pruebas son el arnés, así que la IA puede avanzar rápido porque hay algo que la sostiene cuando se equivoca. Hoy son unas 800 entre la API y la web, y cubren desde las reglas del entrenamiento hasta los permisos, el contrato de la API y las consultas sobre una base de datos real. Corren en GitHub Actions con cada cambio, junto con la revisión de tipos y el análisis de seguridad, que además se repite todos los días. En el motor que sugiere los pesos fui un paso más allá, con pruebas de mutación que dañan el código a propósito para comprobar que alguna prueba se dé cuenta.
 
-De ahí salió mi forma de trabajar con ella. Las pruebas son el arnés, así que la IA puede avanzar rápido porque hay algo que la sostiene cuando se equivoca. Hoy son unas 800 entre la API y la web, y corren en GitHub Actions con cada cambio, junto con la revisión de tipos, el contrato de la API y el análisis de seguridad. En el motor que sugiere los pesos fui un paso más allá, con pruebas de mutación que dañan el código a propósito para comprobar que alguna prueba se dé cuenta.
+## Lo que las pruebas no veían
 
-Además, el análisis de seguridad se repite todos los días aunque nadie toque el código, porque una dependencia que hoy está bien puede amanecer con una vulnerabilidad. Si algo falla, prefiero enterarme por una prueba y no por quien está en el gimnasio.
+Con todo en verde parecía suficiente, hasta que miré cuánto costaba cada cosa. Sincronizar una serie nueva hacía cinco consultas a la base de datos. Funcionaba y ninguna prueba se quejaba, pero con más personas ese gasto podía sacar a la app de las capas gratis.
+
+La falla fue más mía que de la IA, porque le había puesto límites sin darle el contexto completo, y nadie le había dicho que cada consulta contaba. Con eso claro bajaron de cinco a dos, y ahora hay una prueba que las cuenta para que no vuelvan a subir.
 
 ## Un despliegue terco
 
-Con la app lista llegó el momento de subirla. El primer despliegue creó todo en AWS, pero la comprobación final falló, y volvió a fallar hasta completar 6 veces.
+Con la app lista llegó el momento de subirla. El primer despliegue creó todo en AWS, pero la comprobación final falló en sus 6 intentos.
 
-Lo fácil habría sido subirle la memoria o el tiempo de espera. Sin embargo, en los registros se veía que el tráfico llegaba antes de tiempo. Java tarda en arrancar, y para evitar esa espera uso SnapStart, que guarda una copia de la aplicación ya iniciada. El problema era que las peticiones entraban cuando esa copia todavía no estaba lista.
+Lo fácil habría sido subirle la memoria o el tiempo de espera. Sin embargo, en los registros se veía que el tráfico llegaba antes de tiempo. Java tarda en arrancar, y para evitar esa espera uso SnapStart, que guarda una copia de la aplicación ya iniciada. El problema era que las peticiones entraban cuando esa copia todavía no estaba lista, y ese detalle tampoco estaba en el contexto que le di a la IA.
 
 Al final bastó con que el despliegue esperara a que terminara, sin gastar un recurso más.
 
 ## El resultado
 
-La app está en producción desde el 26 de diciembre de 2026 y cualquiera puede entrar y entrenar con ella sin crear una cuenta, porque en ese caso los datos se quedan en su navegador. La cuenta sirve para sincronizar, y por ahora la tienen 5 personas invitadas, ya que así controlo cuánto se usa Lambda.
+La app está en producción desde el 26 de diciembre de 2026 y cualquiera puede entrar y entrenar con ella sin crear una cuenta, porque en ese caso los datos se quedan en su navegador. La cuenta sirve para sincronizar y por ahora se entrega por invitación, con cupos limitados, ya que así controlo cuánto se usa Lambda.
 
 La espera de Java también bajó. En las mediciones del primer día en AWS, arrancar la API de cero toma 9,3 segundos de mediana (12 muestras), mientras que restaurar la copia toma 1,1 (3 muestras). Ya en marcha, una petición normal responde en 26 milisegundos (mediana de 48 muestras).
 
@@ -98,7 +100,7 @@ Hoy es una app pequeña, pero quise saber si aguantaría crecer. En mi computado
 
 ## Qué haría distinto
 
-Pondría en pruebas las reglas que de verdad importan, y lo haría desde el primer día. Al principio me confié de las instrucciones que le daba a la IA, hasta que entendí que una instrucción se puede pasar por alto y una prueba que falla no.
+Le daría a la IA el contexto completo desde el primer día, con lo que cuesta cada consulta y cómo se comporta la nube, y convertiría eso en pruebas cuanto antes. Una instrucción se puede pasar por alto, mientras que una prueba que falla no.
 
 ## Mi parte
 

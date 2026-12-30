@@ -36,7 +36,7 @@ Administrative procedures are slow because someone retypes an ID number, checks 
 
 - **Separate who suggests from who decides.** The AI classifies the document and fills only the fields it can actually see. If a field isn’t in the file, it’s left out. Only the server changes a case’s status.
 - **Validate in code.** DNI/NIE check digits, date coherence, expected type, required fields and a confidence threshold. Rules anyone can read and test.
-- **Extraction off the main server.** An S3-triggered Lambda reads the PDF and returns the result through an idempotent callback. Extraction stays decoupled from the API and doesn’t compete for the machine’s memory.
+- **Extraction off the main server.** An S3-triggered Lambda reads the PDF with the Gemini API and returns the result through an idempotent callback. Extraction stays decoupled from the API and doesn’t compete for the machine’s memory.
 - **Disable one user without affecting everyone else.** The server loads the user’s state on every request, so the next call fails without rotating the JWT secret for all users.
 
 ## The architecture
@@ -50,8 +50,9 @@ The browser (Next.js) talks to a Spring Boot API, which stores data in PostgreSQ
 - **A bad deploy.** Images are tagged, and one variable brings the previous jar back on the same machine.
 
 <Callout tone="limit">
-  It’s an academic prototype. It doesn’t file anything with any public
-  authority.
+  It’s an academic prototype and doesn’t file anything with any public
+  authority. Once it was graded, I shut down the AWS infrastructure so I
+  wouldn’t keep paying for it.
 </Callout>
 
 ## My part
