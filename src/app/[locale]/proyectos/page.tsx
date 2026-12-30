@@ -12,15 +12,18 @@ import { Label } from "@/components/ui/Label";
 import { Reveal } from "@/components/fx/Reveal";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("projects");
-  const locale = await getLocale();
+  const [t, meta, locale] = await Promise.all([
+    getTranslations("projects"),
+    getTranslations("meta"),
+    getLocale(),
+  ]);
   return pageMetadata({
     locale,
     title: t("metaTitle"),
     description: t("metaDescription"),
     path: "/proyectos",
     // Al definir openGraph propio se pierde la imagen heredada: se reusa la de la portada.
-    image: `/${locale}/opengraph-image`,
+    image: { url: `/${locale}/opengraph-image`, alt: meta("ogAlt") },
   });
 }
 

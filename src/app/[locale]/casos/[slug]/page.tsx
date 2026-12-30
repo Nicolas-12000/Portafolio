@@ -42,6 +42,10 @@ export async function generateMetadata({
     description: item.summary,
     path: `/casos/${item.slug}`,
     type: "article",
+    image: {
+      url: `/${locale}/casos/${item.slug}/opengraph-image`,
+      alt: `${item.title} · ${item.oneLiner}`,
+    },
   });
 }
 

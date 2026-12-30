@@ -58,9 +58,9 @@ describe("SEO", () => {
       locale: "es",
       title: "t",
       description: "d",
-      image: "/es/opengraph-image",
+      image: { url: "/es/opengraph-image", alt: "qué se ve" },
     });
-    expect(reused.openGraph).toHaveProperty("images");
+    expect(reused.openGraph).toMatchObject({ images: [{ alt: "qué se ve" }] });
   });
 
   it("caseJsonLd omite el repo si no existe", () => {
