@@ -6,7 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { casesFor } from "@/lib/content";
 import { personJsonLd } from "@/lib/jsonld";
-import { SITE_URL, pageMetadata } from "@/lib/seo";
+import { SITE_URL } from "@/lib/seo";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MainContent } from "@/components/layout/MainContent";
@@ -40,17 +40,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getTranslations("meta"), getLocale()]);
-  return {
-    metadataBase: SITE_URL,
-    ...pageMetadata({
-      locale,
-      title: t("title"),
-      description: t("description"),
-    }),
-  };
-}
+export const metadata: Metadata = { metadataBase: SITE_URL };
 
 export const viewport: Viewport = {
   themeColor: [
@@ -63,7 +53,10 @@ export default async function LocaleLayout({
   children,
 }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
-  const meta = await getTranslations("meta");
+  const [meta, hero] = await Promise.all([
+    getTranslations("meta"),
+    getTranslations("hero"),
+  ]);
 
   return (
     <html
@@ -78,7 +71,8 @@ export default async function LocaleLayout({
         <JsonLd
           data={personJsonLd({
             jobTitle: meta("jobTitle"),
-            description: meta("description"),
+            // Google pide marcar solo texto visible en la página.
+            description: hero("lead"),
             cases: casesFor(locale),
           })}
         />

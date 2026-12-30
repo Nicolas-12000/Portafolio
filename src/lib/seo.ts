@@ -43,13 +43,13 @@ export function pageMetadata(args: {
   description: string;
   path?: string;
   type?: "website" | "article";
-  /** Solo para páginas sin opengraph-image propio. */
-  image?: string;
+  /** Ruta de su opengraph-image y qué se ve en ella: el `alt` del archivo no puede cambiar por idioma o caso. */
+  image?: { url: string; alt: string };
 }): Metadata {
   const { locale, title, description, path = "", type = "website" } = args;
   // Ni siquiera `images: undefined`: la clave presente anula el opengraph-image del archivo.
   const images = args.image && {
-    images: [{ url: args.image, width: 1200, height: 630, alt: FULL_NAME }],
+    images: [{ ...args.image, width: 1200, height: 630 }],
   };
   return {
     title,
