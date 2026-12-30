@@ -37,7 +37,7 @@ Mirar clics y gasto no dice qué diferencias entre campañas son reales y cuále
 ## Las decisiones
 
 - **El navegador no recalcula nada.** Next.js presenta y FastAPI responde, así que las cifras salen de un solo lugar.
-- **Entrenar offline.** El dataset y los modelos viajan con el repositorio, y ninguna petición dispara un entrenamiento.
+- **Entrenar offline.** El dataset y los modelos viajan con el repositorio y ninguna petición dispara un entrenamiento.
 - **Dos escenarios entrenados por separado.** Antes del lanzamiento (campaña, edad, género, interés) y en vuelo (impresiones, clics, gasto y tasas disponibles en ese momento), porque lo que se sabe en cada momento es distinto.
 - **Sin fuga de información.** Dejé `Total_Conversion` fuera de las variables porque ya incluye las conversiones aprobadas; usarla le daba la respuesta al modelo.
 - **El ROI no depende de un supuesto fijo.** El valor por conversión aprobada lo puede cambiar el usuario.
