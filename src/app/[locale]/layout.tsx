@@ -63,7 +63,10 @@ export default async function LocaleLayout({
   children,
 }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
-  const meta = await getTranslations("meta");
+  const [meta, hero] = await Promise.all([
+    getTranslations("meta"),
+    getTranslations("hero"),
+  ]);
 
   return (
     <html
@@ -78,7 +81,8 @@ export default async function LocaleLayout({
         <JsonLd
           data={personJsonLd({
             jobTitle: meta("jobTitle"),
-            description: meta("description"),
+            // Google pide marcar solo texto visible en la página.
+            description: hero("lead"),
             cases: casesFor(locale),
           })}
         />

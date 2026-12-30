@@ -10,6 +10,8 @@ const cases = {
   schema: s
     .object({
       title: s.string().max(40),
+      // Título para buscadores: qué es, con palabras que la gente busca.
+      seoTitle: s.string().max(45),
       fullName: s.string().optional(),
       oneLiner: s.string().max(110),
       year: s.number().int().min(2000).max(2100),

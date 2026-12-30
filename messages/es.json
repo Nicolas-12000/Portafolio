@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Nicolás Alejandro García Pasmiño · Ingeniero de software",
-    "description": "Nicolás Alejandro García Pasmiño, ingeniero de software backend, nube y seguridad. Casos de estudio de sistemas que aguantan su peor día.",
+    "title": "Nicolás García Pasmiño · Ingeniero de software en Colombia",
+    "description": "Nicolás Alejandro García Pasmiño, ingeniero de software en Pasto, Nariño. Desarrollo de software a la medida, backend, nube y seguridad en Colombia.",
     "jobTitle": "Ingeniero de software",
     "ogLabel": "Nube · Seguridad"
   },
@@ -129,6 +129,8 @@
   },
   "projects": {
     "label": "Proyectos",
+    "metaTitle": "Proyectos de software, nube y seguridad · Nicolás García",
+    "metaDescription": "Proyectos de Nicolás García Pasmiño, ingeniero de software en Pasto, Colombia: sistemas para salud, aplicaciones web, nube y seguridad.",
     "title": "Todos los proyectos",
     "lead": "Aquí está la evidencia. De lo más complejo a lo más compacto.",
     "cases": "Casos de estudio",

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Nicolás Alejandro García Pasmiño · Software Engineer",
-    "description": "Nicolás Alejandro García Pasmiño, backend software engineer in cloud and security. Case studies of systems that hold up on their worst day.",
+    "title": "Nicolás García Pasmiño · Software Engineer in Colombia",
+    "description": "Nicolás Alejandro García Pasmiño, software engineer in Pasto, Colombia. Custom software development, backend, cloud and security.",
     "jobTitle": "Software Engineer",
     "ogLabel": "Cloud · Security"
   },
@@ -129,6 +129,8 @@
   },
   "projects": {
     "label": "Projects",
+    "metaTitle": "Software, Cloud and Security Projects · Nicolás García",
+    "metaDescription": "Projects by Nicolás García Pasmiño, software engineer in Pasto, Colombia: healthcare systems, web applications, cloud and security.",
     "title": "All projects",
     "lead": "Here’s the evidence. From the most complex to the most compact.",
     "cases": "Case studies",

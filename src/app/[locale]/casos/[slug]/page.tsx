@@ -7,7 +7,8 @@ import { routing } from "@/i18n/routing";
 import { casesFor, findCase, nextCase, prevCase } from "@/lib/content";
 import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
 import { caseJsonLd } from "@/lib/jsonld";
-import { FULL_NAME, pageMetadata } from "@/lib/seo";
+import { profile } from "@site/content/profile";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/layout/Container";
 import { Label } from "@/components/ui/Label";
 import { Tag } from "@/components/ui/Tag";
@@ -37,7 +38,7 @@ export async function generateMetadata({
   if (!item) return {};
   return pageMetadata({
     locale,
-    title: `${item.title} · ${FULL_NAME}`,
+    title: `${item.seoTitle} · ${profile.name}`,
     description: item.summary,
     path: `/casos/${item.slug}`,
     type: "article",
