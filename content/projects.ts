@@ -167,19 +167,19 @@ export const projects: Project[] = [
     team: 5,
     stack: ["Java 21", "Spring Boot", "Spring Modulith", "PostgreSQL", "k6"],
     oneLiner: {
-      es: "Monolito modular de domicilios que no pierde pedidos en el pico de las 7 a las 9 p. m.",
-      en: "A modular delivery monolith that doesn’t lose orders during the 7 to 9 p.m. peak.",
+      es: "Plataforma de domicilios que no pierde pedidos en el pico de las 7 a las 9 p. m., construida con dos arquitecturas.",
+      en: "A delivery platform that doesn’t lose orders during the 7 to 9 p.m. peak, built with two architectures.",
     },
     points: {
       es: [
+        "La hicimos primero como monolito modular y después la pasamos a arquitectura hexagonal para comparar las dos sobre el mismo problema. Cada versión está en su rama (main y Hexagonal-Main).",
         "Cola persistente sobre PostgreSQL. Si la app cae, los eventos pendientes se reenvían al arrancar.",
-        "Idempotencia por pedido y el GPS aislado, con frecuencia adaptable.",
-        "Tres ADR y prueba de carga con k6.",
+        "Idempotencia por pedido, GPS aislado con frecuencia adaptable y prueba de carga con k6.",
       ],
       en: [
+        "We first built it as a modular monolith and then moved it to a hexagonal architecture to compare both on the same problem. Each version lives in its own branch (main and Hexagonal-Main).",
         "A persistent queue on PostgreSQL. If the app goes down, pending events are resent on startup.",
-        "Per-order idempotency, and GPS isolated with an adaptive frequency.",
-        "Three ADRs and a k6 load test.",
+        "Per-order idempotency, isolated GPS with an adaptive frequency and a k6 load test.",
       ],
     },
     links: { repo: "https://github.com/Nicolas-12000/Rapidos" },

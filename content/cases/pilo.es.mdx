@@ -47,7 +47,7 @@ El navegador (Next.js) habla con una API en Spring Boot, que guarda en PostgreSQ
 
 - **Lambda reintenta el mismo PDF.** El callback es idempotente y los eventos duplicados no corrompen el caso. Tras varios fallos el documento queda marcado como fallido, en vez de repetir la extracción sin fin.
 - **Una cuenta comprometida un viernes.** Un administrador la deshabilita y la API responde 401 en la siguiente llamada, aunque el token siga firmado.
-- **Un despliegue malo.** Las imágenes están etiquetadas, y una variable devuelve el jar anterior a la misma máquina.
+- **Un despliegue malo.** Las imágenes están etiquetadas y una variable devuelve el jar anterior a la misma máquina.
 
 <Callout tone="limit">
   Es un prototipo académico y no presenta nada ante ninguna administración
