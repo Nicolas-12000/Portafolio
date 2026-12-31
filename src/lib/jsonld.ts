@@ -2,7 +2,7 @@ import { profile } from "@site/content/profile";
 import type { Locale } from "@/i18n/routing";
 import type { Case } from "@/lib/content";
 import { localePath } from "@/lib/locale-path";
-import { FULL_NAME, SITE_URL } from "@/lib/seo";
+import { FULL_NAME, SITE_URL, TITLE_NAME } from "@/lib/seo";
 
 const abs = (path: string) => new URL(path, SITE_URL).toString();
 
@@ -30,7 +30,7 @@ export function nameVariants(): string[] {
     n.normalize("NFD").replace(/\p{M}/gu, ""),
   );
   return [...new Set([...withAccents, ...plain])].filter(
-    (n) => n !== profile.name,
+    (n) => n !== FULL_NAME,
   );
 }
 
@@ -43,7 +43,7 @@ export function personJsonLd(args: {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": PERSON_ID(),
-    name: profile.name,
+    name: FULL_NAME,
     givenName: profile.givenName,
     additionalName: profile.additionalName,
     familyName: profile.familyName,
@@ -66,7 +66,7 @@ export function caseJsonLd(locale: Locale, item: Case) {
     inLanguage: locale,
     dateCreated: String(item.year),
     url: abs(localePath(locale, `/casos/${item.slug}`)),
-    author: { "@type": "Person", "@id": PERSON_ID(), name: profile.name },
+    author: { "@type": "Person", "@id": PERSON_ID(), name: FULL_NAME },
     keywords: item.stack.join(", "),
     ...(item.links.repo && { codeRepository: item.links.repo }),
   };
@@ -77,8 +77,8 @@ export function websiteJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: profile.name,
-    alternateName: FULL_NAME,
+    name: FULL_NAME,
+    alternateName: TITLE_NAME,
     url: abs(localePath(locale)),
     inLanguage: locale,
     publisher: { "@id": PERSON_ID() },
@@ -93,7 +93,7 @@ export function resumeJson(
 ) {
   return {
     basics: {
-      name: profile.name,
+      name: FULL_NAME,
       label,
       ...(profile.email ? { email: profile.email } : {}),
       url: abs(localePath(locale)),
