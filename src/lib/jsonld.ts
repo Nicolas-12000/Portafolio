@@ -1,4 +1,5 @@
 import { profile } from "@site/content/profile";
+import { resume } from "@site/content/resume";
 import type { Locale } from "@/i18n/routing";
 import type { Case } from "@/lib/content";
 import { localePath } from "@/lib/locale-path";
@@ -85,7 +86,7 @@ export function websiteJsonLd(locale: Locale) {
   };
 }
 
-/** JSON Resume (https://jsonresume.org/schema): solo lo que existe en `profile` y los casos. */
+/** JSON Resume (https://jsonresume.org/schema): solo lo que existe en `profile`, `resume` y los casos. */
 export function resumeJson(
   locale: Locale,
   cases: readonly Case[],
@@ -97,6 +98,7 @@ export function resumeJson(
       label,
       ...(profile.email ? { email: profile.email } : {}),
       url: abs(localePath(locale)),
+      location: resume.location,
       profiles: [
         { network: "GitHub", url: profile.links.github },
         ...(profile.links.linkedin
@@ -104,6 +106,26 @@ export function resumeJson(
           : []),
       ],
     },
+    work: resume.work.map((w) => ({
+      ...w,
+      name: w.name[locale],
+      position: w.position[locale],
+      highlights: w.highlights[locale],
+    })),
+    education: resume.education.map((e) => ({
+      ...e,
+      area: e.area[locale],
+      studyType: e.studyType[locale],
+      courses: e.courses?.[locale],
+    })),
+    skills: resume.skills.map((s) => ({
+      name: s.name[locale],
+      keywords: s.keywords[locale],
+    })),
+    languages: resume.languages.map((l) => ({
+      language: l.language[locale],
+      fluency: l.fluency[locale],
+    })),
     projects: cases.map((c) => ({
       name: c.title,
       description: c.summary,

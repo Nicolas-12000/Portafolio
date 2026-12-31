@@ -10,12 +10,23 @@ import { AboutMe } from "@/components/home/AboutMe";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getTranslations("meta"), getLocale()]);
-  return pageMetadata({
+  const page = pageMetadata({
     locale,
     title: t("title"),
     description: t("description"),
     image: { url: `/${locale}/opengraph-image`, alt: t("ogAlt") },
   });
+  return {
+    ...page,
+    alternates: {
+      ...page.alternates,
+      types: {
+        "text/plain": "/llms.txt",
+        "application/json":
+          locale === "es" ? "/resume.json" : "/resume.en.json",
+      },
+    },
+  };
 }
 
 export default async function Home() {
