@@ -77,11 +77,15 @@ Con todo en verde parecía suficiente, hasta que miré cuánto costaba cada cosa
 
 Algo parecido pasó con el primer despliegue. En local había probado con PostgreSQL, mientras que en AWS uso Aurora DSQL, que se le parece mucho pero no acepta la misma sintaxis. Corregí los esquemas y agregué una prueba que rechaza lo que DSQL no admite. El segundo intento falló porque las peticiones llegaban antes de que la API estuviera lista, y el tercero salió bien.
 
+La revisión de seguridad también me engañaba. Cada noche una herramienta le manda datos inesperados a la API, pero borraba su propia cuenta y no aceptaba la política de datos, así que en 28 rutas solo recibía rechazos. Cuando la dejé entrar de verdad encontró fallas reales, como una fecha de nacimiento que se borraba si llegaba vacía. Ahora la API rechaza esos datos.
+
 ## El resultado
 
 La app está en producción desde el 26 de diciembre de 2026 y cualquiera puede entrenar con ella sin crear una cuenta, porque en ese caso los datos se quedan en su navegador. La cuenta sirve para sincronizar y por ahora se entrega por invitación y con cupos limitados.
 
 Java tarda en arrancar, así que uso SnapStart, que guarda una copia de la API ya iniciada. En el primer día en AWS, arrancar de cero tomó 9,3 segundos y restaurar la copia 1,1 (medianas de 12 y 3 muestras). Ya en marcha, una petición normal responde en 26 milisegundos (mediana de 48 muestras).
+
+También la probé con cinco personas entrenando a la vez mientras otro cliente insistía con 200 peticiones por minuto. A ninguna de las cinco le falló una petición y al menos el 95 % respondió en menos de 300 milisegundos. Esa prueba corre en GitHub, no en AWS.
 
 <Callout tone="limit">
   Las cifras de AWS son del primer día y con poco tráfico, así que van a

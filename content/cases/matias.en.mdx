@@ -77,11 +77,15 @@ With everything green it seemed like enough, until I looked at what each thing c
 
 Something similar happened with the first deployment. Locally I had tested on PostgreSQL, while on AWS I use Aurora DSQL, which is very similar but doesn’t accept the same syntax. I fixed the schemas and added a test that rejects what DSQL doesn’t support. The second attempt failed because requests were arriving before the API was ready, and the third one went through.
 
+The security scan was misleading me too. Every night a tool sends unexpected data to the API, but it was deleting its own account and never accepted the data policy, so 28 routes only turned it away. Once I really let it in, it found real bugs, like a date of birth that was erased when it arrived empty. The API now rejects that data.
+
 ## The result
 
 The app has been live since December 26, 2026, and anyone can train with it without creating an account, because in that case the data stays in their browser. An account is for syncing, and for now accounts are by invitation and limited in number.
 
 Java is slow to start, so I use SnapStart, which keeps a copy of the API already started. On the first day on AWS, starting from zero took 9.3 seconds and restoring the copy took 1.1 (medians of 12 and 3 samples). Once running, a regular request takes 26 milliseconds (median of 48 samples).
+
+I also tested it with five people training at once while another client kept sending 200 requests per minute. None of the five had a failed request, and at least 95% were answered in under 300 milliseconds. That test runs on GitHub, not on AWS.
 
 <Callout tone="limit">
   The AWS figures come from the first day, with little traffic, so they will

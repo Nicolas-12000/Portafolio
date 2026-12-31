@@ -11,7 +11,7 @@ export const llmsBody = {
 - [Cfarma](/casos/cfarma): construyó solo y desde cero el módulo de una central de mezclas intravenosas que atiende hospitales. Está en producción desde noviembre de 2026.
 - [M.A.T.I.A.S.](/casos/matias): app de entrenamiento que funciona sin señal, en producción en AWS.
 - [Decisiones de arquitectura de M.A.T.I.A.S.](https://github.com/Nicolas-12000/matias/tree/main/docs/adr): 16, cada una con su contexto, alternativas y consecuencias.
-- [Pruebas de seguridad de la API de M.A.T.I.A.S.](https://github.com/Nicolas-12000/matias/blob/main/.github/workflows/api-security.yml): cada día prueba el contrato con datos inesperados, la analiza con ZAP y mide la carga con un cliente abusivo.
+- [Pruebas de seguridad de la API de M.A.T.I.A.S.](https://github.com/Nicolas-12000/matias/blob/main/.github/workflows/api-security.yml): cada día prueba el contrato con datos inesperados, la analiza con ZAP y mide la carga con 5 usuarios y un cliente abusivo (ninguna petición normal puede fallar y el p95 debe quedar bajo 300 ms).
 - [Nítida](/casos/nitida): software para talleres de motos. En un equipo de 2, hizo todo el backend.
 - [Modelo de amenazas de Nítida](https://github.com/Nicolas-12000/Nitida/blob/main/docs/amenazas.md): STRIDE, con los controles que existen y lo que falta.
 - [Revisiones automáticas de Nítida](https://github.com/Nicolas-12000/Nitida/blob/main/.github/workflows/ci.yml): secretos, dependencias, imagen, pruebas de mutación y análisis pasivo con ZAP.
@@ -32,7 +32,7 @@ En equipos de backend, full stack, nube o DevSecOps, y en proyectos a la medida 
 - [Cfarma](/en/casos/cfarma): built, alone and from scratch, the module for an IV admixture center that serves hospitals. In production since November 2026.
 - [M.A.T.I.A.S.](/en/casos/matias): a training app that works without signal, in production on AWS.
 - [M.A.T.I.A.S. architecture decisions](https://github.com/Nicolas-12000/matias/tree/main/docs/adr): 16, each with its context, alternatives and consequences.
-- [M.A.T.I.A.S. API security tests](https://github.com/Nicolas-12000/matias/blob/main/.github/workflows/api-security.yml): every day it fuzzes the contract, scans the API with ZAP and runs a load test with an abusive client.
+- [M.A.T.I.A.S. API security tests](https://github.com/Nicolas-12000/matias/blob/main/.github/workflows/api-security.yml): every day it fuzzes the contract, scans the API with ZAP and runs a load test with 5 users and an abusive client (no regular request may fail and p95 must stay under 300 ms).
 - [Nítida](/en/casos/nitida): software for motorcycle repair shops. On a team of 2, he built the entire backend.
 - [Nítida threat model](https://github.com/Nicolas-12000/Nitida/blob/main/docs/amenazas.md): STRIDE, with the controls in place and what is still missing (in Spanish).
 - [Nítida automated checks](https://github.com/Nicolas-12000/Nitida/blob/main/.github/workflows/ci.yml): secrets, dependencies, image, mutation testing and a passive ZAP scan.
