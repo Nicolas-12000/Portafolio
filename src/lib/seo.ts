@@ -70,3 +70,6 @@ export function pageMetadata(args: {
 
 /** Nombre completo: lo que distingue a "Nicolás García" en una búsqueda por nombre. */
 export const FULL_NAME = `${profile.givenName} ${profile.additionalName} ${profile.familyName}`;
+
+/** Nombre sin el segundo nombre: cabe en los títulos y conserva los dos apellidos. */
+export const TITLE_NAME = `${profile.givenName} ${profile.familyName}`;

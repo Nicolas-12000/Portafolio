@@ -67,12 +67,11 @@ describe("SEO", () => {
     expect(caseJsonLd("es", cases[0])).not.toHaveProperty("codeRepository");
   });
 
-  it("resumeJson y llmsText listan los casos con URL absoluta", () => {
+  it("resumeJson lista los casos y llmsText enlaza con URL absoluta", () => {
     expect(resumeJson("es", cases, "Backend").projects).toHaveLength(2);
-    const txt = llmsText({
-      summary: "s",
-      sections: [{ locale: "es", heading: "Casos", cases }],
-    });
-    expect(txt).toMatch(/^# .+\n\n> s\n\n## Casos\n- \[A\]\(https?:\/\//);
+    expect(llmsText()).toMatch(
+      /^# .+\n\n> .+\n\n## .+\n- \[Cfarma\]\(https?:\/\//,
+    );
+    expect(llmsText()).not.toContain("](/");
   });
 });
