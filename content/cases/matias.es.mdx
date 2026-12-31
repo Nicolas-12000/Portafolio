@@ -67,31 +67,25 @@ Con ese presupuesto, los microservicios sobraban. Preferí un solo despliegue en
 
 ## La IA y los límites
 
-Usé IA para construir la app y trabajé con TDD, así que primero iba la prueba que fallaba y después el código que la hacía pasar. Aun así me tocó ponerle límites, porque varias veces se pasó por encima de la arquitectura. Si le quedaba más fácil usar algo interno de otro módulo, lo usaba, y como el código igual funcionaba, a simple vista parecía bien. Lo que la frenó fue Spring Modulith, que revisa los límites entre módulos y hace fallar una prueba cuando alguien se los salta.
+Usé IA para construir la app y trabajé con TDD, así que primero iba la prueba que fallaba y después el código que la hacía pasar. Aun así me tocó ponerle límites, porque si le quedaba más fácil usar algo interno de otro módulo, lo usaba. Lo que la frenó fue Spring Modulith, que hace fallar una prueba cuando alguien se salta esa división.
 
-De ahí salió mi forma de trabajar con ella. Las pruebas son el arnés, así que la IA puede avanzar rápido porque hay algo que la sostiene cuando se equivoca. Hoy son unas 800 entre la API y la web, y cubren desde las reglas del entrenamiento hasta los permisos, el contrato de la API y las consultas sobre una base de datos real. Corren en GitHub Actions con cada cambio, junto con la revisión de tipos y el análisis de seguridad, que además se repite todos los días. En el motor que sugiere los pesos fui un paso más allá con pruebas de mutación que dañan el código a propósito para comprobar que alguna prueba se dé cuenta.
+De ahí salió mi forma de trabajar con ella. Las pruebas son el arnés que la sostiene cuando se equivoca. Hoy son unas 800 y corren con cada cambio junto con el análisis de seguridad, que además se repite todos los días. En el motor que sugiere los pesos hay otras que dañan el código a propósito para comprobar que alguna prueba se dé cuenta.
 
 ## Lo que las pruebas no veían
 
-Con todo en verde parecía suficiente, hasta que miré cuánto costaba cada cosa. Sincronizar una serie nueva hacía cinco consultas a la base de datos. Funcionaba y ninguna prueba se quejaba, pero con más personas ese gasto podía sacar a la app de las capas gratis.
+Con todo en verde parecía suficiente, hasta que miré cuánto costaba cada cosa. Sincronizar una serie nueva hacía cinco consultas a la base de datos. La falla fue más mía que de la IA, porque nunca le dije que cada consulta contaba. Bajaron a dos y ahora una prueba las cuenta para que no vuelvan a subir.
 
-La falla fue más mía que de la IA, porque le había puesto límites sin darle el contexto completo y nadie le había dicho que cada consulta contaba. Con eso claro bajaron de cinco a dos, y ahora hay una prueba que las cuenta para que no vuelvan a subir.
+Algo parecido pasó con el primer despliegue. En local había probado con PostgreSQL, mientras que en AWS uso Aurora DSQL, que se le parece mucho pero no acepta la misma sintaxis. Corregí los esquemas y agregué una prueba que rechaza lo que DSQL no admite. El segundo intento falló porque las peticiones llegaban antes de que la API estuviera lista, y el tercero salió bien.
 
-## Lo que en local sí funcionaba
-
-Con la app lista llegó el momento de subirla y el primer despliegue se cayó en la base de datos. En local todo lo había probado con PostgreSQL, mientras que en AWS uso Aurora DSQL, que se le parece mucho pero no acepta la misma sintaxis. La IA escribió los esquemas sin contemplar esa diferencia y, como en local pasaban todas las pruebas, nada avisó.
-
-Corregí los esquemas y agregué una prueba que rechaza la sintaxis que DSQL no admite, para que ese error aparezca antes de desplegar.
-
-El segundo intento pasó la base de datos y falló al final, porque las peticiones llegaban antes de que la API estuviera lista. Bastó con que el despliegue esperara sin gastar un recurso más y el tercero salió bien.
+La revisión de seguridad también me engañaba. Cada noche una herramienta le manda datos inesperados a la API, pero borraba su propia cuenta y no aceptaba la política de datos, así que en 28 rutas solo recibía rechazos. Cuando la dejé entrar de verdad encontró fallas reales, como una fecha de nacimiento que se borraba si llegaba vacía. Ahora la API rechaza esos datos.
 
 ## El resultado
 
-La app está en producción desde el 26 de diciembre de 2026 y cualquiera puede entrar y entrenar con ella sin crear una cuenta, porque en ese caso los datos se quedan en su navegador. La cuenta sirve para sincronizar y por ahora se entrega por invitación y con cupos limitados, ya que así controlo cuánto se usa Lambda.
+La app está en producción desde el 26 de diciembre de 2026 y cualquiera puede entrenar con ella sin crear una cuenta, porque en ese caso los datos se quedan en su navegador. La cuenta sirve para sincronizar y por ahora se entrega por invitación y con cupos limitados.
 
-Java tarda en arrancar y para acortar esa espera uso SnapStart, que guarda una copia de la API ya iniciada. En las mediciones del primer día en AWS, arrancar la API de cero toma 9,3 segundos de mediana (12 muestras), mientras que restaurar la copia toma 1,1 (3 muestras). Ya en marcha, una petición normal responde en 26 milisegundos (mediana de 48 muestras).
+Java tarda en arrancar, así que uso SnapStart, que guarda una copia de la API ya iniciada. En el primer día en AWS, arrancar de cero tomó 9,3 segundos y restaurar la copia 1,1 (medianas de 12 y 3 muestras). Ya en marcha, una petición normal responde en 26 milisegundos (mediana de 48 muestras).
 
-Hoy es una app pequeña, pero quise saber si aguantaría crecer. En mi computador, con 214.000 series guardadas, enviar 100 cambios tarda 66 milisegundos (p95).
+También la probé con cinco personas entrenando a la vez mientras otro cliente insistía con 200 peticiones por minuto. Las 60 peticiones de esas cinco personas salieron bien y el 95 % respondió en menos de 17 milisegundos. Al otro cliente la API le frenó 181 de 201. Esa prueba corre en GitHub, no en AWS.
 
 <Callout tone="limit">
   Las cifras de AWS son del primer día y con poco tráfico, así que van a
@@ -107,9 +101,9 @@ Mantenerme informado me toca a mí, igual que pasarle esa información a la IA p
 
 ## Mi parte
 
-Como es un proyecto personal, me tocó pasar por todo, desde el motor de entrenamiento y la web hasta la API y la infraestructura. El código se puede leer en GitHub bajo una licencia (PolyForm Noncommercial) que no permite el uso comercial.
+Como es un proyecto personal, me tocó pasar por todo, desde el motor de entrenamiento y la web hasta la API y la infraestructura. Aquí conté lo principal. En GitHub están el código, las decisiones que descarté y las mediciones completas, incluida la de cómo responde con 214.000 series guardadas. La licencia (PolyForm Noncommercial) permite leerlo, pero no usarlo con fines comerciales.
 
 ## Documentos
 
 - [Decisiones de arquitectura](https://github.com/Nicolas-12000/matias/tree/main/docs/adr)
-- [Arquitectura](https://github.com/Nicolas-12000/matias/blob/main/docs/architecture.md)
+- [Arquitectura y mediciones](https://github.com/Nicolas-12000/matias/blob/main/docs/architecture.md)
