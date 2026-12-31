@@ -85,7 +85,7 @@ The app has been live since December 26, 2026, and anyone can train with it with
 
 Java is slow to start, so I use SnapStart, which keeps a copy of the API already started. On the first day on AWS, starting from zero took 9.3 seconds and restoring the copy took 1.1 (medians of 12 and 3 samples). Once running, a regular request takes 26 milliseconds (median of 48 samples).
 
-I also tested it with five people training at once while another client kept sending 200 requests per minute. None of the five had a failed request, and at least 95% were answered in under 300 milliseconds. That test runs on GitHub, not on AWS.
+I also tested it with five people training at once while another client kept sending 200 requests per minute. All 60 requests from those five people went through, and 95% were answered in under 17 milliseconds. The API blocked 181 of the other client’s 201. That test runs on GitHub, not on AWS.
 
 <Callout tone="limit">
   The AWS figures come from the first day, with little traffic, so they will

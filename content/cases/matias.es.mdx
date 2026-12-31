@@ -85,7 +85,7 @@ La app está en producción desde el 26 de diciembre de 2026 y cualquiera puede 
 
 Java tarda en arrancar, así que uso SnapStart, que guarda una copia de la API ya iniciada. En el primer día en AWS, arrancar de cero tomó 9,3 segundos y restaurar la copia 1,1 (medianas de 12 y 3 muestras). Ya en marcha, una petición normal responde en 26 milisegundos (mediana de 48 muestras).
 
-También la probé con cinco personas entrenando a la vez mientras otro cliente insistía con 200 peticiones por minuto. A ninguna de las cinco le falló una petición y al menos el 95 % respondió en menos de 300 milisegundos. Esa prueba corre en GitHub, no en AWS.
+También la probé con cinco personas entrenando a la vez mientras otro cliente insistía con 200 peticiones por minuto. Las 60 peticiones de esas cinco personas salieron bien y el 95 % respondió en menos de 17 milisegundos. Al otro cliente la API le frenó 181 de 201. Esa prueba corre en GitHub, no en AWS.
 
 <Callout tone="limit">
   Las cifras de AWS son del primer día y con poco tráfico, así que van a
