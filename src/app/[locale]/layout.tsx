@@ -15,8 +15,9 @@ import { ThemeScript } from "@/components/layout/ThemeScript";
 import { ThemeSync } from "@/components/layout/ThemeSync";
 import "../globals.css";
 
+// `subsets` solo decide qué se precarga; el español y el inglés caben en latin.
 const literata = Literata({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   style: ["normal", "italic"],
   axes: ["opsz"],
   variable: "--font-literata",
@@ -24,13 +25,13 @@ const literata = Literata({
 });
 
 const instrument = Instrument_Sans({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   variable: "--font-instrument",
   display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-jetbrains",
   display: "swap",
