@@ -49,3 +49,11 @@ src/app/                  → rutas: solo leen de lib/ y componen componentes
 - Antes de cada commit: `pnpm check` (lint, formato, tipos, build) en verde.
 - Commits sin co-autores de IA.
 - Revisar cada componente nuevo en tema claro y oscuro, y en 390 / 768 / 1024 / 1440 px.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
