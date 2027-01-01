@@ -9,7 +9,8 @@ const TextPressure = dynamic(() => import("@/components/fx/TextPressure"), {
 
 /**
  * Nombre gigante del pie. Estático por defecto; Text Pressure se carga al entrar en pantalla
- * solo con puntero fino y sin movimiento reducido (DESIGN.md §7.3).
+ * solo con puntero fino y sin movimiento reducido (DESIGN.md §7.3). Como es adorno, el texto
+ * va en CSS (`content`) y no en el HTML.
  */
 export function GiantName({ text }: { text: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
@@ -36,7 +37,11 @@ export function GiantName({ text }: { text: string }) {
       aria-hidden="true"
       className="pointer-events-none text-center font-serif text-giant font-medium whitespace-nowrap text-ghost select-none"
     >
-      {active ? <TextPressure text={text} /> : text}
+      {active ? (
+        <TextPressure text={text} />
+      ) : (
+        <span data-text={text} className="before:content-[attr(data-text)]" />
+      )}
       <span className="text-accent">.</span>
     </p>
   );
