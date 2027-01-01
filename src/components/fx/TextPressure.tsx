@@ -57,11 +57,9 @@ export default function TextPressure({ text }: { text: string }) {
       {Array.from(text).map((ch, i) => (
         <span
           key={i}
-          data-char
-          className="[font-variation-settings:'wght'_500]"
-        >
-          {ch}
-        </span>
+          data-char={ch}
+          className="[font-variation-settings:'wght'_500] before:content-[attr(data-char)]"
+        />
       ))}
     </span>
   );

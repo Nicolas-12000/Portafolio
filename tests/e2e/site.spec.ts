@@ -90,9 +90,7 @@ for (const path of ["/", "/en", "/casos/pilo", "/casos/matias", "/proyectos"]) {
         .querySelectorAll<HTMLElement>(".reveal")
         .forEach((e) => (e.dataset.shown = "")),
     );
-    const { violations } = await new AxeBuilder({ page })
-      .exclude("footer p[aria-hidden]") // nombre decorativo, casi invisible a propósito (DESIGN.md §5.8)
-      .analyze();
+    const { violations } = await new AxeBuilder({ page }).analyze();
     const serious = violations.filter(
       (v) => v.impact === "serious" || v.impact === "critical",
     );
