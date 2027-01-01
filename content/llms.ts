@@ -17,7 +17,7 @@ export const llmsBody = {
 - [Revisiones automáticas de Nítida](https://github.com/Nicolas-12000/Nitida/blob/main/.github/workflows/ci.yml): secretos, dependencias, imagen, pruebas de mutación y análisis pasivo con ZAP.
 - [PILO](/casos/pilo): gestión de trámites donde la IA sugiere y el servidor decide con reglas verificables.
 - [Despliegue de PILO en AWS](https://github.com/Nicolas-12000/Pilo/blob/main/.github/workflows/deploy-aws.yml): con OIDC, sin llaves guardadas.
-- [DSCOPS](/casos/dscops): compilador que aplica 10 reglas de seguridad. En un equipo de 3, planeó la traducción a los cuatro formatos y su backend, y guió sus pruebas.
+- [DSCOPS](/casos/dscops): compilador que aplica 10 reglas de seguridad. En un equipo de 3, hizo el plan desde cero, diseñó los generadores y su backend, y guió su construcción y sus pruebas.
 - [Todos los proyectos](/proyectos)
 
 ## Dónde encaja
@@ -38,7 +38,7 @@ En equipos de backend, full stack, nube o DevSecOps, y en proyectos a la medida 
 - [Nítida automated checks](https://github.com/Nicolas-12000/Nitida/blob/main/.github/workflows/ci.yml): secrets, dependencies, image, mutation testing and a passive ZAP scan.
 - [PILO](/en/casos/pilo): paperwork management where AI suggests and the server decides with verifiable rules.
 - [PILO deployment to AWS](https://github.com/Nicolas-12000/Pilo/blob/main/.github/workflows/deploy-aws.yml): through OIDC, with no stored keys.
-- [DSCOPS](/en/casos/dscops): a compiler that enforces 10 security rules. On a team of 3, he planned the translation into the four formats and its backend, and guided its testing.
+- [DSCOPS](/en/casos/dscops): a compiler that enforces 10 security rules. On a team of 3, he planned it from scratch, designed the generators and their backend, and guided its construction and testing.
 - [All projects](/en/proyectos)
 
 ## Where he fits
