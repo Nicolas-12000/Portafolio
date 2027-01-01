@@ -4,3 +4,6 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
   esbuild: true
+# Velite 0.4 pide sharp 0.34, con fallas conocidas; quitar cuando pida 0.35 o superior.
+overrides:
+  "velite>sharp": "^0.35.5"
